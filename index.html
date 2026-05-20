@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TrustFix | Accountability. Precision. Transparency.</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+
+        theme: {
+          extend: {
+            "colors": {
+                "on-secondary-fixed-variant": "#474746",
+                "surface-dim": "var(--bg-color)",
+                "surface-container-low": "var(--surface-container-low)",
+                "tertiary-container": "#dcd9d9",
+                "on-primary-fixed-variant": "#544600",
+                "on-secondary-fixed": "var(--surface-container-low)",
+                "inverse-surface": "var(--on-surface)",
+                "on-primary-container": "#705e00",
+                "secondary-fixed-dim": "#c8c6c5",
+                "on-secondary-container": "#b7b5b4",
+                "on-secondary": "#313030",
+                "surface-container-lowest": "var(--surface-container-lowest)",
+                "secondary": "#c8c6c5",
+                "tertiary-fixed-dim": "#c8c6c5",
+                "error": "#ffb4ab",
+                "inverse-primary": "#705000",
+                "on-surface-variant": "var(--on-surface-variant)",
+                "surface-tint": "#e9c400",
+                "surface-container-highest": "var(--surface-container-highest)",
+                "on-tertiary-fixed-variant": "#474746",
+                "surface": "var(--bg-color)",
+                "outline": "#999077",
+                "surface-bright": "var(--surface-container-high)",
+                "primary": "#fff6df",
+                "on-error-container": "#ffdad6",
+                "on-primary": "#3a3000",
+                "error-container": "#93000a",
+                "primary-fixed-dim": "#e9c400",
+                "outline-variant": "var(--outline-variant)",
+                "tertiary-fixed": "#e4e2e1",
+                "surface-container-high": "var(--surface-container-high)",
+                "inverse-on-surface": "#313030",
+                "primary-fixed": "#ffe16d",
+                "primary-container": "#ffd700",
+                "on-error": "#690005",
+                "on-background": "var(--on-surface)",
+                "on-primary-fixed": "#221b00",
+                "surface-container": "var(--surface-container)",
+                "secondary-fixed": "#e5e2e1",
+                "background": "var(--bg-color)",
+                "on-tertiary-fixed": "#1b1c1c",
+                "on-surface": "var(--on-surface)",
+                "surface-variant": "var(--surface-container-highest)",
+                "on-tertiary-container": "#5f5f5e",
+                "tertiary": "#f8f6f5",
+                "secondary-container": "#474746",
+                "on-tertiary": "#303030"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "container-max": "1280px",
+                "margin-mobile": "16px",
+                "section-gap": "120px",
+                "gutter": "24px",
+                "card-padding": "32px",
+                "margin-desktop": "64px"
+            },
+            "fontFamily": {
+                "headline-md": ["Plus Jakarta Sans"],
+                "body-md": ["Inter"],
+                "headline-sm": ["Plus Jakarta Sans"],
+                "display-xl": ["Plus Jakarta Sans"],
+                "label-md": ["Inter"],
+                "display-lg": ["Plus Jakarta Sans"],
+                "display-lg-mobile": ["Plus Jakarta Sans"],
+                "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                "headline-md": ["28px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                "body-md": ["14px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                "headline-sm": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                "display-xl": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                "label-md": ["13px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                "display-lg": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "display-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        :root {
+            --bg-color: #f8f6f5;
+            --on-surface: #131313;
+            --on-surface-variant: #474746;
+            --surface-container: #ffffff;
+            --surface-container-low: #f8f6f5;
+            --surface-container-lowest: #ffffff;
+            --surface-container-high: #f0f0f0;
+            --surface-container-highest: #e5e2e1;
+            --outline-variant: #c8c6c5;
+            --glass-bg: rgba(255, 255, 255, 0.6);
+            --outline-color: rgba(0, 0, 0, 0.05);
+            --text-dark: #131313;
+            --logo-color: #e9c400;
+        }
+
+        body { 
+            background-color: var(--bg-color); 
+            color: var(--on-surface);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            color: var(--text-dark) !important;
+        }
+        .logo-text {
+            color: var(--logo-color) !important;
+            transition: color 0.3s ease;
+        }
+        .glass-effect {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--outline-color);
+            transition: background 0.3s ease, border 0.3s ease;
+        }
+        .bg-surface-container {
+            background-color: var(--surface-container) !important;
+        }
+        .text-on-surface-variant {
+            color: var(--on-surface-variant) !important;
+        }
+        .hero-content h1, 
+        .hero-content p, 
+        .hero-content span:not(.w-12) {
+            color: #e5e2e1 !important;
+        }
+        .glow-shadow {
+            box-shadow: 0 10px 40px -10px rgba(233, 196, 0, 0.15);
+        }
+        .active-bar::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 25%;
+            height: 50%;
+            width: 4px;
+            background-color: #ffd700;
+            border-radius: 0 4px 4px 0;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+        .active-bar:hover::before {
+            opacity: 1;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    
+        .flip-card {
+            perspective: 1000px;
+            background-color: transparent;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            top: 0;
+            left: 0;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Scroll Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            will-change: opacity, transform;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        #page-loader {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-color);
+            z-index: 9999;
+            transition: opacity 0.5s ease-in-out;
+            pointer-events: none;
+        }
+        #page-loader.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        #page-loader.hidden-loader {
+            opacity: 0;
+        }
+
+        /* Cinematic Hero Background */
+        .hero-bg-wrapper {
+            position: absolute;
+            inset: 0;
+            z-index: -10;
+            overflow: hidden;
+            background: #0a0a0a;
+        }
+
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+            transform: scale(1.15);
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+            animation: kenBurns 8s linear infinite alternate;
+        }
+
+        @keyframes kenBurns {
+            from { transform: scale(1.15) translate(0, 0); }
+            to { transform: scale(1.05) translate(-1%, -1%); }
+        }
+
+        .hero-overlay {
+            position: absolute !important;
+            inset: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            z-index: 5 !important;
+            background: rgba(0, 0, 0, 0.5) !important;
+            background: 
+                linear-gradient(to bottom, rgba(13, 13, 13, 0.4) 0%, rgba(13, 13, 13, 0.6) 100%),
+                radial-gradient(circle at center, transparent 0%, rgba(0, 0, 0, 0.6) 100%),
+                linear-gradient(to right, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.5) 40%, transparent 100%) !important;
+            backdrop-filter: blur(3px) !important;
+            pointer-events: none;
+        }
+
+        .hero-vignette {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            box-shadow: inset 0 0 200px rgba(0, 0, 0, 0.9);
+            pointer-events: none;
+        }
+    </style>
+
+</head>
+<body class="text-on-surface text-[15px] selection:bg-primary-container selection:text-on-primary-container">
+<div id="page-loader"></div>
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto bg-surface/80 backdrop-blur-md border-b border-outline-variant/10">
+<a href="index.html" class="text-[28px] md:text-headline-md font-display-xl font-extrabold tracking-tight logo-text">TrustFix</a>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#features">Features</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#how-it-works">How it Works</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="browse.html">Browse Services</a>
+</div>
+<div class="flex items-center gap-4 auth-nav" id="authNav">
+
+    <a href="login.html" class="text-on-surface hover:text-primary transition-colors text-label-md font-label-md px-4 py-2 inline-block">Login</a>
+    <a href="signup.html" class="bg-primary-container text-on-primary-container px-6 py-2 rounded-full font-label-md hover:scale-[1.02] transition-transform duration-200 active:scale-[0.98] inline-block">Get Started</a>
+</div>
+</nav>
+<main class="pt-24 overflow-x-hidden">
+<!-- Hero Section -->
+<section class="relative px-margin-mobile md:px-margin-desktop py-section-gap max-w-container-max mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center reveal overflow-hidden">
+    <!-- Cinematic Background -->
+    <div class="hero-bg-wrapper">
+        <div id="hero-slides"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-vignette"></div>
+    </div>
+<div class="lg:col-span-7 space-y-8 relative z-10 hero-content">
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2 text-primary-container">
+<span class="w-12 h-[2px] bg-primary-container"></span>
+<span class="text-label-md font-label-md uppercase tracking-[0.2em]">TrustFix Official</span>
+</div>
+<h1 class="text-display-lg-mobile md:text-display-xl font-display-xl text-on-background max-w-[15ch]">
+        Find <font color="#ffd700">trusted</font> local services.
+    </h1>
+</div>
+<p class="text-body-lg font-body-lg text-on-surface-variant max-w-xl">
+                    Discover reliable local service providers using real performance data — not fake reviews. Accountability built into every booking.
+                </p>
+<div class="flex flex-wrap gap-3">
+<button class="bg-surface-container-high hover:bg-primary-container hover:text-on-primary-container px-4 py-2 rounded-full border border-outline-variant/20 transition-all text-label-md font-label-md" onclick="window.location.href='browse.html'">Electricians</button>
+<button class="bg-surface-container-high hover:bg-primary-container hover:text-on-primary-container px-4 py-2 rounded-full border border-outline-variant/20 transition-all text-label-md font-label-md" onclick="window.location.href='browse.html'">Plumbers</button>
+<button class="bg-surface-container-high hover:bg-primary-container hover:text-on-primary-container px-4 py-2 rounded-full border border-outline-variant/20 transition-all text-label-md font-label-md" onclick="window.location.href='browse.html'">Carpenters</button>
+<button class="bg-surface-container-high hover:bg-primary-container hover:text-on-primary-container px-4 py-2 rounded-full border border-outline-variant/20 transition-all text-label-md font-label-md" onclick="window.location.href='browse.html'">Gardening</button>
+<button class="bg-surface-container-high hover:bg-primary-container hover:text-on-primary-container px-4 py-2 rounded-full border border-outline-variant/20 transition-all text-label-md font-label-md" onclick="window.location.href='browse.html'">Cooking</button>
+<button class="bg-surface-container-high hover:bg-primary-container hover:text-on-primary-container px-4 py-2 rounded-full border border-outline-variant/20 transition-all text-label-md font-label-md" onclick="window.location.href='browse.html'">Car Wash</button>
+<button class="bg-surface-container-high hover:bg-primary-container hover:text-on-primary-container px-4 py-2 rounded-full border border-outline-variant/20 transition-all text-label-md font-label-md" onclick="window.location.href='browse.html'">Cleaning</button>
+</div>
+</div>
+</section>
+<!-- Features Bento Grid -->
+<section id="features" class="px-margin-mobile md:px-margin-desktop py-section-gap max-w-container-max mx-auto reveal">
+<h2 class="text-display-lg font-display-lg text-center mb-16">Everything you need to make <span class="text-primary-container">better choices</span></h2>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Large Feature -->
+<div class="md:col-span-8 bg-surface-container rounded-xl p-card-padding border border-outline-variant/10 active-bar relative group">
+<span class="material-symbols-outlined text-primary-container text-[48px] mb-6">analytics</span>
+<h3 class="text-headline-md font-headline-md mb-4">Reliability Score Engine</h3>
+<p class="text-body-md font-body-md text-on-surface-variant mb-8 max-w-lg">Our proprietary algorithm calculates trust based on completion rates, verified outcomes, and dispute resolution timing.</p>
+<div class="w-full h-4 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-[87%] rounded-full shadow-[0_0_15px_rgba(233,196,0,0.3)]"></div>
+</div>
+<div class="flex justify-between mt-2 text-label-md font-label-md text-primary-container">
+<span class="">Current Network Average</span>
+<span class="">87 / 100</span>
+</div>
+</div>
+<!-- Small Feature -->
+<div class="md:col-span-4 bg-surface-container rounded-xl p-card-padding border border-outline-variant/10 active-bar relative group">
+<span class="material-symbols-outlined text-primary-container text-[48px] mb-6">fact_check</span>
+<h3 class="text-headline-sm font-headline-sm mb-4">Verified Reviews</h3>
+<p class="text-body-md font-body-md text-on-surface-variant">Only customers who completed and paid for a service can leave reviews. Zero fake ratings allowed.</p>
+</div>
+<!-- Row 2 -->
+<div class="md:col-span-4 bg-surface-container rounded-xl p-card-padding border border-outline-variant/10 active-bar relative group">
+<span class="material-symbols-outlined text-primary-container text-[48px] mb-6">report_problem</span>
+<h3 class="text-headline-sm font-headline-sm mb-4">Complaint Tracking</h3>
+<p class="text-body-md font-body-md text-on-surface-variant">Raise, track, and resolve complaints with full transparency. Every dispute is visible to future clients.</p>
+</div>
+<div class="md:col-span-4 bg-surface-container rounded-xl p-card-padding border border-outline-variant/10 active-bar relative group">
+<span class="material-symbols-outlined text-primary-container text-[48px] mb-6">calendar_month</span>
+<h3 class="text-headline-sm font-headline-sm mb-4">Smart Booking</h3>
+<p class="text-body-md font-body-md text-on-surface-variant">Schedule services and get confirmations in real time. Automated reminders for both parties.</p>
+</div>
+<div class="md:col-span-4 bg-surface-container rounded-xl p-card-padding border border-outline-variant/10 active-bar relative group">
+<span class="material-symbols-outlined text-primary-container text-[48px] mb-6">history</span>
+<h3 class="text-headline-sm font-headline-sm mb-4">Performance History</h3>
+<p class="text-body-md font-body-md text-on-surface-variant">Deep-dive into provider performance history including past complaints and their resolution status.</p>
+</div>
+</div>
+</section>
+<!-- Comparison Section -->
+<section class="bg-surface-container-lowest py-section-gap reveal">
+<div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="space-y-12">
+<h2 class="text-display-lg font-display-lg leading-tight text-center lg:text-left">The difference is <br/><span class="text-primary-container">the data.</span></h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter items-stretch">
+<div class="p-card-padding rounded-xl border border-error/20 bg-error/5 group flex flex-col h-full">
+<div class="mb-8"><span class="bg-error/20 text-error text-[10px] uppercase tracking-widest font-bold px-3 py-1 rounded-full">The Old Way</span><h3 class="text-display-lg-mobile font-display-xl text-on-background mt-6 leading-tight">Broken.<br/>Unreliable.<br/>Frustrating.</h3></div>
+<ul class="space-y-3 text-on-surface-variant body-md flex-grow"><li class="flex items-center gap-3"><span class="material-symbols-outlined text-error text-[18px]">close</span> Fake reviews flood platforms</li><li class="flex items-center gap-3"><span class="material-symbols-outlined text-error text-[18px]">close</span> No verifiable service history</li><li class="flex items-center gap-3"><span class="material-symbols-outlined text-error text-[18px]">close</span> Overcharging with zero accountability</li><li class="flex items-center gap-3"><span class="material-symbols-outlined text-error text-[18px]">close</span> Complaints go unresolved</li><li class="flex items-center gap-3"><span class="material-symbols-outlined text-error text-[18px]">close</span> No completion tracking</li></ul>
+</div>
+<div class="p-card-padding rounded-xl border border-primary-container/20 bg-primary-container/5 group flex flex-col h-full">
+<div class="mb-8"><span class="bg-primary-container/20 text-primary-container text-[10px] uppercase tracking-widest font-bold px-3 py-1 rounded-full">The TrustFix Way</span><h3 class="text-display-lg-mobile font-display-xl text-on-background mt-6 leading-tight">Data-driven.<br/>Verified.<br/>Reliable.</h3></div>
+<ul class="space-y-3 text-on-surface-variant body-md flex-grow"><li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary-container text-[18px]">check</span> Verified providers with real scores</li><li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary-container text-[18px]">check</span> Reliability score backed by data</li><li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary-container text-[18px]">check</span> Full transparent service history</li><li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary-container text-[18px]">check</span> Complaint tracking &amp; resolution</li><li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary-container text-[18px]">check</span> Completion rate analytics</li></ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Process Section -->
+<section id="how-it-works" class="px-margin-mobile md:px-margin-desktop py-section-gap max-w-container-max mx-auto text-center reveal">
+<h2 class="text-display-lg font-display-lg mb-4">Simple. Transparent. <span class="text-primary-container">Effective.</span></h2>
+<p class="text-on-surface-variant body-lg mb-16">Four steps to professional service security.</p>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter relative">
+<!-- Connecting Line -->
+<div class="hidden md:block absolute top-12 left-0 w-full h-[2px] bg-outline-variant/20 -z-10"></div>
+<div class="space-y-6 group">
+<div class="w-20 h-20 rounded-full bg-surface-container-high border-2 border-outline-variant/30 flex items-center justify-center mx-auto text-headline-sm font-headline-md text-primary-container group-hover:border-primary-container transition-colors">01</div>
+<h4 class="text-headline-sm font-headline-sm">Search Service</h4>
+<p class="text-on-surface-variant body-md">Browse our directory of thousands of verified professionals.</p>
+</div>
+<div class="space-y-6 group">
+<div class="w-20 h-20 rounded-full bg-surface-container-high border-2 border-outline-variant/30 flex items-center justify-center mx-auto text-headline-sm font-headline-md text-primary-container group-hover:border-primary-container transition-colors">02</div>
+<h4 class="text-headline-sm font-headline-sm">Choose by Score</h4>
+<p class="text-on-surface-variant body-md">Compare providers using their objective Reliability Scores.</p>
+</div>
+<div class="space-y-6 group">
+<div class="w-20 h-20 rounded-full bg-surface-container-high border-2 border-outline-variant/30 flex items-center justify-center mx-auto text-headline-sm font-headline-md text-primary-container group-hover:border-primary-container transition-colors">03</div>
+<h4 class="text-headline-sm font-headline-sm">Book &amp; Track</h4>
+<p class="text-on-surface-variant body-md">Confirm your booking and monitor progress in real-time.</p>
+</div>
+<div class="space-y-6 group">
+<div class="w-20 h-20 rounded-full bg-surface-container-high border-2 border-outline-variant/30 flex items-center justify-center mx-auto text-headline-sm font-headline-md text-primary-container group-hover:border-primary-container transition-colors">04</div>
+<h4 class="text-headline-sm font-headline-sm">Review or Complain</h4>
+<p class="text-on-surface-variant body-md">Close the loop by providing data for the next user.</p>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="px-margin-mobile md:px-margin-desktop py-section-gap reveal">
+<div class="max-w-container-max mx-auto bg-primary-container rounded-3xl p-12 md:p-24 text-center space-y-8 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+<h2 class="text-display-lg md:text-display-xl font-display-xl text-on-primary-container">Stop guessing. <br/>Start <span class="underline decoration-on-primary-container/30 underline-offset-8">verifying</span>.</h2>
+<div class="flex flex-col sm:flex-row gap-4 justify-center pt-4">
+<button class="bg-surface text-on-surface px-8 py-4 rounded-full font-bold hover:scale-105 transition-all shadow-xl" onclick="window.location.href='browse.html'">Get Started with TrustFix</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full px-margin-mobile md:px-margin-desktop py-16 flex flex-col md:flex-row justify-between items-center gap-gutter bg-surface-container-lowest border-t border-outline-variant/10">
+<div class="flex flex-col items-center md:items-start gap-4">
+<div class="text-[32px] font-display-xl font-extrabold tracking-tight logo-text">TrustFix.</div>
+</div>
+</footer>
+
+<script src="js/auth.js"></script>
+<script>
+    // Intersection Observer for Scroll Reveal
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px"
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Staggered animation for hero elements
+    window.addEventListener('DOMContentLoaded', () => {
+        setTimeout(() => {
+            const loader = document.getElementById('page-loader');
+            loader.classList.add('hidden-loader');
+            document.querySelector('section.reveal').classList.add('active');
+        }, 100);
+    });
+
+    // Smooth Page Transitions
+    document.querySelectorAll('a').forEach(link => {
+        const href = link.getAttribute('href');
+        if (href && !href.startsWith('#') && !href.startsWith('javascript') && !link.target) {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const loader = document.getElementById('page-loader');
+                loader.classList.remove('hidden-loader');
+                loader.classList.add('active');
+                setTimeout(() => {
+                    window.location.href = href;
+                }, 400);
+            });
+        }
+    });
+
+    // Cinematic Hero Background Slider
+    const heroImages = [
+        'images/hero/hero1.jpg',
+        'images/hero/hero2.jpg',
+        'images/hero/hero3.jpg',
+        'images/hero/hero4.jpg',
+        'images/hero/hero5.jpg',
+        'images/hero/hero6.jpg',
+        'images/hero/hero7.jpg'
+    ];
+
+    const slidesContainer = document.getElementById('hero-slides');
+    let currentSlide = 0;
+    const slides = [];
+
+    function initHeroBackground() {
+        // Create slides
+        heroImages.forEach((src, index) => {
+            const slide = document.createElement('div');
+            slide.className = 'hero-slide';
+            slide.style.backgroundImage = `url('${src}')`;
+            if (index === 0) slide.classList.add('active');
+            slidesContainer.appendChild(slide);
+            slides.push(slide);
+        });
+
+        // Start rotation
+        setInterval(nextSlide, 5000);
+    }
+
+    function nextSlide() {
+        slides[currentSlide].classList.remove('active');
+        currentSlide = (currentSlide + 1) % slides.length;
+        slides[currentSlide].classList.add('active');
+    }
+
+    // Preload images
+    function preloadImages() {
+        let loadedCount = 0;
+        heroImages.forEach(src => {
+            const img = new Image();
+            img.src = src;
+            img.onload = () => {
+                loadedCount++;
+                if (loadedCount === heroImages.length) {
+                    initHeroBackground();
+                }
+            };
+        });
+    }
+
+    preloadImages();
+</script>
+</body></html>

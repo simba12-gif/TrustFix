@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>TrustFix | Browse Services</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Inter:wght@400;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    
+    <!-- Link to styles.css so Modals and Auth Toasts still look correct -->
+    <link rel="stylesheet" href="styles.css"/>
+
+
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        /* Dropdown Visibility Fix */
+        select option {
+            background-color: var(--surface-container-high);
+            color: var(--on-surface);
+        }
+
+        :root {
+            --bg-color: #f8f6f5;
+            --text-color: #131313;
+            --on-surface: #131313;
+            --on-surface-variant: #474746;
+            --surface-container: #ffffff;
+            --surface-container-low: #f8f6f5;
+            --surface-container-lowest: #ffffff;
+            --surface-container-high: #f0f0f0;
+            --surface-container-highest: #e5e2e1;
+            --outline-variant: #c8c6c5;
+            --logo-color: #e9c400;
+            --primary-color: #131313;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .logo-text {
+            color: var(--logo-color) !important;
+            transition: color 0.3s ease;
+        }
+        .hero-grid {
+            background-image: linear-gradient(to right, rgba(255, 246, 223, 0.05) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 246, 223, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        
+        .modal-card {
+            background-color: var(--surface-container) !important;
+            color: var(--on-surface) !important;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .modal-overlay { z-index: 100; }
+        .toast-container { z-index: 9999; }
+
+        .input-error {
+            border-color: #ffb4ab !important;
+            background-color: rgba(255, 180, 171, 0.05) !important;
+            box-shadow: 0 0 0 1px #ffb4ab !important;
+        }
+        .error-msg {
+            color: #ffb4ab;
+            font-size: 0.75rem;
+            margin-top: 0.25rem;
+            font-weight: 600;
+            display: none;
+        }
+        .error-msg.active { display: block; }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        .shake { animation: shake 0.2s ease-in-out 0s 2; }
+        
+        .btn-disabled {
+            opacity: 0.5;
+            cursor: not-allowed !important;
+            filter: grayscale(1);
+        }
+
+        /* ── Availability Badge ── */
+        .avail-badge { display:inline-flex; align-items:center; gap:4px; font-size:10px;
+            font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+            padding:3px 8px; border-radius:99px; }
+        .avail-available   { background:rgba(0,200,100,.12); color:#00c864; border:1px solid rgba(0,200,100,.25); }
+        .avail-busy        { background:rgba(255,60,60,.12);  color:#ff3c3c; border:1px solid rgba(255,60,60,.25); }
+        .avail-partial     { background:rgba(255,180,0,.12);  color:#ffb400; border:1px solid rgba(255,180,0,.25); }
+
+        /* ── Slot Grid ── */
+        .slot-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:8px; }
+        .slot-chip { padding:8px 4px; border-radius:8px; font-size:12px; font-weight:600;
+            text-align:center; cursor:pointer; border:1px solid var(--outline-variant);
+            background:var(--surface-container-high); color:var(--on-surface);
+            transition:all .2s; }
+        .slot-chip:hover:not(.slot-booked):not(.slot-past) { background:var(--primary-container);
+            color:#1a1400; border-color:var(--primary-container); }
+        .slot-chip.slot-selected { background:var(--primary-container); color:#1a1400;
+            border-color:var(--primary-container); font-weight:700; }
+        .slot-chip.slot-booked { background:rgba(255,60,60,.08); color:#ff3c3c;
+            border-color:rgba(255,60,60,.2); cursor:not-allowed; text-decoration:line-through; }
+        .slot-chip.slot-past { opacity:.35; cursor:not-allowed; }
+
+        /* ── Conflict Card ── */
+        .conflict-card { background:rgba(255,60,60,.06); border:1px solid rgba(255,60,60,.2);
+            border-radius:12px; padding:16px; margin-bottom:16px; }
+        .conflict-title { color:#ff3c3c; font-weight:700; font-size:.9rem; margin-bottom:12px; }
+        .alt-provider-chip { display:flex; justify-content:space-between; align-items:center;
+            background:var(--surface-container); border:1px solid var(--outline-variant);
+            border-radius:8px; padding:10px 12px; margin-top:6px; font-size:.82rem; }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-container": "#474746",
+                      "tertiary-fixed": "#e4e2e1",
+                      "secondary-fixed-dim": "#c8c6c5",
+                      "primary": "var(--primary-color)",
+                      "inverse-on-surface": "#313030",
+                      "surface-tint": "#e9c400",
+                      "on-secondary-fixed-variant": "#474746",
+                      "secondary-fixed": "#e5e2e1",
+                      "on-error": "#690005",
+                      "primary-container": "#ffd700",
+                      "surface-dim": "var(--bg-color)",
+                      "surface-container-lowest": "var(--surface-container-lowest)",
+                      "surface-container": "var(--surface-container)",
+                      "on-tertiary": "#303030",
+                      "on-secondary-container": "#b7b5b4",
+                      "primary-fixed": "#ffe16d",
+                      "on-tertiary-fixed": "#1b1c1c",
+                      "on-primary-fixed": "#221b00",
+                      "on-tertiary-container": "#5f5f5e",
+                      "inverse-primary": "#705d00",
+                      "surface-container-highest": "var(--surface-container-highest)",
+                      "on-tertiary-fixed-variant": "#474746",
+                      "on-primary-fixed-variant": "#544600",
+                      "surface-bright": "var(--surface-container-high)",
+                      "on-secondary": "#313030",
+                      "secondary": "#c8c6c5",
+                      "surface-variant": "var(--surface-container-highest)",
+                      "surface-container-low": "var(--surface-container-low)",
+                      "error": "#ffb4ab",
+                      "primary-fixed-dim": "#e9c400",
+                      "on-surface": "var(--on-surface)",
+                      "on-primary": "#3a3000",
+                      "background": "var(--bg-color)",
+                      "on-primary-container": "#705e00",
+                      "on-error-container": "#ffdad6",
+                      "inverse-surface": "var(--on-surface)",
+                      "tertiary-fixed-dim": "#c8c6c5",
+                      "outline": "#999077",
+                      "surface-container-high": "var(--surface-container-high)",
+                      "outline-variant": "var(--outline-variant)",
+                      "tertiary": "#f8f6f5",
+                      "on-secondary-fixed": "var(--surface-container-low)",
+                      "tertiary-container": "#dcd9d9",
+                      "on-surface-variant": "var(--on-surface-variant)",
+                      "on-background": "var(--on-surface)",
+                      "error-container": "#93000a",
+                      "surface": "var(--bg-color)"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-max": "1280px",
+                      "section-gap": "120px",
+                      "gutter": "24px",
+                      "card-padding": "32px",
+                      "margin-desktop": "64px",
+                      "margin-mobile": "16px"
+              },
+              "fontFamily": {
+                      "headline-sm": ["Plus Jakarta Sans"],
+                      "headline-md": ["Plus Jakarta Sans"],
+                      "body-md": ["Inter"],
+                      "display-xl": ["Plus Jakarta Sans"],
+                      "display-lg-mobile": ["Plus Jakarta Sans"],
+                      "label-md": ["Inter"],
+                      "display-lg": ["Plus Jakarta Sans"],
+                      "body-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-sm": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                      "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "display-xl": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                      "display-lg-mobile": ["36px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                      "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "display-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface antialiased">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto bg-surface/80 backdrop-blur-md border-b border-outline-variant/10">
+    <a href="index.html" class="text-headline-sm font-headline-md font-bold logo-text">
+        TrustFix
+    </a>
+    <nav class="hidden md:flex gap-8 items-center">
+        <a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md" href="index.html#features">Features</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md" href="index.html#how-it-works">How it Works</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md" href="browse.html">Browse Services</a>
+    </nav>
+    <div class="flex items-center gap-4 auth-nav">
+
+        <a href="login.html" class="text-on-surface hover:text-primary transition-colors text-label-md font-label-md px-4 py-2 inline-block">Login</a>
+        <a href="signup.html" class="bg-primary-container text-on-primary px-6 py-2 rounded-lg font-label-md text-label-md hover:scale-[1.02] transition-transform duration-200 active:scale-95 text-center inline-block">
+            Get Started
+        </a>
+    </div>
+</header>
+
+<main class="pt-24 min-h-screen">
+    <!-- Hero Section -->
+    <section class="hero-grid py-16 px-margin-mobile md:px-margin-desktop">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-display-lg-mobile md:text-display-lg font-display-lg text-primary mb-6">Find <span class="text-primary-container">reliable</span> local experts</h1>
+            <p class="text-body-lg font-body-lg text-on-surface-variant max-w-2xl mx-auto">
+                Compare providers based on verified reliability scores and real customer data.
+            </p>
+        </div>
+    </section>
+
+    <!-- Search & Filter Interface -->
+    <section class="sticky top-[73px] z-40 bg-background/95 backdrop-blur-sm border-b border-outline-variant/10 py-6 px-margin-mobile md:px-margin-desktop">
+        <div class="max-w-container-max mx-auto space-y-6">
+            <div class="flex flex-col md:flex-row gap-4 items-stretch">
+                <!-- Location Selector -->
+                <div class="flex-shrink-0 flex items-center gap-2 bg-surface-container border border-outline-variant/20 px-4 py-3 rounded-lg min-w-[200px]">
+                    <span class="material-symbols-outlined text-primary text-[20px]">location_on</span>
+                    <div class="flex flex-col">
+                        <span class="text-[10px] text-on-surface-variant uppercase tracking-wider font-bold">Location</span>
+                        <select id="areaFilter" class="bg-transparent text-on-surface font-label-md text-label-md border-none p-0 focus:ring-0 cursor-pointer w-full">
+                            <option value="all">All Areas, Mysore</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Search Bar -->
+                <div class="flex-grow relative">
+                    <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+                    <input id="providerSearch" class="w-full bg-surface-container border border-outline-variant/20 focus:border-primary-container focus:ring-1 focus:ring-primary-container rounded-lg py-4 pl-12 pr-4 text-body-md font-body-md placeholder:text-on-surface-variant/50" placeholder="Search provider by name..." type="text"/>
+                </div>
+                
+
+            </div>
+            
+            <!-- Category Chips -->
+            <div class="flex items-center gap-3 overflow-x-auto pb-2 scrollbar-hide">
+                <button class="cat-chip active flex-shrink-0 px-6 py-2 rounded-full bg-primary-container text-on-primary font-label-md text-label-md transition-all active:scale-95" data-category="all">All Services</button>
+                <button class="cat-chip flex-shrink-0 px-6 py-2 rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant/10 hover:bg-primary-container/20 hover:text-primary font-label-md text-label-md transition-all active:scale-95" data-category="plumbing">Plumbing</button>
+                <button class="cat-chip flex-shrink-0 px-6 py-2 rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant/10 hover:bg-primary-container/20 hover:text-primary font-label-md text-label-md transition-all active:scale-95" data-category="electrical">Electrical</button>
+                <button class="cat-chip flex-shrink-0 px-6 py-2 rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant/10 hover:bg-primary-container/20 hover:text-primary font-label-md text-label-md transition-all active:scale-95" data-category="cleaning">Cleaning</button>
+                <button class="cat-chip flex-shrink-0 px-6 py-2 rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant/10 hover:bg-primary-container/20 hover:text-primary font-label-md text-label-md transition-all active:scale-95" data-category="carpentry">Carpentry</button>
+                <button class="cat-chip flex-shrink-0 px-6 py-2 rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant/10 hover:bg-primary-container/20 hover:text-primary font-label-md text-label-md transition-all active:scale-95" data-category="gardening">Gardening</button>
+                <button class="cat-chip flex-shrink-0 px-6 py-2 rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant/10 hover:bg-primary-container/20 hover:text-primary font-label-md text-label-md transition-all active:scale-95" data-category="cooking">Cooking</button>
+                <button class="cat-chip flex-shrink-0 px-6 py-2 rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant/10 hover:bg-primary-container/20 hover:text-primary font-label-md text-label-md transition-all active:scale-95" data-category="car wash">Car Wash</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Providers Grid -->
+    <section class="py-12 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+        <div id="providerGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Dynamically populated via JS -->
+        </div>
+
+
+    </section>
+</main>
+
+<!-- BOOKING MODAL – Smart Slot Picker -->
+<div class="modal-overlay" id="bookingModal">
+  <div class="modal-card" style="max-height:90vh; overflow-y:auto;">
+    <button class="modal-close" onclick="closeModal('bookingModal')"><span class="material-symbols-outlined">close</span></button>
+    <h3 style="margin-bottom:4px;">Book Service</h3>
+    <p class="body-sm text-muted" id="bookingSummary">Requesting Service</p>
+
+    <div style="margin-top:20px;">
+      <!-- Date picker -->
+      <label class="input-label">Select Date</label>
+      <input type="date" class="input" id="bookingDate" oninput="onDateChange()" style="margin-bottom:16px;">
+      <div id="dateError" class="error-msg">Cannot book for past dates.</div>
+
+      <!-- Slot grid -->
+      <label class="input-label">Select Time Slot
+        <span id="slotLoading" style="font-size:11px; color:var(--on-surface-variant); margin-left:8px;"></span>
+      </label>
+      <input type="hidden" id="bookingTime">
+      <div class="slot-grid" id="slotGrid">
+        <div style="grid-column:1/-1; text-align:center; color:var(--on-surface-variant); font-size:13px; padding:12px;">
+          Pick a date to see available slots.
+        </div>
+      </div>
+      <div id="timeError" class="error-msg" style="margin-top:6px;">Please select a time slot.</div>
+
+      <!-- Conflict area -->
+      <div id="bookingConflictArea" style="display:none; margin-top:16px;">
+        <div class="conflict-card">
+          <div class="conflict-title">⚠ Provider is busy at the selected time</div>
+
+          <div id="altSlotsSection">
+            <p style="font-size:12px; font-weight:600; margin-bottom:8px; color:var(--on-surface-variant);">OTHER SLOTS – SAME PROVIDER</p>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;" id="altSlotChips"></div>
+          </div>
+
+          <div id="nextDaySection" style="margin-top:14px;"></div>
+
+          <div id="altProvidersSection" style="margin-top:16px;">
+            <p style="font-size:12px; font-weight:600; margin-bottom:8px; color:var(--on-surface-variant);">OTHER PROVIDERS AVAILABLE NOW</p>
+            <div id="altProviderList"></div>
+          </div>
+
+          <div id="nearbyProvidersSection" style="margin-top:12px;"></div>
+        </div>
+      </div>
+
+      <label class="input-label" style="margin-top:16px;">Additional Notes</label>
+      <textarea class="input" id="bookingNotes" placeholder="Describe your requirement..." rows="3"></textarea>
+    </div>
+
+    <button id="bookingSubmitBtn" class="btn-dark" style="width:100%; margin-top:20px; justify-content:center;" onclick="proceedToPayment()">PROCEED TO PAYMENT</button>
+  </div>
+</div>
+
+<!-- PAYMENT MODAL (Retained from previous code) -->
+<div class="modal-overlay" id="paymentModal">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeModal('paymentModal')"><span class="material-symbols-outlined">close</span></button>
+    <h3 style="margin-bottom:8px;">Secure Payment</h3>
+    <p class="body-sm text-muted">Select your preferred payment method</p>
+    
+    <div class="payment-options">
+      <div class="payment-opt selected" onclick="selectPayment(this, 'upi')">
+        <span class="payment-icon"><span class="material-symbols-outlined">smartphone</span></span>
+        <div>
+          <div style="font-weight:600;">UPI Payment</div>
+          <div style="font-size:0.7rem; color:var(--muted);">GPay, PhonePe, Paytm</div>
+        </div>
+      </div>
+      <div class="payment-opt" onclick="selectPayment(this, 'card')">
+        <span class="payment-icon"><span class="material-symbols-outlined">credit_card</span></span>
+        <div>
+          <div style="font-weight:600;">Credit / Debit Card</div>
+          <div style="font-size:0.7rem; color:var(--muted);">Visa, Mastercard, RuPay</div>
+        </div>
+      </div>
+      <div class="payment-opt" onclick="selectPayment(this, 'cash')">
+        <span class="payment-icon"><span class="material-symbols-outlined">payments</span></span>
+        <div>
+          <div style="font-weight:600;">Cash on Service</div>
+          <div style="font-size:0.7rem; color:var(--muted);">Pay after work is done</div>
+        </div>
+      </div>
+    </div>
+    
+    <div id="paymentAmount" style="display:flex; justify-content:space-between; margin-bottom:24px; padding:16px; background:#f9fafb; border-radius:8px;">
+      <span style="font-weight:500;">Total Amount</span>
+      <strong style="color:var(--text-dark);">₹0</strong>
+    </div>
+    
+    <button class="btn-dark" id="payBtn" style="width:100%; justify-content:center;" onclick="handlePayment()">PAY NOW</button>
+  </div>
+</div>
+
+<!-- PROVIDER PROFILE MODAL -->
+<div class="modal-overlay" id="profileModal">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeModal('profileModal')"><span class="material-symbols-outlined">close</span></button>
+    <div class="text-center mb-8">
+      <div class="w-24 h-24 rounded-2xl overflow-hidden mx-auto mb-4 border-4 border-primary-container/10 shadow-lg">
+        <img src="" alt="Profile" class="w-full h-full object-cover" id="profileImage">
+      </div>
+      <h2 class="text-headline-md font-display-lg text-primary" id="profileName">Provider Name</h2>
+      <p class="text-on-surface-variant" id="profileTagline">TF-ID • Service Title</p>
+    </div>
+
+    <div class="grid grid-cols-3 gap-4 mb-8 bg-surface-container/50 p-6 rounded-xl border border-outline-variant/10">
+      <div class="text-center">
+        <div class="flex items-center justify-center gap-1 text-primary-container mb-1">
+          <span class="material-symbols-outlined text-[18px]" style='font-variation-settings: "FILL" 1;'>star</span>
+          <span class="font-bold text-headline-sm" id="profileRating">4.8</span>
+        </div>
+        <p class="text-[10px] text-on-surface-variant uppercase font-bold tracking-widest">Rating</p>
+      </div>
+      <div class="text-center border-x border-outline-variant/20">
+        <p class="font-bold text-headline-sm text-on-surface mb-1" id="profileComplaints">0</p>
+        <p class="text-[10px] text-on-surface-variant uppercase font-bold tracking-widest">Complaints</p>
+      </div>
+      <div class="text-center">
+        <p class="font-bold text-headline-sm text-primary mb-1" id="profileScore">95</p>
+        <p class="text-[10px] text-on-surface-variant uppercase font-bold tracking-widest">Reliability</p>
+      </div>
+    </div>
+
+    <div class="space-y-4 mb-8">
+      <div class="flex items-center gap-3 p-4 bg-surface-container rounded-lg border border-outline-variant/5">
+        <span class="material-symbols-outlined text-primary-container">location_on</span>
+        <div>
+          <p class="text-[10px] text-on-surface-variant uppercase font-bold">Primary Location</p>
+          <p class="text-on-surface font-label-md" id="profileArea">Area, Mysore</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3 p-4 bg-surface-container rounded-lg border border-outline-variant/5">
+        <span class="material-symbols-outlined text-primary-container">payments</span>
+        <div>
+          <p class="text-[10px] text-on-surface-variant uppercase font-bold">Service Rate</p>
+          <p class="text-on-surface font-label-md" id="profilePrice">₹0.00</p>
+        </div>
+      </div>
+    </div>
+
+    <button class="w-full bg-primary-container text-on-primary py-4 rounded-xl font-headline-sm hover:shadow-lg transition-all active:scale-[0.98]" id="profileBookBtn">
+      BOOK NOW
+    </button>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="w-full px-margin-mobile md:px-margin-desktop py-12 flex justify-start items-center bg-surface-container-lowest border-t border-outline-variant/10">
+    <div class="text-headline-sm font-headline-md font-bold text-primary">TrustFix</div>
+</footer>
+
+<script src="js/auth.js"></script>
+<script>
+// --- STATE ---
+let currentCategoryFilter = 'all';
+let currentAreaFilter = 'all';
+let currentNameSearch = '';
+
+// Mapping categories to existing hero images
+const categoryToImage = {
+    "Plumbing": "images/hero/hero6.jpg",
+    "Electrical": "images/hero/hero4.jpg",
+    "Gardening": "images/hero/hero5.jpg",
+    "Cooking": "images/hero/hero3.jpg",
+    "Car Wash": "images/hero/hero2.jpg",
+    "Cleaning": "images/hero/hero7.jpg",
+    "Carpentry": "images/hero/hero1.jpg"
+};
+let selectedProvider = null;
+let selectedPaymentMethod = 'upi';
+
+// --- DATA SOURCE ---
+function getActiveProviders() {
+  const users = TrustFixAuth.getUsers();
+  const providers = users.filter(u => u.role === 'provider' && u.status === 'approved');
+  let flatServices = [];
+  
+  providers.forEach(p => {
+    (p.services || []).forEach(s => {
+      flatServices.push({
+        ...s,
+        providerName: p.fullName,
+        providerEmail: p.email,
+        area: p.area,
+        status: 'Available', 
+        rating: (Math.random() * (5 - 4) + 4).toFixed(1),
+        score: p.reliabilityScore || 85
+      });
+    });
+  });
+  return flatServices;
+}
+
+// --- INITIALIZATION ---
+async function init() {
+  await TrustFixAuth.refreshSession();
+  await initAreaFilter();
+  await renderProviders();
+  
+  // Set min date to today
+  const today = new Date().toISOString().split('T')[0];
+  const dateInput = document.getElementById('bookingDate');
+  if (dateInput) dateInput.setAttribute('min', today);
+}
+
+async function initAreaFilter() {
+  const areaFilter = document.getElementById('areaFilter');
+  const user = TrustFixAuth.getCurrentUser();
+  
+  // Wait for areas to load from API
+  const checkAreas = setInterval(() => {
+    if (window.TRUSTFIX_AREAS) {
+      clearInterval(checkAreas);
+      window.TRUSTFIX_AREAS.forEach(area => {
+        const opt = document.createElement('option');
+        opt.value = area.area_id;
+        opt.textContent = area.name + ', Mysore';
+        areaFilter.appendChild(opt);
+      });
+      
+      if (user && user.area_name) {
+          // Find area_id by name
+          const area = window.TRUSTFIX_AREAS.find(a => a.name === user.area_name);
+          if (area) {
+              currentAreaFilter = area.area_id;
+              areaFilter.value = area.area_id;
+          }
+      }
+    }
+  }, 100);
+
+  areaFilter.addEventListener('change', (e) => {
+    currentAreaFilter = e.target.value;
+    renderProviders();
+  });
+}
+
+// --- RENDERERS ---
+
+async function renderProviders() {
+  const grid = document.getElementById('providerGrid');
+  grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:40px; color:var(--primary);"><span class="spinner"></span> Loading services...</div>';
+  
+  const result = await TrustFixAuth.getFilteredProviders(currentAreaFilter, currentCategoryFilter);
+  const services = result.services;
+  
+  if (result.fallback) {
+    grid.innerHTML = `
+      <div style="grid-column: 1/-1; background:#fefce8; padding:20px; border-radius:12px; margin-bottom:24px; border:1px solid #fef08a; display:flex; align-items:center; gap:12px; color:#854d0e;">
+        <span class="material-symbols-outlined">info</span>
+        <span class="text-label-md font-medium">${result.message}</span>
+      </div>`;
+  } else {
+    grid.innerHTML = '';
+  }
+  
+  let filtered = services.filter(s => {
+    const matchesSearch = !currentNameSearch || s.providerName.toLowerCase().includes(currentNameSearch.toLowerCase()) || s.title.toLowerCase().includes(currentNameSearch.toLowerCase());
+    return matchesSearch;
+  });
+
+  if (filtered.length === 0) {
+    grid.innerHTML += `
+      <div class="empty-state col-span-full py-16 text-center">
+        <div class="empty-state-icon" style="font-size:3rem; margin-bottom:16px; color:var(--outline);"><span class="material-symbols-outlined" style="font-size:48px;">search</span></div>
+        <h3 class="text-headline-sm font-headline-md text-primary">No providers found</h3>
+        <p class="text-on-surface-variant mt-2">Try adjusting your filters or search terms.</p>
+        <button class="bg-surface-container-high px-6 py-2 rounded-full border border-outline-variant/20 mt-6 text-on-surface hover:text-primary transition-colors" onclick="location.reload()">Reset All Filters</button>
+      </div>
+    `;
+    return;
+  }
+
+  // Fallback image array for variety
+  const fallbackImages = [
+    "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=400&q=80",
+    "https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=400&q=80",
+    "https://images.unsplash.com/photo-1605810230434-7631ac76ec81?w=400&q=80"
+  ];
+
+  // Load provider status badges
+  let statusMap = {};
+  try {
+    const st = await fetch('http://localhost:5000/api/providers/status');
+    statusMap = await st.json();
+  } catch(e) {}
+
+  grid.innerHTML += filtered.map((s, index) => {
+    const safeProvider = s.providerName.replace(/'/g, "\\'");
+    const safeTitle = s.title.replace(/'/g, "\\'");
+    const reliabilityScore = s.reliability_score || 85;
+    const pid = s.provider_id;
+    const statusRaw  = statusMap[pid] || 'Available';
+    const statusClass = statusRaw === 'Available' ? 'avail-available'
+                      : statusRaw === 'Busy'      ? 'avail-busy'
+                      : 'avail-partial';
+    const statusDot  = statusRaw === 'Available' ? '●' : statusRaw === 'Busy' ? '●' : '●';
+
+    const serviceImage = categoryToImage[s.category] || fallbackImages[index % 3];
+
+    const providerData = JSON.stringify({
+        name: safeProvider, title: safeTitle, price: s.price,
+        area: s.area, rating: s.rating || 4.8, score: reliabilityScore,
+        serviceId: s.service_id, providerId: pid, image: serviceImage
+    }).replace(/"/g, '&quot;');
+
+    return `
+    <div class="group bg-surface-container-low border border-outline-variant/10 rounded-xl p-card-padding hover:border-primary/30 transition-all duration-300 relative overflow-hidden">
+      <div class="flex gap-4 mb-6">
+        <div class="w-16 h-16 rounded-xl overflow-hidden border border-outline-variant/20 flex-shrink-0 shadow-sm">
+          <img src="${serviceImage}" alt="${s.title}" class="w-full h-full object-cover">
+        </div>
+        <div style="flex:1; min-width:0;">
+          <div class="flex items-center gap-2 mb-1 flex-wrap">
+            <h3 class="font-headline-sm text-[18px] text-primary truncate">${s.providerName}</h3>
+            <span class="bg-primary-container/10 text-primary-container text-[9px] px-1.5 py-0.5 rounded font-bold uppercase tracking-widest border border-primary-container/20">Verified</span>
+          </div>
+          <p class="text-on-surface-variant text-[12px] font-medium truncate">${s.title}</p>
+          <div class="flex items-center gap-2 mt-2">
+            <span class="avail-badge ${statusClass}" style="padding:2px 6px; font-size:9px;">${statusDot} ${statusRaw}</span>
+            ${s.locationTag === 'Nearby' ? '<span class="bg-secondary-container/20 text-secondary-container text-[9px] px-1.5 py-0.5 rounded font-bold uppercase tracking-widest border border-secondary-container/30">📍 Nearby Area</span>' : ''}
+            <p class="text-primary-container font-bold text-[14px]">₹${s.price}</p>
+          </div>
+        </div>
+        <div class="relative w-12 h-12 flex-shrink-0 flex items-center justify-center">
+          <svg class="w-full h-full -rotate-90">
+            <circle cx="24" cy="24" fill="transparent" r="20" stroke="currentColor" stroke-width="3" class="text-surface-container-highest"></circle>
+            <circle cx="24" cy="24" fill="transparent" r="20" stroke="currentColor" stroke-width="3" stroke-dasharray="125.6" stroke-dashoffset="${125.6 - (125.6 * reliabilityScore / 100)}" class="text-primary-container"></circle>
+          </svg>
+          <span class="absolute text-[10px] font-bold text-primary">${reliabilityScore}</span>
+        </div>
+      </div>
+      <div class="flex gap-3">
+        <button class="flex-1 bg-surface-container-highest text-on-surface py-3 rounded-lg font-label-md text-label-md hover:bg-secondary-container transition-colors" onclick="openProviderProfile('${providerData}')">View Profile</button>
+        <button class="flex-1 bg-primary-container text-on-primary py-3 rounded-lg font-label-md text-label-md hover:shadow-[0_0_20px_rgba(255,215,0,0.2)] transition-all" onclick="openBooking('${safeProvider}', ${s.service_id}, '${safeTitle}', ${s.price}, ${pid})">Book Now</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// --- BOOKING FLOW ---
+let currentProviderId = null;
+
+function openBooking(pName, sId, service, price, providerId) {
+  if (!TrustFixAuth.requireAuth(`book ${service}`)) return;
+
+  currentProviderId = providerId;
+  selectedProvider  = { name: pName, id: sId, service, price };
+
+  const now  = new Date();
+  const pad  = n => String(n).padStart(2,'0');
+  const today= `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+
+  const dateInput = document.getElementById('bookingDate');
+  dateInput.setAttribute('min', today);
+  dateInput.value = today;
+
+  document.getElementById('bookingSummary').textContent = `Requesting ${service} from ${pName}`;
+  document.getElementById('bookingTime').value = '';
+  document.getElementById('bookingConflictArea').style.display = 'none';
+  document.getElementById('bookingSubmitBtn').disabled = true;
+  document.getElementById('bookingSubmitBtn').classList.add('btn-disabled');
+  document.getElementById('dateError').classList.remove('active');
+  document.getElementById('timeError').classList.remove('active');
+
+  document.getElementById('bookingModal').classList.add('open');
+  loadSlots(today);
+}
+
+async function onDateChange() {
+  const dateVal = document.getElementById('bookingDate').value;
+  const today   = new Date().toISOString().split('T')[0];
+  if (dateVal < today) {
+    document.getElementById('dateError').classList.add('active');
+    return;
+  }
+  document.getElementById('dateError').classList.remove('active');
+  document.getElementById('bookingTime').value = '';
+  document.getElementById('bookingConflictArea').style.display = 'none';
+  document.getElementById('bookingSubmitBtn').disabled = true;
+  document.getElementById('bookingSubmitBtn').classList.add('btn-disabled');
+  await loadSlots(dateVal);
+}
+
+async function loadSlots(dateStr) {
+  if (!currentProviderId) return;
+  const grid    = document.getElementById('slotGrid');
+  const loading = document.getElementById('slotLoading');
+  loading.textContent = 'Loading...';
+  grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:12px;color:var(--on-surface-variant);font-size:13px;">Loading slots...</div>';
+
+  try {
+    const res  = await fetch(`http://localhost:5000/api/provider/${currentProviderId}/availability?date=${dateStr}`);
+    const data = await res.json();
+    loading.textContent = data.status === 'Busy' ? '🔴 Fully Booked' :
+                          data.status === 'Partially Available' ? '🟡 Partially Available' : '🟢 Available';
+
+    const now     = new Date();
+    const todayStr= now.toISOString().split('T')[0];
+    const nowHHMM = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+
+    grid.innerHTML = data.slots.map(slot => {
+      const isPast   = dateStr === todayStr && slot.time <= nowHHMM;
+      const isBooked = slot.status === 'Booked';
+      let cls = 'slot-chip';
+      if (isBooked) cls += ' slot-booked';
+      else if (isPast) cls += ' slot-past';
+      const disabled = isBooked || isPast ? 'disabled' : '';
+      const label    = isBooked ? `${slot.label} ✕` : slot.label;
+      return `<div class="${cls}" onclick="selectTimeSlot('${slot.time}', this)" ${disabled}>${label}</div>`;
+    }).join('');
+  } catch(e) {
+    grid.innerHTML = '<div style="grid-column:1/-1;color:#ff5050;text-align:center;padding:12px;">Could not load slots.</div>';
+    loading.textContent = '';
+  }
+}
+
+function selectTimeSlot(timeVal, el) {
+  if (el.classList.contains('slot-booked') || el.classList.contains('slot-past')) return;
+  document.querySelectorAll('.slot-chip').forEach(c => c.classList.remove('slot-selected'));
+  el.classList.add('slot-selected');
+  document.getElementById('bookingTime').value = timeVal;
+  document.getElementById('timeError').classList.remove('active');
+  document.getElementById('bookingConflictArea').style.display = 'none';
+  document.getElementById('bookingSubmitBtn').disabled = false;
+  document.getElementById('bookingSubmitBtn').classList.remove('btn-disabled');
+}
+
+function openProviderProfile(dataStr) {
+    const data = JSON.parse(dataStr);
+    document.getElementById('profileName').textContent = data.name;
+    document.getElementById('profileTagline').textContent = `TF-${data.serviceId} • ${data.title}`;
+    document.getElementById('profileArea').textContent = data.area;
+    document.getElementById('profilePrice').textContent = `₹${data.price}`;
+    document.getElementById('profileRating').textContent = data.rating;
+    document.getElementById('profileScore').textContent = data.score;
+    document.getElementById('profileImage').src = data.image;
+    
+    // Configure book button in profile
+    const bookBtn = document.getElementById('profileBookBtn');
+    bookBtn.onclick = () => {
+        closeModal('profileModal');
+        openBooking(data.name, data.serviceId, data.title, data.price);
+    };
+
+    document.getElementById('profileModal').classList.add('open');
+}
+
+function validateBookingRealtime() {
+    const dateInput = document.getElementById('bookingDate');
+    const timeInput = document.getElementById('bookingTime');
+    const dateError = document.getElementById('dateError');
+    const timeError = document.getElementById('timeError');
+    const submitBtn = document.getElementById('bookingSubmitBtn');
+
+    const dateVal = dateInput.value;
+    const timeVal = timeInput.value;
+    
+    const now = new Date();
+    const todayStr = now.toISOString().split('T')[0];
+    
+    let isDateValid = true;
+    let isTimeValid = true;
+
+    // 1. Date Validation
+    if (dateVal && dateVal < todayStr) {
+        isDateValid = false;
+        dateInput.classList.add('input-error');
+        dateError.classList.add('active');
+    } else {
+        dateInput.classList.remove('input-error');
+        dateError.classList.remove('active');
+    }
+
+    // 2. Time Validation (Only if date is today)
+    if (dateVal === todayStr && timeVal) {
+        const selectedTime = new Date(`${dateVal} ${timeVal}`);
+        if (selectedTime < now) {
+            isTimeValid = false;
+            timeInput.classList.add('input-error');
+            timeError.classList.add('active');
+        } else {
+            timeInput.classList.remove('input-error');
+            timeError.classList.remove('active');
+        }
+    } else {
+        timeInput.classList.remove('input-error');
+        timeError.classList.remove('active');
+    }
+
+    if (!isDateValid || !isTimeValid) {
+        submitBtn.classList.add('btn-disabled');
+        submitBtn.disabled = true;
+    } else {
+        submitBtn.classList.remove('btn-disabled');
+        submitBtn.disabled = false;
+    }
+
+    return isDateValid && isTimeValid;
+}
+
+function proceedToPayment() {
+  const modal = document.querySelector('#bookingModal .modal-card');
+  if (!validateBookingRealtime()) {
+      modal.classList.add('shake');
+      setTimeout(() => modal.classList.remove('shake'), 400);
+      return;
+  }
+  
+  closeModal('bookingModal');
+  document.querySelector('#paymentAmount strong').textContent = `₹${selectedProvider.price}`;
+  document.getElementById('paymentModal').classList.add('open');
+}
+
+async function handlePayment() {
+  const btn  = document.getElementById('payBtn');
+  const user = TrustFixAuth.getCurrentUser();
+  const date = document.getElementById('bookingDate').value;
+  const time = document.getElementById('bookingTime').value;
+
+  if (!date || !time) { TrustFixUI.toast('Please select a date and time slot', 'error'); return; }
+
+  TrustFixUI.setLoading(btn, true, 'PAY NOW');
+
+  try {
+    const res = await fetch('http://localhost:5000/api/smart-book', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        customer_id: user.user_id,
+        service_id:  selectedProvider.id,
+        date, time,
+        notes: document.getElementById('bookingNotes').value
+      })
+    });
+    const result = await res.json();
+
+    if (res.status === 409 && result.conflict) {
+      TrustFixUI.setLoading(btn, false, 'PAY NOW');
+      closeModal('paymentModal');
+      document.getElementById('bookingModal').classList.add('open');
+      const conflictArea = document.getElementById('bookingConflictArea');
+      conflictArea.style.display = 'block';
+
+      // Alt slots same day — explicitly exclude the conflicting slot
+      const bookedLabel = _hhmmToLabel(time);   // convert e.g. "10:00" -> "10:00 AM"
+      const filteredSlots = (result.alt_slots || []).filter(s => s !== bookedLabel);
+      const altSlotChips = document.getElementById('altSlotChips');
+      altSlotChips.innerHTML = filteredSlots.map(s =>
+        `<span class="slot-chip" style="display:inline-block; width:auto; padding:6px 14px;"
+              onclick="quickSelectSlot('${s}')">${s}</span>`
+      ).join('') || '<span style="font-size:12px; color:var(--on-surface-variant);">No other slots available today.</span>';
+
+      // Next day suggestions
+      const ndSec = document.getElementById('nextDaySection');
+      ndSec.innerHTML = (result.next_day_slots || []).map(nd =>
+        `<p style="font-size:11px;font-weight:600;color:var(--on-surface-variant);margin-bottom:4px;">${nd.label}</p>
+         <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">${nd.slots.map(s =>
+           `<span class="slot-chip" style="display:inline-block;width:auto;padding:5px 12px;"
+                 onclick="quickSelectSlot('${s}')">${s}</span>`
+         ).join('')}</div>`
+      ).join('');
+
+      // Alt providers in same area
+      const altList = document.getElementById('altProviderList');
+      const allAlts = [...(result.alt_providers||[]), ...(result.nearby_providers||[])];
+      if (allAlts.length) {
+        altList.innerHTML = allAlts.map(a =>
+          `<div class="alt-provider-chip">
+             <div>
+               <strong style="color:var(--on-surface);">${a.providerName}</strong>
+               <span style="margin-left:8px;font-size:11px;background:rgba(0,200,100,.12);color:#00c864;padding:2px 7px;border-radius:99px;">Free</span>
+               <br><span style="color:var(--on-surface-variant);">${a.title} • ₹${a.price} • ${a.area}</span>
+             </div>
+             <button onclick="switchAndBook(${a.service_id},'${a.providerName}','${a.title}',${a.price},${a.provider_id})"
+                     style="background:var(--primary-container);color:#1a1400;border:none;padding:6px 14px;border-radius:8px;font-weight:600;cursor:pointer;font-size:12px;">
+               Switch
+             </button>
+           </div>`
+        ).join('');
+      } else {
+        altList.innerHTML = '<span style="font-size:12px;color:var(--on-surface-variant);">No other providers available at this time.</span>';
+      }
+      return;
+    }
+
+    if (!res.ok) {
+      TrustFixUI.setLoading(btn, false, 'PAY NOW');
+      TrustFixUI.toast(result.error || 'Booking failed', 'error');
+      return;
+    }
+
+    // Success
+    if (result.success && result.booking_id) {
+        try {
+            await TrustFixAuth.processPayment({
+                booking_id: result.booking_id,
+                amount: selectedProvider.price,
+                method: selectedPaymentMethod.toUpperCase()
+            });
+        } catch (payErr) {
+            console.error("Payment logging failed:", payErr);
+            // We don't block the user since the booking itself succeeded
+        }
+    }
+
+    TrustFixUI.setLoading(btn, false, 'PAY NOW');
+    TrustFixUI.toast('Booking Confirmed!');
+    setTimeout(() => { window.location.href = 'customer-dashboard.html'; }, 1200);
+
+  } catch(e) {
+    TrustFixUI.setLoading(btn, false, 'PAY NOW');
+    TrustFixUI.toast('Error: ' + e.message, 'error');
+  }
+}
+
+function _hhmmToLabel(hhmm) {
+  // "10:00" -> "10:00 AM",  "14:00" -> "2:00 PM"
+  let [h, m] = hhmm.split(':').map(Number);
+  const ampm = h >= 12 ? 'PM' : 'AM';
+  const h12  = h % 12 || 12;
+  return `${h12}:${String(m).padStart(2,'0')} ${ampm}`;
+}
+
+function quickSelectSlot(slotLabel) {
+  // slotLabel is like '10:00 AM' – need to convert back to HH:MM for the hidden input
+  const [time, ampm] = slotLabel.split(' ');
+  let [h, m] = time.split(':');
+  h = parseInt(h);
+  if (ampm === 'PM' && h !== 12) h += 12;
+  if (ampm === 'AM' && h === 12) h = 0;
+  const val = `${String(h).padStart(2,'0')}:${m}`;
+  document.getElementById('bookingTime').value = val;
+  document.getElementById('bookingConflictArea').style.display = 'none';
+  // Highlight the matching chip in slot grid
+  document.querySelectorAll('.slot-chip').forEach(c => {
+    c.classList.remove('slot-selected');
+    if (c.textContent.trim() === slotLabel) c.classList.add('slot-selected');
+  });
+  TrustFixUI.toast(`Time updated to ${slotLabel}`);
+}
+
+function switchAndBook(sId, pName, sTitle, price, providerId) {
+  selectedProvider     = { name: pName, id: sId, service: sTitle, price };
+  currentProviderId    = providerId;
+  document.getElementById('bookingSummary').textContent = `Requesting ${sTitle} from ${pName}`;
+  document.getElementById('bookingConflictArea').style.display = 'none';
+  document.getElementById('bookingTime').value = '';
+  loadSlots(document.getElementById('bookingDate').value);
+  TrustFixUI.toast(`Switched to ${pName}`);
+}
+
+
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+function selectPayment(el, method) {
+    document.querySelectorAll('.payment-opt').forEach(opt => opt.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedPaymentMethod = method;
+}
+
+// --- EVENT LISTENERS ---
+document.getElementById('providerSearch').addEventListener('input', (e) => {
+  currentNameSearch = e.target.value;
+  renderProviders();
+});
+
+document.querySelectorAll('.cat-chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('.cat-chip').forEach(c => {
+        c.classList.remove('active', 'bg-primary-container', 'text-on-primary');
+        c.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+    });
+    chip.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
+    chip.classList.add('active', 'bg-primary-container', 'text-on-primary');
+    currentCategoryFilter = chip.dataset.category;
+    renderProviders();
+  });
+});
+
+document.addEventListener('DOMContentLoaded', init);
+
+</script>
+</body>
+</html>

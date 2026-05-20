@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>TrustFix | Customer Dashboard</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed": "#221b00",
+                        "on-primary-container": "#705e00",
+                        "surface-variant": "var(--surface-container-highest)",
+                        "inverse-primary": "#705d00",
+                        "inverse-surface": "var(--on-surface)",
+                        "secondary-container": "#474746",
+                        "outline": "#999077",
+                        "primary-container": "#ffd700",
+                        "surface-container-low": "var(--surface-container-low)",
+                        "surface-dim": "var(--bg-color)",
+                        "inverse-on-surface": "#313030",
+                        "on-secondary-container": "#b7b5b4",
+                        "primary-fixed": "#ffe16d",
+                        "surface": "var(--bg-color)",
+                        "on-tertiary": "#303030",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "primary": "#fff6df",
+                        "on-error": "#690005",
+                        "on-tertiary-fixed-variant": "#474746",
+                        "on-tertiary-fixed": "#1b1c1c",
+                        "on-surface": "var(--on-surface)",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-high": "var(--surface-container-high)",
+                        "surface-container-lowest": "var(--surface-container-lowest)",
+                        "on-secondary-fixed": "var(--surface-container-low)",
+                        "on-primary-fixed-variant": "#544600",
+                        "on-tertiary-container": "#5f5f5e",
+                        "tertiary": "#f8f6f5",
+                        "surface-bright": "var(--surface-container-high)",
+                        "error": "#ffb4ab",
+                        "on-surface-variant": "var(--on-surface-variant)",
+                        "error-container": "#93000a",
+                        "outline-variant": "var(--outline-variant)",
+                        "on-primary": "#3a3000",
+                        "background": "var(--bg-color)",
+                        "tertiary-fixed": "#e4e2e1",
+                        "on-secondary-fixed-variant": "#474746",
+                        "surface-container-highest": "var(--surface-container-highest)",
+                        "surface-container": "var(--surface-container)",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "tertiary-container": "#dcd9d9",
+                        "secondary-fixed": "#e5e2e1",
+                        "primary-fixed-dim": "#e9c400",
+                        "surface-tint": "#e9c400",
+                        "on-secondary": "#313030",
+                        "secondary": "#c8c6c5",
+                        "on-background": "var(--on-surface)"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "margin-desktop": "64px",
+                        "container-max": "1280px",
+                        "card-padding": "32px",
+                        "section-gap": "120px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "display-lg-mobile": ["Plus Jakarta Sans"],
+                        "label-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-xl": ["Plus Jakarta Sans"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                        "display-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "display-lg-mobile": ["36px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "display-xl": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --bg-color: #f8f6f5;
+            --text-color: #131313;
+            --on-surface: #131313;
+            --on-surface-variant: #474746;
+            --surface-container: #ffffff;
+            --surface-container-low: #f8f6f5;
+            --surface-container-lowest: #ffffff;
+            --surface-container-high: #f0f0f0;
+            --surface-container-highest: #e5e2e1;
+            --outline-variant: #c8c6c5;
+            --glass-bg: rgba(255, 255, 255, 0.8);
+            --sidebar-active: #e5e2e1;
+            --logo-color: #e9c400;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .logo-text {
+            color: var(--logo-color) !important;
+            transition: color 0.3s ease;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(153, 144, 119, 0.1);
+            transition: background 0.3s ease;
+        }
+        .glow-shadow-yellow {
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.1);
+        }
+        .active-nav-indicator {
+            position: absolute;
+            left: 0;
+            width: 4px;
+            height: 24px;
+            background-color: #ffd700;
+            border-radius: 0 2px 2px 0;
+            display: none;
+        }
+        .sidebar-link.active .active-nav-indicator {
+            display: block;
+        }
+        .sidebar-link.active {
+            background-color: var(--sidebar-active);
+            color: #ffd700;
+        }
+        .dash-panel {
+            display: none;
+        }
+        .dash-panel.active {
+            display: block;
+            animation: fadeIn 0.4s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .status-pill {
+            padding: 4px 12px;
+            border-radius: 99px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .status-pending { background: rgba(255, 215, 0, 0.1); color: #ffd700; border: 1px solid rgba(255, 215, 0, 0.2); }
+        .status-confirmed { background: rgba(0, 150, 255, 0.1); color: #0096ff; border: 1px solid rgba(0, 150, 255, 0.2); }
+        .status-completed { background: rgba(0, 255, 150, 0.1); color: #00ff96; border: 1px solid rgba(0, 255, 150, 0.2); }
+        .status-cancelled { background: rgba(255, 80, 80, 0.1); color: #ff5050; border: 1px solid rgba(255, 80, 80, 0.2); }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal-overlay.open {
+            display: flex;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .input-error {
+            border-color: #ffb4ab !important;
+            background-color: rgba(255, 180, 171, 0.05) !important;
+            box-shadow: 0 0 0 1px #ffb4ab !important;
+        }
+        .error-msg {
+            color: #ffb4ab;
+            font-size: 0.75rem;
+            margin-top: 0.25rem;
+            font-weight: 600;
+            display: none;
+        }
+        .error-msg.active { display: block; }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        .shake { animation: shake 0.2s ease-in-out 0s 2; }
+        
+        .btn-disabled {
+            opacity: 0.5;
+            cursor: not-allowed !important;
+            filter: grayscale(1);
+        }
+
+        /* Global Page Loader Overlay */
+        #global-auth-loader {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-color);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 20px;
+            transition: opacity 0.4s ease;
+        }
+        #global-auth-loader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .auth-spinner {
+            width: 48px;
+            height: 48px;
+            border: 4px solid var(--surface-container-highest);
+            border-top: 4px solid var(--logo-color);
+            border-radius: 50%;
+            animation: auth-spin 1s linear infinite;
+        }
+        @keyframes auth-spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+
+</head>
+<body class="flex min-h-screen">
+    <!-- Global Auth Loader -->
+    <div id="global-auth-loader">
+        <div class="auth-spinner"></div>
+        <p class="text-label-md font-label-md text-on-surface-variant uppercase tracking-[0.2em]">Verifying Authentication...</p>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="w-64 bg-surface-container-lowest border-r border-outline-variant/10 flex flex-col fixed h-full z-40">
+        <div class="px-8 py-10">
+            <span class="text-headline-sm font-headline-md font-extrabold logo-text tracking-tight uppercase">TRUSTFIX<span class="text-primary-container">.</span></span>
+        </div>
+        <nav class="flex-grow px-4 space-y-2">
+            <button class="sidebar-link active relative flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:text-primary transition-all duration-200 group rounded-lg w-full text-left" data-panel="dashboard">
+                <div class="active-nav-indicator"></div>
+                <span class="material-symbols-outlined text-[20px]" data-icon="dashboard">dashboard</span>
+                <span class="font-label-md text-label-md">Dashboard</span>
+            </button>
+            <button class="sidebar-link relative flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:text-primary transition-all duration-200 group rounded-lg w-full text-left" data-panel="search">
+                <div class="active-nav-indicator"></div>
+                <span class="material-symbols-outlined text-[20px]" data-icon="add_box">add_box</span>
+                <span class="font-label-md text-label-md">Book Service</span>
+            </button>
+            <button class="sidebar-link relative flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:text-primary transition-all duration-200 group rounded-lg w-full text-left" data-panel="bookings">
+                <div class="active-nav-indicator"></div>
+                <span class="material-symbols-outlined text-[20px]" data-icon="event_note">event_note</span>
+                <span class="font-label-md text-label-md">My Bookings</span>
+            </button>
+            <button class="sidebar-link relative flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:text-primary transition-all duration-200 group rounded-lg w-full text-left" data-panel="reviews">
+                <div class="active-nav-indicator"></div>
+                <span class="material-symbols-outlined text-[20px]" data-icon="rate_review">rate_review</span>
+                <span class="font-label-md text-label-md">Reviews</span>
+            </button>
+            <button class="sidebar-link relative flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:text-primary transition-all duration-200 group rounded-lg w-full text-left" data-panel="complaints">
+                <div class="active-nav-indicator"></div>
+                <span class="material-symbols-outlined text-[20px]" data-icon="report_problem">report_problem</span>
+                <span class="font-label-md text-label-md">Complaints</span>
+            </button>
+        </nav>
+        <div class="p-6 border-t border-outline-variant/10 space-y-4">
+
+            <div class="flex items-center gap-4">
+                <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary font-bold text-label-md" id="userAvatar">
+                    U
+                </div>
+                <div>
+                    <p class="text-label-md font-label-md text-on-surface" id="userName">User</p>
+                    <button class="text-[12px] text-primary-container hover:underline" onclick="TrustFixAuth.logout()">Logout</button>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content Canvas -->
+    <main class="ml-64 flex-grow p-margin-desktop bg-background">
+        <!-- Header Section -->
+        <header class="flex justify-between items-center mb-10">
+            <div>
+                <h1 class="text-headline-md font-headline-md text-on-surface" id="panelTitle">Dashboard</h1>
+                <p class="text-on-surface-variant text-body-md mt-1">Manage your professional service ecosystem.</p>
+            </div>
+            <div class="flex gap-4">
+                <button class="flex items-center gap-2 px-6 py-2 bg-primary-container text-on-primary-fixed font-label-md rounded-lg hover:scale-[1.02] transition-all glow-shadow-yellow active:scale-[0.98]" onclick="switchPanel('search')">
+                    <span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+                    NEW BOOKING
+                </button>
+                <a class="flex items-center gap-2 px-4 py-2 border border-outline-variant/20 rounded-lg text-label-md font-label-md text-on-surface hover:bg-surface-container-high transition-all" href="index.html">
+                    <span class="material-symbols-outlined text-[18px]" data-icon="home">home</span>
+                    Home
+                </a>
+            </div>
+        </header>
+
+
+            <div class="dash-content">
+                <!-- ═══ DASHBOARD PANEL ═══ -->
+                <div class="dash-panel active" id="panel-dashboard">
+                    <section class="grid grid-cols-1 md:grid-cols-4 gap-gutter mb-12" id="dashStats">
+                        <!-- Stats cards will be rendered here by JS -->
+                    </section>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter items-start">
+                        <section class="lg:col-span-2 glass-card p-card-padding rounded-xl">
+                            <div class="flex items-center justify-between mb-8">
+                                <h3 class="text-headline-sm font-headline-sm text-on-surface flex items-center gap-3">
+                                    <span class="material-symbols-outlined text-primary-container" data-icon="history">history</span>
+                                    Recent Bookings
+                                </h3>
+                                <button class="text-primary-container font-label-md text-label-md hover:underline" onclick="switchPanel('bookings')">View All</button>
+                            </div>
+                            <div id="dashRecentBookings" class="space-y-4">
+                                <!-- Recent bookings list or empty state will be rendered here -->
+                            </div>
+                        </section>
+
+                        <section class="glass-card p-card-padding rounded-xl flex flex-col">
+                            <h3 class="text-headline-sm font-headline-sm text-on-surface mb-4">Quick Feedback</h3>
+                            <p class="text-body-md text-on-surface-variant mb-6 leading-relaxed">
+                                Did you enjoy your last service? Leave a review to help others find verified, high-quality professionals.
+                            </p>
+                            <button class="w-full bg-primary-container text-on-primary-fixed font-label-md text-label-md py-4 rounded-lg flex items-center justify-center gap-2 hover:scale-[1.02] transition-all glow-shadow-yellow active:scale-[0.98] group" onclick="switchPanel('reviews')">
+                                <span class="material-symbols-outlined group-hover:scale-110 transition-transform">rate_review</span>
+                                WRITE A REVIEW
+                            </button>
+                        </section>
+                    </div>
+                </div>
+
+                <!-- ═══ SEARCH PANEL ═══ -->
+                <div class="dash-panel" id="panel-search">
+                    <div class="glass-card p-6 rounded-xl mb-8 flex items-center gap-4 focus-within:border-primary-container transition-colors">
+                        <span class="material-symbols-outlined text-primary-container">search</span>
+                        <input type="text" id="serviceSearch" placeholder="Search for plumbers, electricians, cleaners..." class="bg-transparent border-none focus:ring-0 text-on-surface w-full font-body-md placeholder:text-on-surface-variant/50" oninput="renderSearch()">
+                    </div>
+                    <div class="flex gap-3 overflow-x-auto pb-4 mb-8 no-scrollbar" id="catChips">
+                        <button class="cat-chip active px-6 py-2 rounded-lg text-sm font-semibold bg-primary-container text-on-primary-fixed whitespace-nowrap transition-all shadow-lg shadow-primary-container/20" data-category="all">All</button>
+                        <button class="cat-chip px-6 py-2 rounded-lg text-sm font-semibold bg-surface-container-high text-on-surface-variant hover:text-on-surface border border-outline-variant/20 whitespace-nowrap transition-all" data-category="plumbing">Plumbing</button>
+                        <button class="cat-chip px-6 py-2 rounded-lg text-sm font-semibold bg-surface-container-high text-on-surface-variant hover:text-on-surface border border-outline-variant/20 whitespace-nowrap transition-all" data-category="electrical">Electrical</button>
+                        <button class="cat-chip px-6 py-2 rounded-lg text-sm font-semibold bg-surface-container-high text-on-surface-variant hover:text-on-surface border border-outline-variant/20 whitespace-nowrap transition-all" data-category="cleaning">Cleaning</button>
+                        <button class="cat-chip px-6 py-2 rounded-lg text-sm font-semibold bg-surface-container-high text-on-surface-variant hover:text-on-surface border border-outline-variant/20 whitespace-nowrap transition-all" data-category="carpentry">Carpentry</button>
+                        <button class="cat-chip px-6 py-2 rounded-lg text-sm font-semibold bg-surface-container-high text-on-surface-variant hover:text-on-surface border border-outline-variant/20 whitespace-nowrap transition-all" data-category="gardening">Gardening</button>
+                        <button class="cat-chip px-6 py-2 rounded-lg text-sm font-semibold bg-surface-container-high text-on-surface-variant hover:text-on-surface border border-outline-variant/20 whitespace-nowrap transition-all" data-category="cooking">Cooking</button>
+                        <button class="cat-chip px-6 py-2 rounded-lg text-sm font-semibold bg-surface-container-high text-on-surface-variant hover:text-on-surface border border-outline-variant/20 whitespace-nowrap transition-all" data-category="car wash">Car Wash</button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter" id="providerGrid">
+                        <!-- Provider cards will be rendered here -->
+                    </div>
+                </div>
+
+                <!-- ═══ BOOKINGS PANEL ═══ -->
+                <div class="dash-panel" id="panel-bookings">
+                    <div class="glass-card p-card-padding rounded-xl">
+                        <h3 class="text-headline-sm font-headline-sm text-on-surface mb-8">My Booking History</h3>
+                        <div id="fullBookingsList" class="space-y-4">
+                            <!-- All bookings will be rendered here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ═══ REVIEWS PANEL ═══ -->
+                <div class="dash-panel" id="panel-reviews">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+                        <div class="lg:col-span-1 glass-card p-card-padding rounded-xl">
+                            <h3 class="text-headline-sm font-headline-sm text-on-surface mb-6">Write a Review</h3>
+                            <form id="reviewForm" class="space-y-6">
+                                <div>
+                                    <label class="block text-label-md text-on-surface-variant mb-2">Select Booking</label>
+                                    <select class="w-full bg-surface-container-low border-outline-variant rounded-lg text-on-surface focus:border-primary-container focus:ring-0" id="reviewBookingSelect" required></select>
+                                </div>
+                                <div>
+                                    <label class="block text-label-md text-on-surface-variant mb-2">Rating</label>
+                                    <div id="starRating" class="flex gap-2 text-2xl cursor-pointer">
+                                        <span data-val="1" class="material-symbols-outlined">star</span>
+                                        <span data-val="2" class="material-symbols-outlined">star</span>
+                                        <span data-val="3" class="material-symbols-outlined">star</span>
+                                        <span data-val="4" class="material-symbols-outlined">star</span>
+                                        <span data-val="5" class="material-symbols-outlined">star</span>
+                                    </div>
+                                    <input type="hidden" id="selectedRating" value="5">
+                                </div>
+                                <div>
+                                    <label class="block text-label-md text-on-surface-variant mb-2">Your Experience</label>
+                                    <textarea class="w-full bg-surface-container-low border-outline-variant rounded-lg text-on-surface h-32 focus:border-primary-container focus:ring-0" id="reviewComment" placeholder="Tell us about the service quality..." required></textarea>
+                                </div>
+                                <button type="submit" class="w-full bg-primary-container text-on-primary-fixed py-4 rounded-xl font-bold hover:scale-[1.02] transition-all glow-shadow-yellow active:scale-[0.98]">SUBMIT REVIEW</button>
+                            </form>
+                        </div>
+                        <div class="lg:col-span-2 glass-card p-card-padding rounded-xl">
+                            <h3 class="text-headline-sm font-headline-sm text-on-surface mb-6">My Reviews</h3>
+                            <div id="myReviewsList" class="space-y-4"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ═══ COMPLAINTS PANEL ═══ -->
+                <div class="dash-panel" id="panel-complaints">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+                        <div class="lg:col-span-1 glass-card p-card-padding rounded-xl">
+                            <h3 class="text-headline-sm font-headline-sm text-error mb-6">File a Complaint</h3>
+                            <form id="complaintForm" class="space-y-6">
+                                <div>
+                                    <label class="block text-label-md text-on-surface-variant mb-2">Booking</label>
+                                    <select class="w-full bg-surface-container-low border-outline-variant rounded-lg text-on-surface focus:border-error focus:ring-0" id="complaintBookingSelect" required></select>
+                                </div>
+                                <div>
+                                    <label class="block text-label-md text-on-surface-variant mb-2">Issue Type</label>
+                                    <select class="w-full bg-surface-container-low border-outline-variant rounded-lg text-on-surface focus:border-error focus:ring-0" id="complaintType" required>
+                                        <option value="">Select issue...</option>
+                                        <option value="Overcharged">Overcharged</option>
+                                        <option value="Poor Quality">Poor Quality</option>
+                                        <option value="No Show">No Show</option>
+                                        <option value="Property Damage">Property Damage</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-label-md text-on-surface-variant mb-2">Details</label>
+                                    <textarea class="w-full bg-surface-container-low border-outline-variant rounded-lg text-on-surface h-32 focus:border-error focus:ring-0" id="complaintDesc" placeholder="Please describe exactly what happened..." required></textarea>
+                                </div>
+                                <button type="submit" class="w-full bg-error text-on-error py-4 rounded-xl font-bold hover:scale-[1.02] transition-all active:scale-[0.98]">FILE COMPLAINT</button>
+                            </form>
+                        </div>
+                        <div class="lg:col-span-2 glass-card p-card-padding rounded-xl">
+                            <h3 class="text-headline-sm font-headline-sm text-on-surface mb-6">Complaint History</h3>
+                            <div id="myComplaintsList" class="space-y-4"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ═══ BOOKING MODAL ═══ -->
+    <div class="modal-overlay" id="bookingModal">
+        <div class="glass-card p-card-padding rounded-2xl w-full max-w-lg relative">
+            <button class="absolute top-4 right-4 text-on-surface-variant hover:text-on-surface" onclick="closeModal('bookingModal')">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+            <h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Book Service</h3>
+            <p class="text-on-surface-variant text-body-md mb-8" id="bookingSummary">Requesting service...</p>
+            
+            <div class="space-y-6">
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-label-md text-on-surface-variant mb-2">Date</label>
+                        <input type="date" class="w-full bg-surface-container-low border-outline-variant rounded-lg text-on-surface" id="bookingDate" oninput="validateBookingRealtime()">
+                        <div id="dateError" class="error-msg">Cannot book services for past dates.</div>
+                    </div>
+                    <div>
+                        <label class="block text-label-md text-on-surface-variant mb-2">Time</label>
+                        <input type="time" class="w-full bg-surface-container-low border-outline-variant rounded-lg text-on-surface" id="bookingTime" min="08:00" max="19:00" oninput="validateBookingRealtime()">
+                        <div id="timeError" class="error-msg">Please select a future slot between 08:00 AM - 07:00 PM.</div>
+                    </div>
+                </div>
+
+                <div id="bookingConflictArea" class="hidden p-4 bg-error-container/20 border border-error/20 rounded-xl">
+                    <p class="text-error font-bold flex items-center gap-2 mb-3">
+                        <span class="material-symbols-outlined">warning</span> Provider Busy
+                    </p>
+                    <div id="suggestedSlots" class="mb-4">
+                        <p class="text-xs text-on-surface-variant mb-2 uppercase font-bold">Suggested Slots:</p>
+                        <div id="slotChips" class="flex flex-wrap gap-2"></div>
+                    </div>
+                    <div id="suggestedProviders">
+                        <p class="text-xs text-on-surface-variant mb-2 uppercase font-bold">Alternative Providers:</p>
+                        <div id="altProviderList" class="space-y-2"></div>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-label-md text-on-surface-variant mb-2">Special Instructions</label>
+                    <textarea class="w-full bg-surface-container-low border-outline-variant rounded-lg text-on-surface" id="bookingNotes" placeholder="Any specific requirements?" rows="3"></textarea>
+                </div>
+
+                <button class="w-full bg-primary-container text-on-primary-container py-4 rounded-xl font-bold text-lg hover:scale-[1.02] transition-transform shadow-lg shadow-primary-container/20" id="payBtn" onclick="handlePayment()">
+                    Confirm Booking
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script>
+        let currentCategoryFilter = 'all';
+        let selectedRating = 5;
+        let selectedProvider = null;
+
+        async function init() {
+            const user = await TrustFixAuth.onReady();
+
+            if (!user || user.role.toLowerCase() !== 'customer') {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Centralized session observer for real-time synchronization
+            TrustFixAuth.onChange((updatedUser) => {
+                if (!updatedUser) { window.location.href = 'login.html'; return; }
+                document.getElementById('userName').textContent = updatedUser.name || 'User';
+                // Trigger re-renders if the active panel depends on user state
+                const activePanel = document.querySelector('.sidebar-link.active')?.dataset.panel;
+                if (activePanel === 'dashboard') renderDashboard();
+                if (activePanel === 'reviews') renderReviews();
+            });
+
+            document.getElementById('global-auth-loader').classList.add('hidden');
+            document.getElementById('userName').textContent = user.name || 'User';
+            const avatarText = (user.name || 'U').split(' ').map(n=>n[0]).join('').toUpperCase();
+            document.getElementById('userAvatar').textContent = avatarText;
+
+            setupNavigation();
+            setupStarRating();
+            await renderDashboard();
+        }
+
+        function switchPanel(p) {
+            const links = document.querySelectorAll('.sidebar-link');
+            const panels = document.querySelectorAll('.dash-panel');
+            const titleEl = document.getElementById('panelTitle');
+            const titles = {dashboard:'Dashboard',search:'Book Service',bookings:'My Bookings',reviews:'Reviews',complaints:'Complaints'};
+
+            links.forEach(l => l.classList.toggle('active', l.dataset.panel === p));
+            panels.forEach(pan => pan.classList.toggle('active', pan.id === 'panel-' + p));
+            titleEl.textContent = titles[p] || 'Dashboard';
+
+            if (p === 'dashboard') renderDashboard();
+            if (p === 'search') renderSearch();
+            if (p === 'bookings') renderFullBookings();
+            if (p === 'reviews') renderReviews();
+            if (p === 'complaints') renderComplaints();
+        }
+
+        function setupNavigation() {
+            document.querySelectorAll('.sidebar-link').forEach(link => {
+                link.addEventListener('click', () => switchPanel(link.dataset.panel));
+            });
+
+            document.querySelectorAll('.cat-chip').forEach(chip => {
+                chip.addEventListener('click', () => {
+                    document.querySelectorAll('.cat-chip').forEach(c => {
+                        c.classList.remove('active', 'bg-primary-container', 'text-on-primary-container');
+                        c.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+                    });
+                    chip.classList.add('active', 'bg-primary-container', 'text-on-primary-container');
+                    chip.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
+                    currentCategoryFilter = chip.dataset.category;
+                    renderSearch();
+                });
+            });
+        }
+
+        async function renderDashboard() {
+            const user = TrustFixAuth.getCurrentUser();
+            const bookings = await TrustFixAuth.getCustomerBookings(user.user_id);
+            
+            const total = bookings.length;
+            const completed = bookings.filter(b=>(b.status||'').toLowerCase()==='completed').length;
+            const active = bookings.filter(b=>['pending','confirmed'].includes((b.status||'').toLowerCase())).length;
+
+            document.getElementById('dashStats').innerHTML = `
+                <div class="glass-card p-card-padding rounded-xl relative overflow-hidden group hover:scale-[1.02] transition-transform duration-300">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <span class="material-symbols-outlined text-[64px]" data-icon="list_alt">list_alt</span>
+                    </div>
+                    <p class="text-label-md font-label-md text-on-surface-variant uppercase tracking-widest mb-2">Total Bookings</p>
+                    <h2 class="text-display-lg font-display-lg text-on-surface">${total}</h2>
+                    <div class="flex items-center gap-2 mt-4 text-on-surface-variant text-label-md">
+                        <span class="w-2 h-2 rounded-full bg-primary-container"></span>
+                        Lifetime
+                    </div>
+                </div>
+                <div class="glass-card p-card-padding rounded-xl relative overflow-hidden group hover:scale-[1.02] transition-transform duration-300">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <span class="material-symbols-outlined text-[64px]" data-icon="check_circle">check_circle</span>
+                    </div>
+                    <p class="text-label-md font-label-md text-on-surface-variant uppercase tracking-widest mb-2">Completed</p>
+                    <h2 class="text-display-lg font-display-lg text-on-surface">${completed}</h2>
+                    <div class="flex items-center gap-2 mt-4 text-on-surface-variant text-label-md">
+                        <span class="w-2 h-2 rounded-full bg-primary-container"></span>
+                        Successfully Finished
+                    </div>
+                </div>
+                <div class="glass-card p-card-padding rounded-xl relative overflow-hidden group hover:scale-[1.02] transition-transform duration-300">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <span class="material-symbols-outlined text-[64px]" data-icon="pending">pending</span>
+                    </div>
+                    <p class="text-label-md font-label-md text-on-surface-variant uppercase tracking-widest mb-2">Active</p>
+                    <h2 class="text-display-lg font-display-lg text-on-surface">${active}</h2>
+                    <div class="flex items-center gap-2 mt-4 text-on-surface-variant text-label-md">
+                        <span class="w-2 h-2 rounded-full bg-primary-container"></span>
+                        In Progress
+                    </div>
+                </div>
+                <div class="glass-card p-card-padding rounded-xl relative overflow-hidden group hover:scale-[1.02] transition-transform duration-300">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <span class="material-symbols-outlined text-[64px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+                    </div>
+                    <p class="text-label-md font-label-md text-on-surface-variant uppercase tracking-widest mb-2">Avg Rating</p>
+                    <h2 class="text-display-lg font-display-lg text-primary-container">4.8</h2>
+                    <div class="flex items-center gap-2 mt-4 text-on-surface-variant text-label-md">
+                        <span class="w-2 h-2 rounded-full bg-primary-container"></span>
+                        Based on feedback
+                    </div>
+                </div>
+            `;
+
+            const recent = bookings.slice(-3).reverse();
+            const recentContainer = document.getElementById('dashRecentBookings');
+            if (recent.length) {
+                recentContainer.innerHTML = recent.map(b => `
+                    <div class="flex items-center justify-between p-4 bg-surface-container-low border border-outline-variant/10 rounded-xl hover:bg-surface-container-highest transition-colors">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-lg bg-primary-container/20 flex items-center justify-center text-primary-container">
+                                <span class="material-symbols-outlined">${getCategoryIcon(b.category)}</span>
+                            </div>
+                            <div>
+                                <p class="text-on-surface font-bold">${b.service}</p>
+                                <p class="text-on-surface-variant text-sm">${b.providerName} · ${formatBookingDate(b.booking_date)}</p>
+                            </div>
+                        </div>
+                        <span class="status-pill status-${(b.status||'').toLowerCase()}">${b.status}</span>
+                    </div>
+                `).join('');
+            } else {
+                recentContainer.innerHTML = `
+                    <div class="flex-grow flex flex-col items-center justify-center text-center p-8 bg-surface-container-low/50 border border-dashed border-outline-variant/40 rounded-lg">
+                        <div class="w-16 h-16 rounded-full bg-secondary-container/30 flex items-center justify-center mb-4">
+                            <span class="material-symbols-outlined text-on-surface-variant text-3xl">inventory_2</span>
+                        </div>
+                        <p class="text-body-lg font-body-lg text-on-surface-variant mb-2">No bookings yet.</p>
+                        <button class="mt-6 border border-primary-container text-primary-container px-6 py-2 rounded-lg font-label-md text-label-md hover:bg-primary-container hover:text-on-primary-container transition-colors" onclick="switchPanel('search')">
+                            Schedule Your First Service
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        function getCategoryIcon(cat) {
+            const icons = {
+                'Plumbing': 'plumbing',
+                'Electrical': 'electrical_services',
+                'Cleaning': 'cleaning_services',
+                'Carpentry': 'handyman',
+                'Gardening': 'yard',
+                'Cooking': 'cooking',
+                'Car Wash': 'local_car_wash'
+            };
+            return icons[cat] || 'construction';
+        }
+
+        async function renderSearch() {
+            const query = document.getElementById('serviceSearch').value.toLowerCase();
+            const user = TrustFixAuth.getCurrentUser();
+            const grid = document.getElementById('providerGrid');
+            
+            const result = await TrustFixAuth.getFilteredProviders(user.area_id || 'all', currentCategoryFilter);
+            const services = result.services;
+            
+            grid.innerHTML = '';
+            if (result.fallback) {
+                grid.innerHTML = `<div class="col-span-full p-4 bg-primary-container/10 border border-primary-container/20 rounded-xl text-primary-container text-sm flex items-center gap-3 mb-4">
+                    <span class="material-symbols-outlined">info</span> ${result.message}
+                </div>`;
+            }
+            
+            const filtered = services.filter(s => 
+                s.title.toLowerCase().includes(query) || s.providerName.toLowerCase().includes(query)
+            );
+
+            if (filtered.length) {
+                grid.innerHTML += filtered.map(s => {
+                    const safeProvider = s.providerName.replace(/'/g, "\\'");
+                    const safeTitle = s.title.replace(/'/g, "\\'");
+                    return `
+                        <div class="glass-card p-6 rounded-2xl border border-outline-variant/10 hover:border-primary-container/40 hover:scale-[1.02] transition-all group">
+                            <div class="flex justify-between items-start mb-6">
+                                <div class="w-12 h-12 rounded-xl bg-primary-container/20 flex items-center justify-center text-primary-container mb-4">
+                                    <span class="material-symbols-outlined text-3xl">${getCategoryIcon(s.category)}</span>
+                                </div>
+                                <div class="text-primary-container font-bold text-xl">₹${s.price}</div>
+                            </div>
+                            <h4 class="text-on-surface font-bold text-lg mb-1">${s.title}</h4>
+                            <p class="text-on-surface-variant text-sm mb-4">${s.providerName}</p>
+                            <div class="flex items-center gap-4 text-xs text-on-surface-variant mb-6">
+                                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">location_on</span> ${s.area}</span>
+                                <span class="flex items-center gap-1 text-primary-container font-bold">
+                                    <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span> ${s.reliability_score || 85}
+                                </span>
+                            </div>
+                            <button class="w-full py-3 bg-secondary-container text-on-surface rounded-xl font-bold group-hover:bg-primary-container group-hover:text-on-primary-container transition-all" onclick="bookNow('${safeProvider}', ${s.service_id}, '${safeTitle}', ${s.price})">
+                                Book Now
+                            </button>
+                        </div>
+                    `;
+                }).join('');
+            } else {
+                grid.innerHTML = '<div class="col-span-full py-20 text-center text-on-surface-variant">No professional services match your criteria.</div>';
+            }
+        }
+
+        async function bookNow(pName, sId, sTitle, price) {
+            if (!TrustFixAuth.requireAuth(`book ${sTitle}`)) return;
+            
+            // Ensure min date is set to today (local time)
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            const todayLocal = `${year}-${month}-${day}`;
+            
+            const dateInput = document.getElementById('bookingDate');
+            if (dateInput) {
+                dateInput.setAttribute('min', todayLocal);
+                dateInput.value = todayLocal;
+            }
+
+            // Reset errors
+            document.querySelectorAll('.error-msg').forEach(m => m.classList.remove('active'));
+            document.querySelectorAll('input').forEach(i => i.classList.remove('input-error'));
+            document.getElementById('payBtn').classList.remove('btn-disabled');
+
+            selectedProvider = { name: pName, id: sId, service: sTitle, price: price };
+            document.getElementById('bookingSummary').textContent = `Requesting ${sTitle} from ${pName}`;
+            document.getElementById('bookingModal').classList.add('open');
+            
+            validateBookingRealtime();
+        }
+
+        function validateBookingRealtime() {
+            const dateInput = document.getElementById('bookingDate');
+            const timeInput = document.getElementById('bookingTime');
+            const dateError = document.getElementById('dateError');
+            const timeError = document.getElementById('timeError');
+            const submitBtn = document.getElementById('payBtn');
+
+            const dateVal = dateInput.value;
+            const timeVal = timeInput.value;
+            
+            const now = new Date();
+            const todayStr = now.toISOString().split('T')[0];
+            
+            let isDateValid = true;
+            let isTimeValid = true;
+
+            if (dateVal && dateVal < todayStr) {
+                isDateValid = false;
+                dateInput.classList.add('input-error');
+                dateError.classList.add('active');
+            } else {
+                dateInput.classList.remove('input-error');
+                dateError.classList.remove('active');
+            }
+
+            if (dateVal === todayStr && timeVal) {
+                const selectedTime = new Date(`${dateVal} ${timeVal}`);
+                if (selectedTime < now) {
+                    isTimeValid = false;
+                    timeError.textContent = "Please select a future time slot.";
+                    timeInput.classList.add('input-error');
+                    timeError.classList.add('active');
+                } else if (timeVal < "08:00" || timeVal > "21:00") {
+                    isTimeValid = false;
+                    timeError.textContent = "Hours: 08:00 AM - 09:00 PM only.";
+                    timeInput.classList.add('input-error');
+                    timeError.classList.add('active');
+                } else {
+                    timeInput.classList.remove('input-error');
+                    timeError.classList.remove('active');
+                }
+            } else if (timeVal && (timeVal < "08:00" || timeVal > "21:00")) {
+                isTimeValid = false;
+                timeError.textContent = "Hours: 08:00 AM - 09:00 PM only.";
+                timeInput.classList.add('input-error');
+                timeError.classList.add('active');
+            } else {
+                timeInput.classList.remove('input-error');
+                timeError.classList.remove('active');
+            }
+
+            if (!isDateValid || !isTimeValid) {
+                submitBtn.classList.add('btn-disabled');
+                submitBtn.disabled = true;
+            } else {
+                submitBtn.classList.remove('btn-disabled');
+                submitBtn.disabled = false;
+            }
+
+            return isDateValid && isTimeValid;
+        }
+
+        async function handlePayment() {
+            const modal = document.querySelector('#bookingModal .glass-card');
+            if (!validateBookingRealtime()) {
+                modal.classList.add('shake');
+                setTimeout(() => modal.classList.remove('shake'), 400);
+                return;
+            }
+
+            const btn = document.getElementById('payBtn');
+            const user = TrustFixAuth.getCurrentUser();
+            const date = document.getElementById('bookingDate').value;
+            const time = document.getElementById('bookingTime').value;
+            const notes = document.getElementById('bookingNotes').value;
+
+            if (!date || !time) { TrustFixUI.toast('Please select date and time', 'error'); return; }
+            const conflictArea = document.getElementById('bookingConflictArea');
+            conflictArea.classList.add('hidden');
+
+            try {
+                const fullDate = `${date} ${time}`;
+                const result = await TrustFixAuth.addBooking({
+                    customer_id: user.user_id,
+                    service_id: selectedProvider.id,
+                    date: fullDate,
+                    notes: notes
+                });
+                
+                if (result.error === 'Busy') {
+                    TrustFixUI.setLoading(btn, false);
+                    conflictArea.classList.remove('hidden');
+                    
+                    document.getElementById('slotChips').innerHTML = result.suggestions.map(s => `
+                        <button class="px-3 py-1 bg-primary-container/20 text-primary-container rounded-lg text-xs font-bold hover:bg-primary-container hover:text-on-primary-container transition-all" onclick="selectSlot('${s}')">${s}</button>
+                    `).join('');
+                    
+                    document.getElementById('altProviderList').innerHTML = result.alternatives.map(a => `
+                        <div class="flex justify-between items-center p-3 bg-surface-container-high rounded-lg text-xs">
+                            <div><p class="font-bold text-on-surface">${a.providerName}</p><p class="text-on-surface-variant">${a.title}</p></div>
+                            <button class="bg-primary-container text-on-primary-container px-3 py-1 rounded-md font-bold" onclick="switchAndBook(${a.service_id}, '${a.providerName}', '${a.title}', ${a.price})">Book Instead</button>
+                        </div>
+                    `).join('');
+                    return;
+                }
+
+                TrustFixUI.setLoading(btn, false);
+                TrustFixUI.toast('Booking Confirmed!');
+                closeModal('bookingModal');
+                await renderDashboard();
+            } catch (e) {
+                TrustFixUI.setLoading(btn, false);
+                TrustFixUI.toast('Booking Failed: ' + e.message, 'error');
+            }
+        }
+
+        function selectSlot(timeStr) {
+            const parts = timeStr.split(' ');
+            let [h, m] = parts[0].split(':');
+            if (parts[1] === 'PM' && h !== '12') h = parseInt(h) + 12;
+            if (parts[1] === 'AM' && h === '12') h = '00';
+            document.getElementById('bookingTime').value = `${h}:${m}`;
+            document.getElementById('bookingConflictArea').classList.add('hidden');
+        }
+
+        function switchAndBook(sId, pName, sTitle, price) {
+            selectedProvider = { name: pName, id: sId, service: sTitle, price: price };
+            document.getElementById('bookingSummary').textContent = `Requesting ${sTitle} from ${pName}`;
+            document.getElementById('bookingConflictArea').classList.add('hidden');
+            TrustFixUI.toast(`Switched to ${pName}`);
+        }
+
+        function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+        async function renderFullBookings() {
+            const user = TrustFixAuth.getCurrentUser();
+            const bookings = await TrustFixAuth.getCustomerBookings(user.user_id);
+            const container = document.getElementById('fullBookingsList');
+            
+            if (bookings.length) {
+                container.innerHTML = bookings.reverse().map(b => {
+                    const isCancellable = ['Pending', 'Confirmed'].includes(b.status);
+                    const showPhone = ['Confirmed', 'Completed'].includes(b.status) && b.providerPhone;
+                    return `
+                        <div class="flex items-center justify-between p-6 bg-surface-container-low border border-outline-variant/10 rounded-2xl hover:bg-surface-container-highest transition-colors group">
+                            <div class="flex items-center gap-6">
+                                <div class="w-14 h-14 rounded-xl bg-primary-container/20 flex items-center justify-center text-primary-container">
+                                    <span class="material-symbols-outlined text-3xl">${getCategoryIcon(b.category)}</span>
+                                </div>
+                                <div>
+                                    <p class="text-on-surface font-bold text-lg">${b.service}</p>
+                                    <p class="text-on-surface-variant">${b.providerName}</p>
+                                    ${showPhone ? `
+                                    <a href="tel:+91${b.providerPhone}" class="inline-flex items-center gap-1.5 mt-1.5 px-3 py-1 bg-green-500/15 border border-green-500/30 rounded-full text-green-400 text-xs font-bold hover:bg-green-500/25 transition-colors">
+                                        <span class="material-symbols-outlined text-[14px]">call</span>
+                                        +91 ${b.providerPhone}
+                                    </a>` : (b.status === 'Pending' ? `<p class="text-[11px] text-on-surface-variant/60 mt-1 italic">Phone shared after provider confirms</p>` : '')}
+                                    ${b.payment_status === 'Completed' ? `
+                                    <div class="flex items-center gap-1 mt-2 text-[10px] font-bold text-primary-container">
+                                        <span class="material-symbols-outlined text-[14px]">verified</span> PAID
+                                    </div>` : ''}
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-8">
+                                <div class="text-right">
+                                    <p class="text-on-surface font-bold text-sm">${formatBookingDate(b.booking_date)}</p>
+                                    <p class="text-primary-container font-bold">₹${b.price}</p>
+                                </div>
+                                <div class="flex flex-col items-end gap-2">
+                                    <span class="status-pill status-${b.status.toLowerCase()} min-w-[100px] text-center">${b.status}</span>
+                                    ${isCancellable ? `
+                                        <button onclick="cancelBooking(${b.booking_id})" class="text-[10px] text-error uppercase font-bold tracking-widest hover:underline opacity-0 group-hover:opacity-100 transition-opacity">
+                                            Cancel Booking
+                                        </button>
+                                    ` : ''}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            } else {
+                container.innerHTML = '<div class="py-20 text-center text-on-surface-variant">No booking records found.</div>';
+            }
+        }
+
+        async function cancelBooking(id) {
+            if (!confirm('Are you sure you want to cancel this booking? Slot will be freed.')) return;
+            
+            try {
+                const result = await TrustFixAuth.updateBookingStatus(id, 'Cancelled');
+                if (result.success) {
+                    TrustFixUI.toast('Booking Cancelled', 'error');
+                    // Real-time update is handled by auth.js refreshSession + onChange
+                    // but we manually re-render dashboards for instant feel
+                    await renderDashboard();
+                }
+            } catch (e) {
+                TrustFixUI.toast('Cancellation failed: ' + e.message, 'error');
+            }
+        }
+
+        async function renderReviews() {
+            const user = TrustFixAuth.getCurrentUser();
+            const bookings = await TrustFixAuth.getCustomerBookings(user.user_id);
+            const reviewable = bookings.filter(b => b.status === 'Completed');
+            
+            const select = document.getElementById('reviewBookingSelect');
+            select.innerHTML = '<option value="">Choose a service...</option>' + 
+                reviewable.map(b => `<option value="${b.booking_id}">${b.service} by ${b.providerName}</option>`).join('');
+
+            const response = await TrustFixAuth._fetch(`/reviews/customer/${user.user_id}`);
+            const reviews = await response.json();
+            const container = document.getElementById('myReviewsList');
+            
+            if (reviews.length) {
+                container.innerHTML = reviews.map(r => `
+                    <div class="p-6 bg-surface-container-low border border-outline-variant/10 rounded-2xl">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <p class="text-on-surface font-bold">${r.service}</p>
+                                <p class="text-on-surface-variant text-xs">${r.providerName} · ${formatTime(r.booking_date)}</p>
+                            </div>
+                            <div class="flex text-primary-container">
+                                ${Array(5).fill(0).map((_, i) => `<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' ${i < r.rating ? 1 : 0};">star</span>`).join('')}
+                            </div>
+                        </div>
+                        <p class="text-on-surface-variant text-sm italic">"${r.comment}"</p>
+                        <p class="text-[10px] text-on-surface-variant/50 mt-2 text-right">Published on ${formatTime(r.created_at)}</p>
+                    </div>
+                `).join('');
+            } else {
+                container.innerHTML = '<div class="py-20 text-center text-on-surface-variant italic">No reviews published yet.</div>';
+            }
+        }
+
+        function setupStarRating() {
+            const stars = document.querySelectorAll('#starRating span');
+            stars.forEach(s => {
+                s.addEventListener('click', () => {
+                    selectedRating = parseInt(s.dataset.val);
+                    stars.forEach(st => {
+                        const val = parseInt(st.dataset.val);
+                        st.style.color = val <= selectedRating ? '#ffd700' : '#4d4732';
+                        st.style.fontVariationSettings = val <= selectedRating ? "'FILL' 1" : "'FILL' 0";
+                    });
+                });
+            });
+            stars[4].click();
+        }
+
+        document.getElementById('reviewForm').onsubmit = async (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const bId = document.getElementById('reviewBookingSelect').value;
+            const comm = document.getElementById('reviewComment').value;
+            
+            TrustFixUI.setLoading(btn, true, 'SUBMITTING...');
+            try {
+                await TrustFixAuth.addReview({
+                    booking_id: bId,
+                    rating: selectedRating,
+                    comment: comm
+                });
+                TrustFixUI.toast('Feedback Published!');
+                document.getElementById('reviewForm').reset();
+                // Real-time re-render will be triggered by onChange or manual call
+                await renderReviews();
+            } finally {
+                TrustFixUI.setLoading(btn, false);
+            }
+        };
+
+        async function renderComplaints() {
+            const user = TrustFixAuth.getCurrentUser();
+            const bookings = await TrustFixAuth.getCustomerBookings(user.user_id);
+            const complainable = bookings.filter(b => b.status !== 'Cancelled');
+            
+            const select = document.getElementById('complaintBookingSelect');
+            select.innerHTML = '<option value="">Choose booking...</option>' + 
+                complainable.map(b => `<option value="${b.booking_id}">${b.service} by ${b.providerName}</option>`).join('');
+
+            const response = await fetch(`http://localhost:5000/api/complaints/customer/${user.user_id}`);
+            const complaints = await response.json();
+            const container = document.getElementById('myComplaintsList');
+            
+            if (complaints.length) {
+                container.innerHTML = complaints.map(c => `
+                    <div class="flex items-center justify-between p-6 bg-surface-container-low border border-outline-variant/10 rounded-2xl">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full ${c.status === 'Resolved' ? 'bg-primary-container/10 text-primary-container' : 'bg-error/10 text-error'} flex items-center justify-center">
+                                <span class="material-symbols-outlined">${c.status === 'Resolved' ? 'check_circle' : 'warning'}</span>
+                            </div>
+                            <div>
+                                <p class="text-on-surface font-bold">${c.service}</p>
+                                <p class="text-on-surface-variant text-xs">Against: ${c.providerName}</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <span class="px-2 py-0.5 ${c.status === 'Resolved' ? 'bg-primary-container/10 text-primary-container' : 'bg-error/10 text-error'} rounded text-[10px] font-bold uppercase tracking-widest mb-1 inline-block">${c.status}</span>
+                            <p class="text-on-surface-variant text-xs line-clamp-1 max-w-[200px]">${c.description}</p>
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                container.innerHTML = '<div class="py-20 text-center text-on-surface-variant italic">No active disputes or complaints.</div>';
+            }
+        }
+
+        document.getElementById('complaintForm').onsubmit = async (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const bId = document.getElementById('complaintBookingSelect').value;
+            const type = document.getElementById('complaintType').value;
+            const desc = document.getElementById('complaintDesc').value;
+            
+            TrustFixUI.setLoading(btn, true, 'ESCALATING...');
+            try {
+                await TrustFixAuth.addComplaint({
+                    booking_id: bId,
+                    description: `${type}: ${desc}`
+                });
+                TrustFixUI.toast('Complaint Escalated', 'error');
+                document.getElementById('complaintForm').reset();
+                await renderComplaints();
+            } finally {
+                TrustFixUI.setLoading(btn, false);
+            }
+        };
+
+        init();
+
+        function formatBookingDate(dateStr) {
+            if (!dateStr) return "N/A";
+            const date = new Date(dateStr);
+            if (isNaN(date.getTime())) return dateStr;
+            const options = { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' };
+            const datePart = date.toLocaleDateString('en-GB', options);
+            const timePart = date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Asia/Kolkata' });
+            return `${datePart} • ${timePart}`;
+        }
+
+        function formatTime(dateStr) {
+            if (!dateStr) return "N/A";
+            const date = new Date(dateStr);
+            if (isNaN(date.getTime())) return dateStr;
+            const options = { day: 'numeric', month: 'short', year: 'numeric' };
+            const datePart = date.toLocaleDateString('en-GB', options);
+            const timePart = date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
+            return `${datePart} • ${timePart}`;
+        }
+    </script>
+</body>
+</html>

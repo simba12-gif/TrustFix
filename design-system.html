@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>TrustFix – Design System</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <style>
+    :root {
+      --yellow: #ffe17c;
+      --bg-dark: #171e19;
+      --bg-secondary: #272727;
+      --bg-light: #ffffff;
+      --muted: #8b9491;
+      --text-dark: #171e19;
+      --text-light: #ffffff;
+      --border-light: rgba(23, 30, 25, .08);
+      --border-dark: rgba(183, 198, 194, .08);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --radius-pill: 999px;
+      --ease: cubic-bezier(.4, 0, .2, 1);
+      --transition: 200ms var(--ease);
+      --logo-color: #171e19;
+    }
+
+    body { 
+      background: var(--bg-light); 
+      color: var(--text-dark);
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+    .ds-page { padding: 48px 0 120px; }
+    .ds-section { margin-bottom: 80px; }
+    .ds-section-title {
+      font-family: 'Anton', sans-serif; font-size: 1.1rem;
+      letter-spacing: .14em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 32px;
+      display: flex; align-items: center; gap: 16px;
+    }
+    .ds-section-title::after {
+      content: ''; flex: 1; height: 1px; background: var(--border-light);
+    }
+    .swatch-row { display: flex; flex-wrap: wrap; gap: 16px; }
+    .swatch {
+      width: 120px; border-radius: var(--radius-md); overflow: hidden;
+      border: 1px solid var(--border-light);
+      background: var(--bg-light);
+    }
+    .swatch-color { height: 72px; }
+    .swatch-info { padding: 8px 10px; }
+    .swatch-name { font-size: .75rem; font-weight: 700; color: var(--text-dark); }
+    .swatch-hex  { font-size: .7rem; color: var(--muted); }
+    .type-row { display: flex; flex-direction: column; gap: 16px; }
+    .type-item { display: flex; align-items: baseline; gap: 24px; border-bottom: 1px solid var(--border-light); padding-bottom: 12px; }
+    .type-meta { width: 140px; flex-shrink: 0; }
+    .type-meta strong { display: block; font-size: .75rem; font-weight: 700; color: var(--text-dark); }
+    .type-meta span   { font-size: .7rem; color: var(--muted); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .input-row { display: flex; flex-wrap: wrap; gap: 20px; }
+    .input-row > * { flex: 1; min-width: 240px; }
+    .cards-row { display: flex; flex-wrap: wrap; gap: 20px; }
+    .cards-row > * { flex: 1; min-width: 220px; max-width: 280px; }
+    .dark-bg { background: var(--bg-dark); border-radius: var(--radius-lg); padding: 32px; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .grid-demo { background: var(--bg-light); border: 1px solid var(--border-light); border-radius: var(--radius-md); overflow: hidden; }
+    .grid-demo-cell {
+      background: linear-gradient(135deg, #ffe17c22, #ffe17c08);
+      border: 1px solid var(--border-light); border-radius: var(--radius-sm);
+      padding: 20px; text-align: center; font-size: .8rem; color: var(--muted); font-weight: 700;
+    }
+    .grid-demo .grid-2, .grid-demo .grid-3, .grid-demo .grid-4 { padding: 16px; gap: 12px; }
+    .demo-label { font-size: .72rem; letter-spacing: .12em; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 10px; }
+
+    .logo-text {
+      color: var(--logo-color);
+      transition: color 0.3s ease;
+    }
+  </style>
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+
+</head>
+<body>
+<div class="ds-page">
+<div class="container">
+
+
+
+  <!-- HEADER -->
+  <div style="margin-bottom:60px; border-bottom:2px solid var(--border-light); padding-bottom:32px;">
+    <div class="section-label dark" style="margin-bottom:16px;">DESIGN SYSTEM v1.0</div>
+    <h1 class="logo-text" style="font-family:'Anton',sans-serif;font-size:clamp(2.5rem,6vw,5rem);line-height:.9;margin-bottom:16px;">
+      TRUSTFIX<span style="color:var(--yellow)">.</span>
+    </h1>
+    <p class="body-lg" style="color:var(--muted)">Brutalist-lite SaaS · High-contrast editorial · Anton + Satoshi</p>
+  </div>
+
+  <!-- 1. COLORS -->
+  <div class="ds-section">
+    <div class="ds-section-title">01 — Color Tokens</div>
+    <div class="swatch-row">
+      <div class="swatch">
+        <div class="swatch-color" style="background:#ffe17c;"></div>
+        <div class="swatch-info"><div class="swatch-name">Yellow</div><div class="swatch-hex">--yellow · #ffe17c</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#171e19;"></div>
+        <div class="swatch-info"><div class="swatch-name">BG Dark</div><div class="swatch-hex">--bg-dark · #171e19</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#272727;"></div>
+        <div class="swatch-info"><div class="swatch-name">Secondary</div><div class="swatch-hex">--bg-secondary</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#ffffff;border:1px solid #eee;"></div>
+        <div class="swatch-info"><div class="swatch-name">Light BG</div><div class="swatch-hex">--bg-light · #fff</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#b7c6c2;"></div>
+        <div class="swatch-info"><div class="swatch-name">Muted</div><div class="swatch-hex">--muted · #b7c6c2</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#2dc653;"></div>
+        <div class="swatch-info"><div class="swatch-name">Success</div><div class="swatch-hex">#2dc653</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#e63946;"></div>
+        <div class="swatch-info"><div class="swatch-name">Danger</div><div class="swatch-hex">#e63946</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#4361ee;"></div>
+        <div class="swatch-info"><div class="swatch-name">Info</div><div class="swatch-hex">#4361ee</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. TYPOGRAPHY -->
+  <div class="ds-section">
+    <div class="ds-section-title">02 — Typography Scale</div>
+    <div class="type-row">
+      <div class="type-item">
+        <div class="type-meta"><strong>Display XL</strong><span>Anton · ~7rem · lh .9</span></div>
+        <span class="display-xl" style="line-height:.9;">TRUSTFIX</span>
+      </div>
+      <div class="type-item">
+        <div class="type-meta"><strong>Display LG</strong><span>Anton · ~5rem</span></div>
+        <span class="display-lg">FIND TRUSTED</span>
+      </div>
+      <div class="type-item">
+        <div class="type-meta"><strong>Display MD</strong><span>Anton · ~3.5rem</span></div>
+        <span class="display-md">SERVICE SCORE</span>
+      </div>
+      <div class="type-item">
+        <div class="type-meta"><strong>Heading LG</strong><span>Anton · ~2.5rem</span></div>
+        <span class="heading-lg">Reliability First</span>
+      </div>
+      <div class="type-item">
+        <div class="type-meta"><strong>Heading MD</strong><span>Anton · 1.5rem</span></div>
+        <span class="heading-md">Smart Booking System</span>
+      </div>
+      <div class="type-item">
+        <div class="type-meta"><strong>Body LG</strong><span>Satoshi 400 · 1.125rem</span></div>
+        <span class="body-lg">Discover reliable local service providers using real performance data.</span>
+      </div>
+      <div class="type-item">
+        <div class="type-meta"><strong>Body MD</strong><span>Satoshi 400 · 1rem</span></div>
+        <span class="body-md">Our proprietary reliability score combines ratings, complaints, and completion rates.</span>
+      </div>
+      <div class="type-item">
+        <div class="type-meta"><strong>Body SM</strong><span>Satoshi 400 · .875rem</span></div>
+        <span class="body-sm">Last updated 2 hours ago · 142 jobs completed · 3 complaints resolved</span>
+      </div>
+      <div class="type-item">
+        <div class="type-meta"><strong>Label</strong><span>Satoshi 700 · .75rem · tracked</span></div>
+        <span class="label">Reliability Score · Verified Provider</span>
+      </div>
+    </div>
+    <!-- Highlight bars -->
+    <div style="margin-top:32px; background:var(--bg-dark); border-radius:var(--radius-md); padding:32px;">
+      <p class="demo-label text-muted" style="color:var(--muted)">Highlight Bars</p>
+      <h2 class="display-lg text-light" style="line-height:.95;">
+        FIND <span class="highlight-bar">TRUSTED</span> SERVICES
+      </h2>
+      <h3 class="heading-lg text-light mt-16" style="font-family:'Anton',sans-serif;">
+        Built on <span class="highlight-bar-sm">Real Data</span>
+      </h3>
+    </div>
+  </div>
+
+  <!-- 3. BUTTONS -->
+  <div class="ds-section">
+    <div class="ds-section-title">03 — Buttons</div>
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      <div>
+        <p class="demo-label">Light Background</p>
+        <div class="btn-row">
+          <button class="btn btn-primary">Primary</button>
+          <button class="btn btn-dark">Dark Action</button>
+          <button class="btn btn-outline-light">Outline</button>
+          <button class="btn btn-success btn-sm"><i class="ph ph-check"></i> Accept</button>
+          <button class="btn btn-danger btn-sm"><i class="ph ph-x"></i> Reject</button>
+          <button class="btn btn-pill">GET STARTED</button>
+          <button class="btn btn-dark btn-lg">SEARCH SERVICES</button>
+          <button class="btn btn-primary" disabled>Disabled</button>
+        </div>
+      </div>
+      <div class="dark-bg mt-16">
+        <p class="demo-label" style="color:var(--muted)">Dark Background</p>
+        <div class="btn-row">
+          <button class="btn btn-primary">Primary</button>
+          <button class="btn btn-outline-dark">Outline</button>
+          <button class="btn btn-pill">GET STARTED</button>
+          <button class="btn btn-success btn-sm"><i class="ph ph-check"></i> Accept</button>
+          <button class="btn btn-danger btn-sm"><i class="ph ph-x"></i> Reject</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. INPUTS -->
+  <div class="ds-section">
+    <div class="ds-section-title">04 — Inputs &amp; Form Controls</div>
+    <div class="input-row">
+      <div class="input-group">
+        <label class="input-label">Location</label>
+        <input class="input" type="text" placeholder="Enter your city…"/>
+      </div>
+      <div class="input-group">
+        <label class="input-label">Service Type</label>
+        <select class="input">
+          <option>Plumbing</option>
+          <option>Electrical</option>
+          <option>Cleaning</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label class="input-label">Error State</label>
+        <input class="input is-error" type="email" value="bad-email"/>
+        <span class="input-error">Please enter a valid email address.</span>
+      </div>
+    </div>
+    <div class="dark-bg mt-24">
+      <p class="demo-label" style="color:var(--muted)">Dark Inputs</p>
+      <div class="input-row">
+        <div class="input-group">
+          <label class="input-label" style="color:var(--muted)">Email</label>
+          <input class="input-dark" type="email" placeholder="you@example.com"/>
+        </div>
+        <div class="input-group">
+          <label class="input-label" style="color:var(--muted)">Password</label>
+          <input class="input-dark" type="password" placeholder="••••••••"/>
+        </div>
+        <div class="input-group">
+          <label class="input-label" style="color:var(--muted)">Message</label>
+          <textarea class="input-dark" placeholder="Describe your issue…" rows="3"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. CARDS -->
+  <div class="ds-section">
+    <div class="ds-section-title">05 — Card Components</div>
+    <div class="cards-row">
+      <div class="card">
+        <div class="label text-muted mb-8">Light Card</div>
+        <h3 class="heading-md" style="margin-bottom:8px;">Smart Booking</h3>
+        <p class="body-sm text-muted">Schedule, track, and manage your service appointments with ease.</p>
+        <button class="btn btn-dark btn-sm" style="margin-top:16px;">Book Now →</button>
+      </div>
+      <div class="card-dark">
+        <div class="label" style="color:var(--muted);margin-bottom:8px;">Dark Card</div>
+        <h3 class="heading-md text-light" style="margin-bottom:8px;">Reliability Score</h3>
+        <p class="body-sm" style="color:var(--muted);">Score built from real data, updated live with every completed job.</p>
+        <div style="margin-top:12px;"><span style="font-family:'Anton',sans-serif;font-size:2rem;color:var(--yellow);">87</span><span style="color:var(--muted);font-size:.85rem;">/100</span></div>
+      </div>
+      <div class="card-yellow">
+        <div class="label" style="color:rgba(23,30,25,.5);margin-bottom:8px;">Yellow Card</div>
+        <h3 class="heading-md" style="margin-bottom:8px;">Zero Fake Reviews</h3>
+        <p class="body-sm">Only verified customers can leave reviews. Every review is real.</p>
+      </div>
+      <div class="card-dark-deep">
+        <div class="label" style="color:var(--muted);margin-bottom:8px;">Deep Dark</div>
+        <h3 class="heading-md text-light" style="margin-bottom:8px;">Complaint Tracking</h3>
+        <p class="body-sm" style="color:var(--muted);">Every complaint is logged, tracked, and impacts the provider score.</p>
+      </div>
+      <div class="card-outlined">
+        <div class="label text-muted mb-8">Outlined Card</div>
+        <h3 class="heading-md" style="margin-bottom:8px;">Performance History</h3>
+        <p class="body-sm text-muted">Full audit trail of all completed and cancelled jobs.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. BADGES & STATUS -->
+  <div class="ds-section">
+    <div class="ds-section-title">06 — Badges &amp; Status</div>
+    <div class="badge-row" style="margin-bottom:16px;">
+      <span class="badge badge-yellow"><i class="ph ph-check"></i> Verified</span>
+      <span class="badge badge-dark">87 Score</span>
+      <span class="badge badge-muted">Guest</span>
+      <span class="badge badge-green"><i class="ph ph-check"></i> Completed</span>
+      <span class="badge badge-red"><i class="ph-fill ph-warning-circle"></i> Flagged</span>
+      <span class="badge badge-blue">ℹ In Progress</span>
+    </div>
+    <div class="badge-row">
+      <span class="status status-active">Active</span>
+      <span class="status status-pending">Pending</span>
+      <span class="status status-resolved">Resolved</span>
+      <span class="status status-cancelled">Cancelled</span>
+    </div>
+  </div>
+
+  <!-- 7. SCORE WIDGET -->
+  <div class="ds-section">
+    <div class="ds-section-title">07 — Reliability Score Widget</div>
+    <div style="max-width:300px;">
+      <div class="score-widget">
+        <div class="flex justify-between items-center mb-16">
+          <span class="label text-muted">RELIABILITY SCORE</span>
+          <span class="badge badge-yellow"><i class="ph ph-check"></i> VERIFIED</span>
+        </div>
+        <div class="score-ring">
+          <svg viewBox="0 0 120 120">
+            <circle class="ring-track" cx="60" cy="60" r="50"/>
+            <circle class="ring-fill" cx="60" cy="60" r="50"
+              stroke-dasharray="314.16"
+              stroke-dashoffset="40.8"
+              transform="rotate(-90 60 60)"/>
+          </svg>
+          <div class="score-center">
+            <span class="score-num">87</span>
+            <span class="score-denom">/100</span>
+          </div>
+        </div>
+        <div class="score-rows">
+          <div class="score-row"><span><i class="ph-fill ph-star"></i></span><span class="score-row-key">Avg Rating</span><span class="score-row-val">4.7 / 5</span></div>
+          <div class="score-row"><span><i class="ph-fill ph-warning-circle"></i></span><span class="score-row-key">Complaints</span><span class="score-row-val">2 total</span></div>
+          <div class="score-row"><span><i class="ph-fill ph-check-circle"></i></span><span class="score-row-key">Completion</span><span class="score-row-val">96%</span></div>
+        </div>
+        <div class="score-bar-wrap">
+          <div class="score-bar"><div class="score-bar-fill" style="width:87%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. GRID SYSTEM -->
+  <div class="ds-section">
+    <div class="ds-section-title">08 — Grid System</div>
+    <div style="display:flex;flex-direction:column;gap:20px;">
+      <div>
+        <p class="demo-label">2-Column Grid</p>
+        <div class="grid-demo"><div class="grid-2"><div class="grid-demo-cell">COL 1</div><div class="grid-demo-cell">COL 2</div></div></div>
+      </div>
+      <div>
+        <p class="demo-label">3-Column Grid</p>
+        <div class="grid-demo"><div class="grid-3"><div class="grid-demo-cell">COL 1</div><div class="grid-demo-cell">COL 2</div><div class="grid-demo-cell">COL 3</div></div></div>
+      </div>
+      <div>
+        <p class="demo-label">4-Column Grid</p>
+        <div class="grid-demo"><div class="grid-4"><div class="grid-demo-cell">COL 1</div><div class="grid-demo-cell">COL 2</div><div class="grid-demo-cell">COL 3</div><div class="grid-demo-cell">COL 4</div></div></div>
+      </div>
+      <div>
+        <p class="demo-label">Grid Background Pattern</p>
+        <div class="grid-bg" style="border-radius:var(--radius-md);padding:40px;text-align:center;">
+          <h2 class="display-md text-light" style="line-height:.95">40px <span class="highlight-bar">GRID</span> PATTERN</h2>
+          <p class="body-md" style="color:var(--muted);margin-top:12px;">Used for hero sections and dark feature areas.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. SECTION LABELS -->
+  <div class="ds-section">
+    <div class="ds-section-title">09 — Section Labels &amp; Stars</div>
+    <div class="flex gap-12 flex-wrap" style="margin-bottom:24px;">
+      <span class="section-label">Features</span>
+      <span class="section-label yellow">How It Works</span>
+      <span class="section-label dark">Providers</span>
+    </div>
+    <div class="flex gap-16 items-center">
+      <span class="stars stars-lg"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></span>
+      <span class="stars"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph ph-star"></i></span>
+      <span class="stars stars-sm"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph ph-star"></i><i class="ph ph-star"></i></span>
+    </div>
+  </div>
+
+  <!-- 10. AVATARS & PROGRESS -->
+  <div class="ds-section">
+    <div class="ds-section-title">10 — Avatars &amp; Progress</div>
+    <div class="flex gap-16 items-center" style="margin-bottom:24px;">
+      <div class="avatar avatar-lg" style="background:linear-gradient(135deg,#ffe17c,#ff9f1c);">RK</div>
+      <div class="avatar" style="background:linear-gradient(135deg,#b7c6c2,#72a09a);">SM</div>
+      <div class="avatar avatar-sm" style="background:linear-gradient(135deg,#ff7c7c,#c94040);">PP</div>
+      <div class="avatar" style="background:var(--bg-dark);color:var(--yellow);">AV</div>
+    </div>
+    <div style="max-width:400px;display:flex;flex-direction:column;gap:12px;">
+      <div>
+        <div class="flex justify-between mb-8"><span class="body-sm text-muted">Reliability Score</span><span class="body-sm text-bold">87%</span></div>
+        <div class="progress"><div class="progress-fill progress-yellow" style="width:87%"></div></div>
+      </div>
+      <div>
+        <div class="flex justify-between mb-8"><span class="body-sm text-muted">Completion Rate</span><span class="body-sm text-bold">96%</span></div>
+        <div class="progress"><div class="progress-fill progress-green" style="width:96%"></div></div>
+      </div>
+      <div>
+        <div class="flex justify-between mb-8"><span class="body-sm text-muted">Complaint Rate</span><span class="body-sm text-bold">4%</span></div>
+        <div class="progress"><div class="progress-fill progress-red" style="width:4%"></div></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+</body>
+</html>

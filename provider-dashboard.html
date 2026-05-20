@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>TrustFix | Provider Dashboard</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed": "#221b00",
+                        "on-primary-container": "#705e00",
+                        "surface-variant": "var(--surface-container-highest)",
+                        "inverse-primary": "#705d00",
+                        "inverse-surface": "var(--on-surface)",
+                        "secondary-container": "#474746",
+                        "outline": "#999077",
+                        "primary-container": "#ffd700",
+                        "surface-container-low": "var(--surface-container-low)",
+                        "surface-dim": "var(--bg-color)",
+                        "inverse-on-surface": "#313030",
+                        "on-secondary-container": "#b7b5b4",
+                        "primary-fixed": "#ffe16d",
+                        "surface": "var(--bg-color)",
+                        "on-tertiary": "#303030",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "primary": "#fff6df",
+                        "on-error": "#690005",
+                        "on-tertiary-fixed-variant": "#474746",
+                        "on-tertiary-fixed": "#1b1c1c",
+                        "on-surface": "var(--on-surface)",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-high": "var(--surface-container-high)",
+                        "surface-container-lowest": "var(--surface-container-lowest)",
+                        "on-secondary-fixed": "var(--surface-container-low)",
+                        "on-primary-fixed-variant": "#544600",
+                        "on-tertiary-container": "#5f5f5e",
+                        "tertiary": "#f8f6f5",
+                        "surface-bright": "var(--surface-container-high)",
+                        "error": "#ffb4ab",
+                        "on-surface-variant": "var(--on-surface-variant)",
+                        "error-container": "#93000a",
+                        "outline-variant": "var(--outline-variant)",
+                        "on-primary": "#3a3000",
+                        "background": "var(--bg-color)",
+                        "tertiary-fixed": "#e4e2e1",
+                        "on-secondary-fixed-variant": "#474746",
+                        "surface-container-highest": "var(--surface-container-highest)",
+                        "surface-container": "var(--surface-container)",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "tertiary-container": "#dcd9d9",
+                        "secondary-fixed": "#e5e2e1",
+                        "primary-fixed-dim": "#e9c400",
+                        "surface-tint": "#e9c400",
+                        "on-secondary": "#313030",
+                        "secondary": "#c8c6c5",
+                        "on-background": "var(--on-surface)"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "margin-desktop": "64px",
+                        "container-max": "1280px",
+                        "card-padding": "32px",
+                        "section-gap": "120px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "display-lg-mobile": ["Plus Jakarta Sans"],
+                        "label-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-xl": ["Plus Jakarta Sans"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                        "display-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "display-lg-mobile": ["36px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "display-xl": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --bg-color: #f8f6f5;
+            --on-surface: #131313;
+            --on-surface-variant: #474746;
+            --surface-container: #ffffff;
+            --surface-container-low: #f8f6f5;
+            --surface-container-lowest: #ffffff;
+            --surface-container-high: #f0f0f0;
+            --surface-container-highest: #e5e2e1;
+            --outline-variant: #c8c6c5;
+            --glass-bg: rgba(255, 255, 255, 0.8);
+            --sidebar-active: #e5e2e1;
+            --logo-color: #e9c400;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .logo-text {
+            color: var(--logo-color) !important;
+            transition: color 0.3s ease;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(153, 144, 119, 0.1);
+            transition: background 0.3s ease;
+        }
+        .glow-shadow-yellow {
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.1);
+        }
+        .active-nav-indicator {
+            position: absolute;
+            left: 0;
+            width: 4px;
+            height: 24px;
+            background-color: #ffd700;
+            border-radius: 0 2px 2px 0;
+            display: none;
+        }
+        .sidebar-link.active .active-nav-indicator {
+            display: block;
+        }
+        .sidebar-link.active {
+            background-color: var(--sidebar-active);
+            color: #ffd700;
+        }
+        .dash-panel {
+            display: none;
+        }
+        .dash-panel.active {
+            display: block;
+            animation: fadeIn 0.4s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .status-pill { padding: 4px 12px; border-radius: 99px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; }
+        .status-pending { background: rgba(255, 215, 0, 0.1); color: #ffd700; border: 1px solid rgba(255, 215, 0, 0.2); }
+        .status-confirmed, .status-accepted { background: rgba(0, 150, 255, 0.1); color: #0096ff; border: 1px solid rgba(0, 150, 255, 0.2); }
+        .status-completed { background: rgba(0, 255, 150, 0.1); color: #00ff96; border: 1px solid rgba(0, 255, 150, 0.2); }
+        .status-rejected, .status-cancelled { background: rgba(255, 80, 80, 0.1); color: #ff5050; border: 1px solid rgba(255, 80, 80, 0.2); }
+        .status-suspended { background: rgba(255, 80, 80, 0.2); color: #ff4d4d; border: 1px solid rgba(255, 80, 80, 0.3); }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .modal-overlay.open { display: flex; opacity: 1; }
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal-overlay.open {
+            display: flex;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Global Page Loader Overlay */
+        #global-auth-loader {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-color);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 20px;
+            transition: opacity 0.4s ease;
+        }
+        #global-auth-loader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .auth-spinner {
+            width: 48px;
+            height: 48px;
+            border: 4px solid var(--surface-container-highest);
+            border-top: 4px solid var(--logo-color);
+            border-radius: 50%;
+            animation: auth-spin 1s linear infinite;
+        }
+        @keyframes auth-spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+
+</head>
+<body class="flex min-h-screen">
+    <!-- Global Auth Loader -->
+    <div id="global-auth-loader">
+        <div class="auth-spinner"></div>
+        <p class="text-label-md font-label-md text-on-surface-variant uppercase tracking-[0.2em]">Verifying Authentication...</p>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="w-64 bg-surface-container-lowest border-r border-outline-variant/10 flex flex-col fixed h-full z-40">
+        <div class="px-8 py-10">
+            <span class="text-headline-sm font-headline-md font-extrabold logo-text tracking-tight uppercase">TRUSTFIX<span class="text-primary-container">.</span></span>
+        </div>
+        <nav class="flex-grow px-4 space-y-2">
+            <button class="sidebar-link active relative flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:text-primary transition-all duration-200 group rounded-lg w-full text-left" data-panel="dashboard">
+                <div class="active-nav-indicator"></div>
+                <span class="material-symbols-outlined text-[20px]" data-icon="dashboard">dashboard</span>
+                <span class="font-label-md text-label-md">Dashboard</span>
+            </button>
+            <button class="sidebar-link relative flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:text-primary transition-all duration-200 group rounded-lg w-full text-left" data-panel="services">
+                <div class="active-nav-indicator"></div>
+                <span class="material-symbols-outlined text-[20px]" data-icon="handyman">handyman</span>
+                <span class="font-label-md text-label-md">My Services</span>
+            </button>
+            <button class="sidebar-link relative flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:text-primary transition-all duration-200 group rounded-lg w-full text-left" data-panel="bookings">
+                <div class="active-nav-indicator"></div>
+                <span class="material-symbols-outlined text-[20px]" data-icon="event_note">event_note</span>
+                <span class="font-label-md text-label-md">Bookings</span>
+            </button>
+            <button class="sidebar-link relative flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:text-primary transition-all duration-200 group rounded-lg w-full text-left" data-panel="reviews">
+                <div class="active-nav-indicator"></div>
+                <span class="material-symbols-outlined text-[20px]" data-icon="rate_review">rate_review</span>
+                <span class="font-label-md text-label-md">Reviews</span>
+            </button>
+            <button class="sidebar-link relative flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:text-primary transition-all duration-200 group rounded-lg w-full text-left" data-panel="performance">
+                <div class="active-nav-indicator"></div>
+                <span class="material-symbols-outlined text-[20px]" data-icon="trending_up">trending_up</span>
+                <span class="font-label-md text-label-md">Performance</span>
+            </button>
+        </nav>
+        <div class="p-6 border-t border-outline-variant/10 space-y-4">
+
+            <div class="flex items-center gap-4">
+                <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary font-bold text-label-md" id="userAvatar">
+                    U
+                </div>
+                <div>
+                    <p class="text-label-md font-label-md text-on-surface" id="userName">Provider</p>
+                    <button class="text-[12px] text-primary-container hover:underline" onclick="TrustFixAuth.logout()">Logout</button>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content Canvas -->
+    <main class="ml-64 flex-grow p-margin-desktop bg-background">
+        <!-- Header Section -->
+        <header class="flex justify-between items-center mb-10">
+            <div>
+                <h1 class="text-headline-md font-headline-md text-on-surface" id="panelTitle">Dashboard</h1>
+                <p class="text-on-surface-variant text-body-md mt-1">Manage your professional service ecosystem.</p>
+            </div>
+            <div class="flex items-center gap-4">
+                <span id="verificationBadge" class="flex items-center gap-2 px-4 py-2 bg-primary-container/10 border border-primary-container/30 rounded-full text-primary-container font-label-md text-label-md">
+                    <span id="verificationIcon" class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">verified</span>
+                    <span id="verificationText">VERIFIED PROVIDER</span>
+                </span>
+                <a class="flex items-center gap-2 px-4 py-2 border border-outline-variant/20 rounded-lg text-label-md font-label-md text-on-surface hover:bg-surface-container-high transition-all" href="index.html">
+                    <span class="material-symbols-outlined text-[18px]" data-icon="home">home</span>
+                    Home
+                </a>
+            </div>
+        </header>
+
+
+        <div class="dash-content">
+            <!-- ═══ DASHBOARD PANEL ═══ -->
+            <div class="dash-panel active" id="panel-dashboard">
+                <!-- Bento Grid Stats -->
+                <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter mb-8" id="dashStats">
+                    <!-- RENDERED BY JS -->
+                </section>
+
+                <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+                    <!-- Reliability Deep-Dive Widget -->
+                    <div class="lg:col-span-4 glass-card p-card-padding rounded-xl relative overflow-hidden group">
+                        <div class="absolute -right-16 -top-16 w-48 h-48 bg-primary-container/5 rounded-full blur-3xl"></div>
+                        <div class="flex justify-between items-start mb-10">
+                            <p class="text-on-surface-variant font-label-md text-label-md uppercase tracking-widest">Reliability Deep-Dive</p>
+                        </div>
+                        <div class="relative flex justify-center items-center mb-10">
+                            <svg class="w-48 h-48 transform -rotate-90">
+                                <circle class="text-surface-container-high" cx="96" cy="96" fill="transparent" r="80" stroke="currentColor" stroke-width="8"></circle>
+                                <circle id="reliabilityRing" class="text-primary-container" cx="96" cy="96" fill="transparent" r="80" stroke="currentColor" stroke-dasharray="502.65" stroke-dashoffset="50.26" stroke-width="12" style="transition: stroke-dashoffset 1s ease-out; filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.3));"></circle>
+                            </svg>
+                            <div class="absolute flex flex-col items-center">
+                                <span class="text-[64px] font-extrabold leading-none text-on-surface" id="reliabilityScoreBig">92</span>
+                                <span class="text-on-surface-variant font-label-md text-label-md mt-1">PERCENTILE</span>
+                            </div>
+                        </div>
+                        <div id="reliabilityMetrics" class="space-y-4">
+                            <!-- Metrics will be updated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Pending Requests Feed -->
+                    <div class="lg:col-span-8 glass-card p-card-padding rounded-xl flex flex-col min-h-[500px]">
+                        <div class="flex items-center justify-between mb-8">
+                            <h2 class="text-headline-sm font-headline-sm text-on-surface">Pending Requests</h2>
+                            <span class="text-label-md text-on-surface-variant bg-surface-container px-3 py-1 rounded-full">Needs attention</span>
+                        </div>
+                        <div id="pendingRequestsList" class="flex-1 flex flex-col gap-4">
+                            <!-- RENDERED BY JS -->
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- ═══ SERVICES PANEL ═══ -->
+            <div class="dash-panel" id="panel-services">
+                <div class="flex justify-between items-center mb-10">
+                    <h2 class="text-headline-sm font-headline-sm text-on-surface">Your Services</h2>
+                    <button class="flex items-center gap-2 px-6 py-3 bg-primary-container text-on-primary-fixed font-label-md rounded-lg hover:scale-[1.02] transition-all glow-shadow-yellow active:scale-[0.98]" id="addServiceBtn">
+                        <span class="material-symbols-outlined text-[18px]">add</span>
+                        ADD NEW SERVICE
+                    </button>
+                </div>
+                <div id="servicesList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+                    <!-- RENDERED BY JS -->
+                </div>
+            </div>
+
+            <!-- ═══ BOOKINGS PANEL ═══ -->
+            <div class="dash-panel" id="panel-bookings">
+                <div class="glass-card p-6 rounded-xl mb-8">
+                    <div class="flex gap-3 overflow-x-auto pb-2 no-scrollbar" id="bookingTabs">
+                        <button class="booking-tab active px-6 py-2 rounded-lg text-sm font-bold bg-primary-container text-on-primary-fixed whitespace-nowrap transition-all shadow-lg shadow-primary-container/20" data-filter="all">All</button>
+                        <button class="booking-tab px-6 py-2 rounded-lg text-sm font-bold bg-surface-container-high text-on-surface-variant hover:text-on-surface border border-outline-variant/20 whitespace-nowrap transition-all" data-filter="pending">Pending</button>
+                        <button class="booking-tab px-6 py-2 rounded-lg text-sm font-bold bg-surface-container-high text-on-surface-variant hover:text-on-surface border border-outline-variant/20 whitespace-nowrap transition-all" data-filter="confirmed">Accepted</button>
+                        <button class="booking-tab px-6 py-2 rounded-lg text-sm font-bold bg-surface-container-high text-on-surface-variant hover:text-on-surface border border-outline-variant/20 whitespace-nowrap transition-all" data-filter="completed">Completed</button>
+                    </div>
+                </div>
+                <div id="bookingsList" class="space-y-4">
+                    <!-- RENDERED BY JS -->
+                </div>
+            </div>
+
+            <!-- ═══ REVIEWS PANEL ═══ -->
+            <div class="dash-panel" id="panel-reviews">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-10" id="reviewStats">
+                    <!-- RENDERED BY JS -->
+                </div>
+                <h3 class="text-headline-sm font-headline-sm text-on-surface mb-8 flex items-center gap-3">
+                    <span class="material-symbols-outlined text-primary-container">forum</span>
+                    Customer Feedback
+                </h3>
+                <div id="reviewsList" class="space-y-6">
+                    <!-- RENDERED BY JS -->
+                </div>
+            </div>
+
+            <!-- ═══ PERFORMANCE PANEL ═══ -->
+            <div class="dash-panel" id="panel-performance">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter mb-12" id="perfStats">
+                    <!-- RENDERED BY JS -->
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter">
+                    <div class="glass-card p-8 rounded-xl">
+                        <h3 class="text-headline-sm font-headline-sm text-on-surface mb-10">Monthly Performance</h3>
+                        <div class="space-y-8" id="monthlyTrend">
+                            <!-- RENDERED BY JS (Mocked Bars) -->
+                        </div>
+                    </div>
+                    <div class="glass-card p-8 rounded-xl">
+                        <h3 class="text-headline-sm font-headline-sm text-on-surface mb-10">Score Breakdown</h3>
+                        <div class="space-y-8" id="scoreBreakdown">
+                            <!-- RENDERED BY JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ═══ ADD SERVICE MODAL ═══ -->
+    <div class="modal-overlay" id="serviceModalOverlay">
+        <div class="glass-card p-card-padding rounded-2xl w-full max-w-lg relative">
+            <button class="absolute top-4 right-4 text-on-surface-variant hover:text-on-surface transition-colors" id="closeServiceModal">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+            <h3 class="text-headline-sm font-headline-sm text-on-surface mb-2">Add New Service</h3>
+            <p class="text-on-surface-variant text-body-md mb-8">Expand your professional catalog.</p>
+            
+            <form id="serviceForm" class="space-y-6">
+                <div>
+                    <label class="block text-label-md text-on-surface-variant mb-2">Service Title</label>
+                    <div class="relative">
+                        <select class="w-full bg-surface-container-lowest border-outline-variant rounded-lg text-on-surface focus:border-primary-container focus:ring-0 appearance-none pr-10" id="servTitle" onchange="applyServiceTemplate()">
+                            <option value="">Select a service template...</option>
+                        </select>
+                        <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none">expand_more</span>
+                    </div>
+                    <p class="text-[10px] text-on-surface-variant mt-2 uppercase tracking-widest">Or type a custom title</p>
+                    <input type="text" id="customServTitle" class="w-full bg-surface-container-lowest border-outline-variant rounded-lg text-on-surface focus:border-primary-container focus:ring-0 mt-1" placeholder="e.g. Premium Leak Fixing" oninput="document.getElementById('servTitle').value = ''">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-label-md text-on-surface-variant mb-2">Category</label>
+                        <input type="text" class="w-full bg-surface-container-lowest border-outline-variant rounded-lg text-on-surface-variant opacity-60" id="servCategory" readonly>
+                    </div>
+                    <div>
+                        <label class="block text-label-md text-on-surface-variant mb-2">Price (₹)</label>
+                        <input type="number" class="w-full bg-surface-container-lowest border-outline-variant rounded-lg text-on-surface focus:border-primary-container focus:ring-0" id="servPriceDef" placeholder="500" required>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-label-md text-on-surface-variant mb-2">Description</label>
+                    <textarea class="w-full bg-surface-container-lowest border-outline-variant rounded-lg text-on-surface h-32 focus:border-primary-container focus:ring-0" id="servDesc" placeholder="What does this service include?" required></textarea>
+                </div>
+                <div class="flex gap-4 pt-4">
+                    <button type="button" class="flex-1 py-4 border border-outline-variant/30 text-on-surface rounded-xl font-bold hover:bg-surface-container-high transition-all" id="cancelServiceModal">CANCEL</button>
+                    <button type="submit" class="flex-[2] py-4 bg-primary-container text-on-primary-fixed rounded-xl font-bold hover:scale-[1.02] transition-all glow-shadow-yellow active:scale-[0.98]" id="submitServiceBtn">ADD SERVICE</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Suspension Modal -->
+    <div id="suspensionModal" class="modal-overlay">
+        <div class="glass-card p-10 rounded-3xl max-w-lg w-full text-center border-error/20 relative overflow-hidden">
+            <div class="absolute -top-20 -left-20 w-40 h-40 bg-error/10 rounded-full blur-3xl"></div>
+            <div class="w-20 h-20 bg-error/10 text-error rounded-full flex items-center justify-center mx-auto mb-8 border border-error/20">
+                <span class="material-symbols-outlined text-4xl">block</span>
+            </div>
+            <h2 class="text-headline-md font-headline-md text-on-surface mb-4">Account Suspended</h2>
+            <p class="text-on-surface-variant text-body-lg mb-8 leading-relaxed">
+                Your service provider account has been temporarily suspended by the TrustFix administration due to a policy violation or unresolved complaints.
+            </p>
+            <div class="bg-surface-container-high p-6 rounded-2xl mb-8 border border-outline-variant/30">
+                <p class="text-on-surface-variant text-label-md uppercase tracking-widest mb-1">What this means</p>
+                <p class="text-on-surface font-semibold text-body-md">Your services are hidden from customers, and you cannot accept new bookings.</p>
+            </div>
+            <div class="flex flex-col gap-4">
+                <button onclick="window.location.href='mailto:support@trustfix.com'" class="w-full py-4 bg-error text-on-error rounded-xl font-bold hover:scale-[1.02] transition-all">
+                    CONTACT SUPPORT
+                </button>
+                <button onclick="TrustFixAuth.logout()" class="w-full py-4 text-on-surface-variant hover:text-on-surface transition-colors font-bold uppercase tracking-wider text-sm">
+                    LOGOUT
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script>
+        const titles = {dashboard:'Dashboard',services:'My Services',bookings:'Bookings',reviews:'Reviews',performance:'Performance'};
+
+        async function init() {
+            const user = await TrustFixAuth.onReady();
+
+            if (!user || user.role.toLowerCase() !== 'provider') {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            // Centralized session observer
+            TrustFixAuth.onChange((updatedUser) => {
+                if (!updatedUser || updatedUser.status === 'Suspended') {
+                    window.location.reload(); 
+                    return;
+                }
+                document.getElementById('userName').textContent = updatedUser.name;
+                const activePanel = document.querySelector('.sidebar-link.active')?.dataset.panel;
+                if (activePanel === 'dashboard') renderDashboard();
+                if (activePanel === 'reviews') renderReviews();
+                if (activePanel === 'performance') renderPerformance();
+            });
+
+            document.getElementById('global-auth-loader').classList.add('hidden');
+
+            if (user.status === 'Suspended') {
+                document.getElementById('suspensionModal').classList.add('open');
+                return;
+            }
+
+            document.getElementById('userName').textContent = user.name;
+            document.getElementById('userAvatar').textContent = user.name.split(' ').map(n=>n[0]).join('').toUpperCase();
+            
+            updateVerificationUI(user.status);
+            
+            setupNavigation();
+            await renderDashboard();
+        }
+
+        function updateVerificationUI(status) {
+            const vBadge = document.getElementById('verificationBadge');
+            const vIcon = document.getElementById('verificationIcon');
+            const vText = document.getElementById('verificationText');
+            
+            if ((status || 'Pending').toLowerCase() === 'pending') {
+                vBadge.className = 'flex items-center gap-2 px-4 py-2 bg-surface-container-highest border border-outline-variant/30 rounded-full text-on-surface-variant font-label-md text-label-md';
+                vIcon.textContent = 'pending';
+                vIcon.style.fontVariationSettings = "'FILL' 0";
+                vText.textContent = 'VERIFICATION PENDING';
+            } else {
+                vBadge.className = 'flex items-center gap-2 px-4 py-2 bg-primary-container/10 border border-primary-container/30 rounded-full text-primary-container font-label-md text-label-md';
+                vIcon.textContent = 'verified';
+                vIcon.style.fontVariationSettings = "'FILL' 1";
+                vText.textContent = 'VERIFIED PROVIDER';
+            }
+        }
+
+        function setupNavigation() {
+            const links = document.querySelectorAll('.sidebar-link');
+            const panels = document.querySelectorAll('.dash-panel');
+            const titleEl = document.getElementById('panelTitle');
+
+            links.forEach(link => {
+                link.addEventListener('click', async () => {
+                    const p = link.dataset.panel;
+                    links.forEach(l => l.classList.remove('active'));
+                    link.classList.add('active');
+                    panels.forEach(pan => pan.classList.toggle('active', pan.id === 'panel-' + p));
+                    titleEl.textContent = titles[p] || 'Dashboard';
+                    
+                    if (p === 'dashboard') await renderDashboard();
+                    if (p === 'services') await renderServices();
+                    if (p === 'bookings') await renderBookings();
+                    if (p === 'reviews') await renderReviews();
+                    if (p === 'performance') await renderPerformance();
+                });
+            });
+
+            // Booking Tabs
+            document.querySelectorAll('.booking-tab').forEach(tab => {
+                tab.addEventListener('click', async () => {
+                    document.querySelectorAll('.booking-tab').forEach(t => {
+                        t.classList.remove('active', 'bg-primary-container', 'text-on-primary');
+                        t.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+                    });
+                    tab.classList.add('active', 'bg-primary-container', 'text-on-primary');
+                    tab.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
+                    await renderBookings(tab.dataset.filter);
+                });
+            });
+        }
+
+        async function renderDashboard() {
+            const user = TrustFixAuth.getCurrentUser();
+            const bookings = await TrustFixAuth.getProviderBookings(user.provider_id);
+            const pending = bookings.filter(b => b.status === 'Pending');
+            const completedBookings = bookings.filter(b => b.status === 'Completed');
+            const score = user.reliability_score || 85;
+
+            // Fetch real review stats
+            const revRes = await TrustFixAuth._fetch(`/providers/${user.provider_id}/reviews`);
+            const revData = revRes.ok ? await revRes.json() : { stats: { avg_rating: 0, total_reviews: 0 } };
+            const avgRating = revData.stats.avg_rating || 0;
+
+            document.getElementById('dashStats').innerHTML = `
+                <div class="glass-card p-card-padding rounded-xl relative overflow-hidden group hover:scale-[1.02] transition-transform duration-300">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <span class="material-symbols-outlined text-[64px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+                    </div>
+                    <p class="text-label-md font-label-md text-on-surface-variant uppercase tracking-widest mb-2">Reliability Score</p>
+                    <h2 class="text-display-lg font-display-lg text-primary-container">${score}</h2>
+                    <div class="flex items-center gap-2 mt-4 text-on-surface-variant text-label-md">
+                        <span class="w-2 h-2 rounded-full bg-primary-container"></span>
+                        ${score > 90 ? 'Top 5% in Mysore' : 'Standard Level'}
+                    </div>
+                </div>
+                <div class="glass-card p-card-padding rounded-xl relative overflow-hidden group hover:scale-[1.02] transition-transform duration-300">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <span class="material-symbols-outlined text-[64px]" data-icon="check_circle">check_circle</span>
+                    </div>
+                    <p class="text-label-md font-label-md text-on-surface-variant uppercase tracking-widest mb-2">Jobs Completed</p>
+                    <h2 class="text-display-lg font-display-lg text-on-surface">${completedBookings.length}</h2>
+                    <div class="flex items-center gap-2 mt-4 text-on-surface-variant text-label-md">
+                        <span class="w-2 h-2 rounded-full bg-primary-container"></span>
+                        Lifetime Achievement
+                    </div>
+                </div>
+                <div class="glass-card p-card-padding rounded-xl relative overflow-hidden group hover:scale-[1.02] transition-transform duration-300">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <span class="material-symbols-outlined text-[64px]" data-icon="pending">pending</span>
+                    </div>
+                    <p class="text-label-md font-label-md text-on-surface-variant uppercase tracking-widest mb-2">Pending Requests</p>
+                    <h2 class="text-display-lg font-display-lg ${pending.length > 0 ? 'text-primary-container' : 'text-on-surface'}">${pending.length}</h2>
+                    <div class="flex items-center gap-2 mt-4 text-on-surface-variant text-label-md">
+                        <span class="w-2 h-2 rounded-full bg-primary-container"></span>
+                        Needs Attention
+                    </div>
+                </div>
+                <div class="glass-card p-card-padding rounded-xl relative overflow-hidden group hover:scale-[1.02] transition-transform duration-300">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <span class="material-symbols-outlined text-[64px]" data-icon="payments">payments</span>
+                    </div>
+                    <p class="text-label-md font-label-md text-on-surface-variant uppercase tracking-widest mb-2">Avg Rating</p>
+                    <h2 class="text-display-lg font-display-lg text-on-surface">${avgRating}</h2>
+                    <div class="flex items-center gap-2 mt-4 text-on-surface-variant text-label-md">
+                        <span class="w-2 h-2 rounded-full bg-primary-container"></span>
+                        ${avgRating >= 4.5 ? 'Excellent' : (avgRating >= 4.0 ? 'Good' : 'Standard')} Standing
+                    </div>
+                </div>
+            `;
+
+            // Deep Dive Widget
+            document.getElementById('reliabilityScoreBig').textContent = score;
+            const offset = 502.65 - (502.65 * score / 100);
+            document.getElementById('reliabilityRing').style.strokeDashoffset = offset;
+            
+            const completionRate = bookings.length ? Math.round((completedBookings.length / bookings.length) * 100) : 100;
+            const complaintsRes = await TrustFixAuth._fetch(`/providers/${user.provider_id}/performance`);
+            const perfData = complaintsRes.ok ? await complaintsRes.json() : { complaints: 0 };
+
+            document.getElementById('reliabilityMetrics').innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center">
+                        <div class="flex items-center gap-3">
+                            <span class="material-symbols-outlined text-primary-container text-[18px]">star</span>
+                            <span class="text-on-surface font-body-md">Avg Rating</span>
+                        </div>
+                        <span class="font-bold text-on-surface">${avgRating}</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <div class="flex items-center gap-3">
+                            <span class="material-symbols-outlined text-error text-[18px]">error</span>
+                            <span class="text-on-surface font-body-md">Complaints</span>
+                        </div>
+                        <span class="font-bold text-on-surface">${perfData.complaints || 0}</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <div class="flex items-center gap-3">
+                            <span class="material-symbols-outlined text-primary-container text-[18px]">check_circle</span>
+                            <span class="text-on-surface font-body-md">Completion</span>
+                        </div>
+                        <span class="font-bold text-on-surface">${completionRate}%</span>
+                    </div>
+                </div>
+            `;
+
+            // Pending Feed
+            const feed = document.getElementById('pendingRequestsList');
+            if (pending.length) {
+                feed.innerHTML = pending.map(b => `
+                    <div class="glass-card flex items-center justify-between p-6 rounded-xl hover:scale-[1.01] transition-all">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center text-on-primary-fixed font-bold text-lg">
+                                ${(b.customerName||'U')[0].toUpperCase()}
+                            </div>
+                            <div>
+                                <p class="text-on-surface font-bold text-lg">${b.service}</p>
+                                <p class="text-on-surface-variant text-sm">${b.customerName} · ${formatBookingDate(b.booking_date)}</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-3">
+                            <button class="bg-primary-container text-on-primary-fixed px-6 py-2 rounded-lg font-bold hover:scale-[1.05] transition-transform glow-shadow-yellow" onclick="updateStatus(${b.booking_id}, 'Confirmed')">ACCEPT</button>
+                            <button class="bg-surface-container-highest text-on-surface px-6 py-2 rounded-lg border border-outline-variant/30 hover:bg-error hover:text-on-error transition-all" onclick="updateStatus(${b.booking_id}, 'Rejected')">REJECT</button>
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                feed.innerHTML = `
+                    <div class="flex-1 flex flex-col items-center justify-center text-center py-10">
+                        <div class="w-24 h-24 mb-6 rounded-full bg-surface-container-high flex items-center justify-center border border-outline-variant">
+                            <span class="material-symbols-outlined text-4xl text-on-surface-variant/30">inbox</span>
+                        </div>
+                        <p class="text-on-surface-variant font-body-lg text-body-lg">No new requests.</p>
+                    </div>
+                `;
+            }
+        }
+
+        async function updateStatus(id, status) {
+            await TrustFixAuth.updateBookingStatus(id, status);
+            TrustFixUI.toast(`Booking ${status}!`);
+            await renderDashboard();
+            if (document.getElementById('panel-bookings').classList.contains('active')) await renderBookings();
+        }
+
+        async function renderServices() {
+            const user = TrustFixAuth.getCurrentUser();
+            const services = user.services || [];
+            const container = document.getElementById('servicesList');
+            
+            if (services.length) {
+                container.innerHTML = services.map(s => `
+                    <div class="glass-card p-8 rounded-2xl relative overflow-hidden group hover:scale-[1.02] transition-transform duration-300">
+                        <div class="absolute -right-8 -top-8 w-24 h-24 bg-primary-container/5 rounded-full blur-2xl"></div>
+                        <div class="flex justify-between items-start mb-8 relative">
+                            <div class="w-14 h-14 rounded-xl bg-primary-container/10 flex items-center justify-center text-primary-container">
+                                <span class="material-symbols-outlined text-3xl">construction</span>
+                            </div>
+                            <span class="text-primary-container font-headline-sm text-headline-sm">₹${s.price}</span>
+                        </div>
+                        <h4 class="text-on-surface font-bold text-xl mb-3">${s.title}</h4>
+                        <p class="text-on-surface-variant text-body-md mb-8 h-12 overflow-hidden line-clamp-2">${s.description || 'Professional quality service guarantee.'}</p>
+                        <div class="flex gap-2">
+                            <button class="flex-1 py-3 border border-outline-variant/30 text-on-surface rounded-xl font-bold hover:bg-surface-container-high transition-all text-label-md" onclick="editService(${s.service_id})">
+                                EDIT
+                            </button>
+                            <button class="flex-1 py-3 border border-error/20 text-error rounded-xl font-bold hover:bg-error hover:text-on-error transition-all text-label-md" onclick="deleteService(${s.service_id})">
+                                DELETE
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                container.innerHTML = '<div class="col-span-full py-20 text-center text-on-surface-variant italic">You haven\'t listed any services yet.</div>';
+            }
+        }
+
+        async function deleteService(id) {
+            if (confirm('Permanently remove this service?')) {
+                const result = await TrustFixAuth.deleteService(id);
+                if (result.success) {
+                    TrustFixUI.toast('Service Deleted');
+                    await TrustFixAuth.refreshSession();
+                    await renderServices();
+                }
+            }
+        }
+
+        async function renderBookings(filter = 'all') {
+            const user = TrustFixAuth.getCurrentUser();
+            let bookings = await TrustFixAuth.getProviderBookings(user.provider_id);
+            if (filter !== 'all') bookings = bookings.filter(b => b.status.toLowerCase() === filter.toLowerCase());
+
+            const container = document.getElementById('bookingsList');
+            if (bookings.length) {
+                container.innerHTML = bookings.reverse().map(b => `
+                    <div class="glass-card flex items-center justify-between p-6 rounded-xl hover:scale-[1.01] transition-all">
+                        <div class="flex items-center gap-6">
+                            <div class="w-14 h-14 rounded-full bg-primary-container flex items-center justify-center text-on-primary-fixed font-bold text-xl">
+                                ${(b.customerName||'U')[0].toUpperCase()}
+                            </div>
+                            <div>
+                                <h4 class="text-on-surface font-bold text-lg">${b.service}</h4>
+                                <p class="text-on-surface-variant text-sm">${b.customerName}</p>
+                                ${['Confirmed', 'Completed'].includes(b.status) && b.customerPhone ? `
+                                <a href="tel:+91${b.customerPhone}" class="inline-flex items-center gap-1.5 mt-1.5 px-3 py-1 bg-primary-container/15 border border-primary-container/30 rounded-full text-primary-container text-xs font-bold hover:bg-primary-container/25 transition-colors">
+                                    <span class="material-symbols-outlined text-[14px]">call</span>
+                                    +91 ${b.customerPhone}
+                                </a>` : (b.status === 'Pending' ? `<p class="text-[11px] text-on-surface-variant/60 mt-1 italic">Phone shared after you confirm</p>` : '')}
+                                ${b.payment_status === 'Completed' ? `
+                                <div class="flex items-center gap-1 mt-2 text-[10px] font-bold text-primary-container">
+                                    <span class="material-symbols-outlined text-[14px]">verified</span> PAID
+                                </div>` : ''}
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-12">
+                            <div class="text-right">
+                                <p class="text-on-surface font-bold text-sm">${formatBookingDate(b.booking_date)}</p>
+                                <p class="text-primary-container font-bold">₹${b.price}</p>
+                            </div>
+                            <span class="status-pill status-${b.status.toLowerCase()} min-w-[100px] text-center">${b.status}</span>
+                            ${b.status === 'Confirmed' ? `
+                                <button class="bg-primary-container text-on-primary-fixed px-6 py-2 rounded-lg font-bold hover:scale-[1.05] transition-transform text-sm glow-shadow-yellow" onclick="updateStatus(${b.booking_id}, 'Completed')">COMPLETE</button>
+                            ` : ''}
+                            ${b.status === 'Pending' ? `
+                                <div class="flex gap-2">
+                                    <button class="bg-primary-container text-on-primary-fixed px-4 py-1.5 rounded-lg font-bold text-xs" onclick="updateStatus(${b.booking_id}, 'Confirmed')">ACCEPT</button>
+                                    <button class="bg-error/10 text-error px-4 py-1.5 rounded-lg font-bold text-xs" onclick="updateStatus(${b.booking_id}, 'Rejected')">REJECT</button>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                container.innerHTML = '<div class="py-20 text-center text-on-surface-variant">No records found for this status.</div>';
+            }
+        }
+
+        async function renderReviews() {
+            const user = TrustFixAuth.getCurrentUser();
+            const response = await TrustFixAuth._fetch(`/providers/${user.provider_id}/reviews`);
+            let data = { stats: { total_reviews: 0, avg_rating: 0 }, reviews: [] };
+            
+            if (response.ok) data = await response.json();
+
+            // Stats Row
+            document.getElementById('reviewStats').innerHTML = `
+                <div class="glass-card p-card-padding rounded-xl relative overflow-hidden group hover:scale-[1.02] transition-transform duration-300">
+                    <p class="text-label-md font-label-md text-on-surface-variant uppercase tracking-widest mb-2">Total Reviews</p>
+                    <h2 class="text-display-lg font-display-lg text-on-surface">${data.stats.total_reviews}</h2>
+                </div>
+                <div class="glass-card p-card-padding rounded-xl relative overflow-hidden group hover:scale-[1.02] transition-transform duration-300">
+                    <p class="text-label-md font-label-md text-on-surface-variant uppercase tracking-widest mb-2">Average Rating</p>
+                    <h2 class="text-display-lg font-display-lg text-primary-container">${data.stats.avg_rating}</h2>
+                </div>
+                <div class="glass-card p-card-padding rounded-xl relative overflow-hidden group hover:scale-[1.02] transition-transform duration-300">
+                    <p class="text-label-md font-label-md text-on-surface-variant uppercase tracking-widest mb-2">Satisfaction</p>
+                    <h2 class="text-display-lg font-display-lg text-on-surface">${data.stats.avg_rating ? Math.round((data.stats.avg_rating / 5) * 100) : 0}%</h2>
+                </div>
+            `;
+
+            const list = document.getElementById('reviewsList');
+            if (data.reviews.length) {
+                list.innerHTML = data.reviews.map(r => `
+                    <div class="glass-card p-8 rounded-2xl relative overflow-hidden mb-6">
+                        <div class="absolute -right-8 -top-8 w-24 h-24 bg-primary-container/5 rounded-full blur-2xl"></div>
+                        <div class="flex justify-between items-start mb-6 relative">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center text-on-primary-fixed font-bold text-lg">
+                                    ${(r.customerName||'U')[0].toUpperCase()}
+                                </div>
+                                <div>
+                                    <p class="text-on-surface font-bold text-lg">${r.customerName}</p>
+                                    <p class="text-on-surface-variant text-label-md uppercase tracking-widest">${r.serviceTitle} · ${formatTime(r.created_at)}</p>
+                                </div>
+                            </div>
+                            <div class="flex text-primary-container">
+                                ${Array(5).fill(0).map((_, i) => `
+                                    <span class="material-symbols-outlined ${i < r.rating ? 'fill-1' : ''}" style="font-variation-settings: 'FILL' ${i < r.rating ? 1 : 0};">star</span>
+                                `).join('')}
+                            </div>
+                        </div>
+                        <p class="text-on-surface-variant text-body-md leading-relaxed italic">"${r.comment}"</p>
+                    </div>
+                `).join('');
+            } else {
+                list.innerHTML = '<div class="glass-card p-20 text-center text-on-surface-variant italic rounded-2xl">You haven\'t received any reviews yet.</div>';
+            }
+        }
+
+        async function renderPerformance() {
+            const user = TrustFixAuth.getCurrentUser();
+            const response = await TrustFixAuth._fetch(`/providers/${user.provider_id}/performance`);
+            let data = { reliability: 85, jobs_month: 0, complaints: 0, completion_rate: 100, trend: [], breakdown: { rating: 0, completion: 0, complaint: 30 } };
+            
+            if (response.ok) data = await response.json();
+
+            document.getElementById('perfStats').innerHTML = `
+                <div class="glass-card p-card-padding rounded-xl relative overflow-hidden group hover:scale-[1.02] transition-transform duration-300">
+                    <p class="text-label-md font-label-md text-on-surface-variant uppercase tracking-widest mb-2">Reliability</p>
+                    <h2 class="text-display-lg font-display-lg text-primary-container leading-none">${data.reliability}</h2>
+                </div>
+                <div class="glass-card p-card-padding rounded-xl relative overflow-hidden group hover:scale-[1.02] transition-transform duration-300">
+                    <p class="text-label-md font-label-md text-on-surface-variant uppercase tracking-widest mb-2">Jobs/Month</p>
+                    <h2 class="text-display-lg font-display-lg text-on-surface leading-none">${data.jobs_month}</h2>
+                </div>
+                <div class="glass-card p-card-padding rounded-xl relative overflow-hidden group hover:scale-[1.02] transition-transform duration-300">
+                    <p class="text-label-md font-label-md text-on-surface-variant uppercase tracking-widest mb-2">Complaints</p>
+                    <h2 class="text-display-lg font-display-lg text-on-surface leading-none">${data.complaints}</h2>
+                </div>
+                <div class="glass-card p-card-padding rounded-xl relative overflow-hidden group hover:scale-[1.02] transition-transform duration-300">
+                    <p class="text-label-md font-label-md text-on-surface-variant uppercase tracking-widest mb-2">Completion</p>
+                    <h2 class="text-display-lg font-display-lg text-on-surface leading-none">${data.completion_rate}%</h2>
+                </div>
+            `;
+
+            document.getElementById('monthlyTrend').innerHTML = data.trend.map(t => `
+                <div class="mb-6">
+                    <div class="flex justify-between mb-2">
+                        <span class="text-on-surface-variant font-bold">${t.month}</span>
+                        <span class="text-on-surface">${t.rating > 0 ? t.rating + ' ★' : 'No Data'}</span>
+                    </div>
+                    <div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden">
+                        <div class="h-full bg-primary-container transition-all duration-1000" style="width: ${t.rating ? (t.rating / 5) * 100 : 0}%"></div>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('scoreBreakdown').innerHTML = `
+                <div class="space-y-6">
+                    <div>
+                        <div class="flex justify-between mb-2"><span class="text-on-surface">Rating Component</span><span class="text-on-surface-variant">${data.breakdown.rating}/40</span></div>
+                        <div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden"><div class="h-full bg-primary-container" style="width: ${(data.breakdown.rating/40)*100}%"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2"><span class="text-on-surface">Completion Component</span><span class="text-on-surface-variant">${data.breakdown.completion}/30</span></div>
+                        <div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden"><div class="h-full bg-primary-container" style="width: ${(data.breakdown.completion/30)*100}%"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2"><span class="text-on-surface">Complaint Component</span><span class="text-on-surface-variant">${data.breakdown.complaint}/30</span></div>
+                        <div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden"><div class="h-full bg-primary-container" style="width: ${(data.breakdown.complaint/30)*100}%"></div></div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Service Modal
+        const overlay = document.getElementById('serviceModalOverlay');
+        const serviceTemplates = {
+            'Plumbing': [
+                { title: 'Full Pipe Leak Repair', price: 1200, desc: 'Professional repair of major pipe leaks including material cost for standard sealing.' },
+                { title: 'Tap/Faucet Replacement', price: 450, desc: 'Removal of old faucets and installation of new ones. Includes testing for pressure.' },
+                { title: 'Flush Tank Repair', price: 600, desc: 'Fixing internal mechanisms of toilet flush tanks for smooth operation.' },
+                { title: 'Clogged Drain Cleaning', price: 800, desc: 'Deep cleaning and blockage removal from kitchen or bathroom drains.' }
+            ],
+            'Electrical': [
+                { title: 'Switchboard Installation', price: 750, desc: 'Complete wiring and installation of new electrical switchboards with safety testing.' },
+                { title: 'AC Repair/Servicing', price: 1500, desc: 'Full servicing including filter cleaning, gas check, and cooling optimization.' },
+                { title: 'Short Circuit Repair', price: 1000, desc: 'Diagnostic and repair of electrical short circuits to prevent fire hazards.' },
+                { title: 'Fan Mounting/Repair', price: 350, desc: 'Mounting new ceiling fans or repairing motor noise and speed issues.' }
+            ],
+            'Cleaning': [
+                { title: 'Deep Home Cleaning', price: 4500, desc: 'Full house deep cleaning including windows, floors, and hard-to-reach corners.' },
+                { title: 'Bathroom Deep Clean', price: 900, desc: 'Stain removal, tile scrubbing, and sanitization of entire bathroom area.' },
+                { title: 'Sofa Shampooing', price: 1200, desc: 'Professional vacuuming and shampooing of fabric sofas for a fresh look.' },
+                { title: 'Kitchen Degreasing', price: 1800, desc: 'Intensive cleaning of chimneys, stove-tops, and cabinets to remove oil/grease.' }
+            ],
+            'Carpentry': [
+                { title: 'Furniture Assembly', price: 850, desc: 'Assembling IKEA or local furniture with precision and structural integrity.' },
+                { title: 'Door Lock Replacement', price: 400, desc: 'Professional removal and installation of high-security door locks.' },
+                { title: 'Cabinet Hinge Repair', price: 300, desc: 'Fixing loose or broken hinges on kitchen or bedroom cabinets.' },
+                { title: 'Wood Polishing', price: 2500, desc: 'Applying premium polish to wooden furniture to restore its original shine.' }
+            ]
+        };
+
+        let serviceModalMode = 'add';
+        let currentEditServiceId = null;
+
+        function applyServiceTemplate() {
+            const user = TrustFixAuth.getCurrentUser();
+            const category = user.primary_service || 'Plumbing';
+            const select = document.getElementById('servTitle');
+            const templates = serviceTemplates[category] || [];
+            const selected = templates.find(t => t.title === select.value);
+            
+            if (selected) {
+                document.getElementById('servPriceDef').value = selected.price;
+                document.getElementById('servDesc').value = selected.desc;
+                document.getElementById('customServTitle').value = ''; // Clear custom if template chosen
+            }
+        }
+
+        document.getElementById('addServiceBtn').onclick = () => {
+            serviceModalMode = 'add';
+            currentEditServiceId = null;
+            document.querySelector('#serviceModalOverlay h3').textContent = 'Add New Service';
+            document.getElementById('submitServiceBtn').textContent = 'ADD SERVICE';
+            
+            const user = TrustFixAuth.getCurrentUser();
+            const category = user.primary_service || 'Plumbing';
+            document.getElementById('servCategory').value = category;
+            
+            // Populate Dropdown
+            const select = document.getElementById('servTitle');
+            const templates = serviceTemplates[category] || [];
+            select.innerHTML = '<option value="">Select a service template...</option>' + 
+                templates.map(t => `<option value="${t.title}">${t.title}</option>`).join('');
+            
+            // Reset form
+            document.getElementById('serviceForm').reset();
+            document.getElementById('servCategory').value = category;
+
+            overlay.classList.add('open');
+        };
+
+        async function editService(id) {
+            serviceModalMode = 'edit';
+            currentEditServiceId = id;
+            document.querySelector('#serviceModalOverlay h3').textContent = 'Edit Service';
+            document.getElementById('submitServiceBtn').textContent = 'SAVE CHANGES';
+
+            const user = TrustFixAuth.getCurrentUser();
+            const service = user.services.find(s => s.service_id === id);
+            if (!service) return;
+
+            const category = user.primary_service || 'Plumbing';
+            document.getElementById('servCategory').value = category;
+            
+            // Populate Dropdown (even if custom)
+            const select = document.getElementById('servTitle');
+            const templates = serviceTemplates[category] || [];
+            select.innerHTML = '<option value="">Select a service template...</option>' + 
+                templates.map(t => `<option value="${t.title}">${t.title}</option>`).join('');
+            
+            // Set values
+            const isTemplate = templates.find(t => t.title === service.title);
+            if (isTemplate) {
+                select.value = service.title;
+                document.getElementById('customServTitle').value = '';
+            } else {
+                select.value = '';
+                document.getElementById('customServTitle').value = service.title;
+            }
+            document.getElementById('servPriceDef').value = service.price;
+            document.getElementById('servDesc').value = service.description;
+
+            overlay.classList.add('open');
+        }
+
+        document.getElementById('closeServiceModal').onclick = () => overlay.classList.remove('open');
+        document.getElementById('cancelServiceModal').onclick = () => overlay.classList.remove('open');
+
+        document.getElementById('serviceForm').onsubmit = async (e) => {
+            e.preventDefault();
+            const user = TrustFixAuth.getCurrentUser();
+            
+            // Suspension Check
+            if (user.status === 'Suspended') {
+                TrustFixUI.toast('Cannot add service while suspended.', 'error');
+                return;
+            }
+
+            const customTitle = document.getElementById('customServTitle').value;
+            const selectTitle = document.getElementById('servTitle').value;
+
+            const serviceData = {
+                provider_id: user.provider_id,
+                title: customTitle || selectTitle,
+                category: document.getElementById('servCategory').value,
+                price: document.getElementById('servPriceDef').value,
+                description: document.getElementById('servDesc').value
+            };
+
+            if (!serviceData.title) { TrustFixUI.toast('Please provide a service title', 'error'); return; }
+            
+            if (serviceModalMode === 'add') {
+                const result = await TrustFixAuth.addService(serviceData);
+                if (result.success) {
+                    TrustFixUI.toast('Service Published!');
+                    overlay.classList.remove('open');
+                    await renderServices();
+                }
+            } else {
+                const result = await TrustFixAuth.editService(currentEditServiceId, serviceData);
+                if (result.success) {
+                    TrustFixUI.toast('Service Updated!');
+                    overlay.classList.remove('open');
+                    await renderServices();
+                }
+            }
+        };
+
+        init();
+
+        function formatBookingDate(dateStr) {
+            if (!dateStr) return "N/A";
+            const date = new Date(dateStr);
+            if (isNaN(date.getTime())) return dateStr;
+            const options = { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' };
+            const datePart = date.toLocaleDateString('en-GB', options);
+            const timePart = date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Asia/Kolkata' });
+            return `${datePart} • ${timePart}`;
+        }
+
+        function formatTime(dateStr) {
+            if (!dateStr) return "N/A";
+            const date = new Date(dateStr);
+            if (isNaN(date.getTime())) return dateStr;
+            const options = { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' };
+            const datePart = date.toLocaleDateString('en-GB', options);
+            const timePart = date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Asia/Kolkata' });
+            return `${datePart} • ${timePart}`;
+        }
+    </script>
+</body>
+</html>
