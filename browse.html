@@ -610,9 +610,10 @@ async function renderProviders() {
             <span class="bg-primary-container/10 text-primary-container text-[9px] px-1.5 py-0.5 rounded font-bold uppercase tracking-widest border border-primary-container/20">Verified</span>
           </div>
           <p class="text-on-surface-variant text-[12px] font-medium truncate">${s.title}</p>
-          <div class="flex items-center gap-2 mt-2">
+          <div class="flex items-center gap-2 mt-2 flex-wrap">
             <span class="avail-badge ${statusClass}" style="padding:2px 6px; font-size:9px;">${statusDot} ${statusRaw}</span>
             ${s.locationTag === 'Nearby' ? '<span class="bg-secondary-container/20 text-secondary-container text-[9px] px-1.5 py-0.5 rounded font-bold uppercase tracking-widest border border-secondary-container/30">📍 Nearby Area</span>' : ''}
+            <span class="bg-surface-container-highest text-on-surface-variant text-[9px] px-1.5 py-0.5 rounded font-bold uppercase tracking-widest border border-outline-variant/30" style="display:inline-flex; align-items:center; gap:2px;"><span class="material-symbols-outlined" style="font-size:11px;">schedule</span> ${s.duration_hours} hrs</span>
             <p class="text-primary-container font-bold text-[14px]">₹${s.price}</p>
           </div>
         </div>
@@ -835,6 +836,10 @@ async function handlePayment() {
       document.getElementById('bookingModal').classList.add('open');
       const conflictArea = document.getElementById('bookingConflictArea');
       conflictArea.style.display = 'block';
+      const conflictTitle = conflictArea.querySelector('.conflict-title');
+      if (conflictTitle) {
+        conflictTitle.textContent = '⚠ ' + (result.message || 'Provider is busy at the selected time');
+      }
 
       // Alt slots same day — explicitly exclude the conflicting slot
       const bookedLabel = _hhmmToLabel(time);   // convert e.g. "10:00" -> "10:00 AM"

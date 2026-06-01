@@ -38,7 +38,8 @@ def db_query(query, params=(), fetchone=False, fetchall=False, commit=False):
             conn.commit()
             return cursor.lastrowid
         if fetchone:
-            return cursor.fetchone()
+            res = cursor.fetchall()
+            return res[0] if res else None
         if fetchall:
             return cursor.fetchall()
     except mysql.connector.Error as err:
@@ -70,8 +71,8 @@ def recalculate_provider_score(provider_id):
         JOIN Services s ON b.service_id = s.service_id
         WHERE s.provider_id = %s AND b.status IN ('Completed','Cancelled')
     """, (provider_id,), fetchone=True)
-    total    = (completion_row['total'] or 1) if completion_row else 1
-    done     = (completion_row['completed'] or 0) if completion_row else 0
+    total    = float(completion_row['total'] or 1) if completion_row else 1.0
+    done     = float(completion_row['completed'] or 0) if completion_row else 0.0
     comp_rate = (done / total) * 100
 
     complaint_row = db_query("""
@@ -364,10 +365,11 @@ def add_service():
     category = data.get('category')
     price = data.get('price')
     description = data.get('description')
+    duration_hours = int(data.get('duration_hours', 2))
 
     service_id = db_query(
-        "INSERT INTO Services (provider_id, title, category, price, description) VALUES (%s, %s, %s, %s, %s)",
-        (provider_id, title, category, price, description),
+        "INSERT INTO Services (provider_id, title, category, price, description, duration_hours) VALUES (%s, %s, %s, %s, %s, %s)",
+        (provider_id, title, category, price, description, duration_hours),
         commit=True
     )
     return jsonify({"success": True, "service_id": service_id})
@@ -379,10 +381,11 @@ def edit_service(id):
     category = data.get('category')
     price = data.get('price')
     description = data.get('description')
+    duration_hours = int(data.get('duration_hours', 2))
 
     db_query(
-        "UPDATE Services SET title = %s, category = %s, price = %s, description = %s WHERE service_id = %s",
-        (title, category, price, description, id),
+        "UPDATE Services SET title = %s, category = %s, price = %s, description = %s, duration_hours = %s WHERE service_id = %s",
+        (title, category, price, description, duration_hours, id),
         commit=True
     )
     return jsonify({"success": True})
@@ -401,61 +404,74 @@ def add_booking():
     service_id = data.get('service_id')
     booking_date_str = data.get('date') # Format: 'YYYY-MM-DD HH:MM'
     
-    # 1. Check for conflict
+    # 1. Get service duration and provider_id
+    svc = db_query("SELECT provider_id, category, duration_hours FROM Services WHERE service_id = %s", (service_id,), fetchone=True)
+    if not svc:
+        return jsonify({"error": "Service not found"}), 404
+    provider_id = svc['provider_id']
+    category = svc['category']
+    duration_hours = svc['duration_hours']
+
+    # Standardize format: ensure seconds are removed if present
+    if len(booking_date_str) > 16:
+        booking_date_str = booking_date_str[:16]
+    bdt = datetime.datetime.strptime(booking_date_str, "%Y-%m-%d %H:%M")
+    end_dt = bdt + datetime.timedelta(hours=duration_hours)
+
+    # 2. Check for conflict
     conflict_query = """
         SELECT b.* FROM Bookings b 
         JOIN Services s ON b.service_id = s.service_id
-        WHERE s.provider_id = (SELECT provider_id FROM Services WHERE service_id = %s)
-        AND b.booking_date = %s AND b.status != 'Cancelled'
+        WHERE s.provider_id = %s
+        AND b.status != 'Cancelled'
+        AND b.booking_start_time < %s AND b.booking_end_time > %s
     """
-    conflict = db_query(conflict_query, (service_id, booking_date_str), fetchone=True)
+    conflict = db_query(conflict_query, (provider_id, end_dt, bdt), fetchone=True)
     
     if conflict:
-        # 2. Get alternatives: Other providers in same category
+        start_str = conflict['booking_start_time'].strftime('%I:%M %p').lstrip('0')
+        end_str = conflict['booking_end_time'].strftime('%I:%M %p').lstrip('0')
+        msg = f"Provider is busy from {start_str} - {end_str}."
+        # 3. Get alternatives: Other providers in same category
         alt_query = """
             SELECT s.*, u.name as providerName, a.name as area
             FROM Services s
             JOIN Providers p ON s.provider_id = p.provider_id
             JOIN Users u ON p.user_id = u.user_id
             JOIN Areas a ON u.area_id = a.area_id
-            WHERE s.category = (SELECT category FROM Services WHERE service_id = %s)
+            WHERE s.category = %s
             AND s.service_id != %s AND p.status = 'Approved'
             LIMIT 3
         """
-        alternatives = db_query(alt_query, (service_id, service_id), fetchall=True)
+        alternatives = db_query(alt_query, (category, service_id), fetchall=True)
         
-        # 3. Suggest real free slots for same provider (excluding the conflicting time)
-        # Standardize format: ensure seconds are removed if present
-        if len(booking_date_str) > 16:
-            booking_date_str = booking_date_str[:16]
-        bdt = _dt.datetime.strptime(booking_date_str, "%Y-%m-%d %H:%M")
+        # Convert decimal prices to float for JSON compatibility
+        for alt in (alternatives or []):
+            if 'price' in alt:
+                alt['price'] = float(alt['price'])
+        
+        # 4. Suggest real free slots for same provider
         date_only = bdt.strftime("%Y-%m-%d")
-        busy_time = bdt.strftime("%H:%M")           # e.g. "10:00"
-
-        provider_row = db_query(
-            "SELECT s.provider_id FROM Services s WHERE s.service_id = %s",
-            (service_id,), fetchone=True
-        )
-        real_booked = get_booked_slots(provider_row['provider_id'], date_only) if provider_row else []
-
         now_hhmm = datetime.datetime.now().strftime("%H:%M") if date_only == datetime.date.today().isoformat() else "00:00"
-        excluded  = set(real_booked) | {busy_time}
 
-        suggestions = [
-            _fmt_slot(s) for s in WORK_SLOTS
-            if s not in excluded and s > now_hhmm
-        ][:4]
+        suggestions = []
+        for s in WORK_SLOTS:
+            if s > now_hhmm:
+                if is_provider_free(provider_id, date_only, s, duration_hours):
+                    suggestions.append(_fmt_slot(s))
+            if len(suggestions) >= 4:
+                break
 
         return jsonify({
             "error": "Busy",
-            "message": "Provider is busy at this time.",
+            "message": msg,
             "alternatives": alternatives,
             "suggestions": suggestions
         }), 409
 
-    # 4. No conflict, create booking
-    query = "INSERT INTO Bookings (customer_id, service_id, booking_date, status) VALUES (%s, %s, %s, 'Pending')"
-    result = db_query(query, (customer_id, service_id, booking_date_str), commit=True)
+    # 5. No conflict, create booking
+    query = "INSERT INTO Bookings (customer_id, service_id, booking_date, booking_start_time, booking_end_time, status) VALUES (%s, %s, %s, %s, %s, 'Pending')"
+    result = db_query(query, (customer_id, service_id, booking_date_str, bdt, end_dt), commit=True)
     if result:
         return jsonify({"message": "Booking created successfully", "booking_id": result})
     return jsonify({"error": "Failed to create booking"}), 500
@@ -463,13 +479,14 @@ def add_booking():
 @app.route('/api/bookings/customer/<int:id>', methods=['GET'])
 def get_customer_bookings(id):
     bookings = db_query(
-        """SELECT b.*, s.title as service, u.name as providerName, s.price,
-                  CASE WHEN b.status IN ('Confirmed','Completed') THEN u.phone ELSE NULL END as providerPhone,
-                  p.status as payment_status, p.amount as payment_amount
+        """SELECT b.*, s.title as service, u.name as providerName, s.price, s.duration_hours, a.name as area,
+                  CASE WHEN b.status IN ('Accepted','Confirmed','Completed') THEN u.phone ELSE NULL END as providerPhone,
+                  p.status as payment_status, p.amount as payment_amount, p.payment_method, p.created_at as payment_time
            FROM Bookings b
            JOIN Services s ON b.service_id = s.service_id
            JOIN Providers pr ON s.provider_id = pr.provider_id
            JOIN Users u ON pr.user_id = u.user_id
+           JOIN Areas a ON u.area_id = a.area_id
            LEFT JOIN Payments p ON b.booking_id = p.booking_id
            WHERE b.customer_id = %s""",
         (id,),
@@ -481,8 +498,8 @@ def get_customer_bookings(id):
 def get_provider_bookings(id):
     bookings = db_query(
         """SELECT b.*, s.title as service, u.name as customerName, u.email as customerEmail,
-                  CASE WHEN b.status IN ('Confirmed','Completed') THEN u.phone ELSE NULL END as customerPhone,
-                  s.price, p.status as payment_status, p.amount as payment_amount
+                  CASE WHEN b.status IN ('Accepted','Confirmed','Completed') THEN u.phone ELSE NULL END as customerPhone,
+                  s.price, s.duration_hours, p.status as payment_status, p.amount as payment_amount, p.payment_method, p.created_at as payment_time
            FROM Bookings b
            JOIN Services s ON b.service_id = s.service_id
            JOIN Users u ON b.customer_id = u.user_id
@@ -802,19 +819,77 @@ def process_payment():
     amount = data.get('amount')
     method = data.get('method') # UPI, Card, Cash
     
+    # 1. Fetch booking details to validate rules
+    booking = db_query("SELECT * FROM Bookings WHERE booking_id = %s", (booking_id,), fetchone=True)
+    if not booking:
+        return jsonify({"error": "Payment unavailable."}), 400
+        
+    if booking['status'] in ('Confirmed', 'Completed'):
+        return jsonify({"error": "This booking has already been paid."}), 400
+        
+    if booking['status'] != 'Accepted':
+        return jsonify({"error": "Payment unavailable."}), 400
+        
+    # 2. Determine payment status based on method
+    # UPI & Card are immediate -> Completed. Cash after service -> Pending.
+    pay_status = 'Completed' if method in ('UPI', 'Card') else 'Pending'
+    
     payment_id = db_query(
-        "INSERT INTO Payments (booking_id, amount, status, payment_method) VALUES (%s, %s, 'Completed', %s)",
-        (booking_id, amount, method),
+        "INSERT INTO Payments (booking_id, amount, status, payment_method) VALUES (%s, %s, %s, %s)",
+        (booking_id, amount, pay_status, method),
         commit=True
     )
-    return jsonify({"success": True, "payment_id": payment_id})
+    
+    # 3. Update booking status to Confirmed
+    db_query("UPDATE Bookings SET status = 'Confirmed' WHERE booking_id = %s", (booking_id,), commit=True)
+    
+    return jsonify({"success": True, "payment_id": payment_id, "status": pay_status})
 
 @app.route('/api/payments/<int:booking_id>', methods=['GET'])
 def get_payment_by_booking(booking_id):
     payment = db_query("SELECT * FROM Payments WHERE booking_id = %s", (booking_id,), fetchone=True)
     if payment:
+        # Convert decimal to float
+        if 'amount' in payment:
+            payment['amount'] = float(payment['amount'])
         return jsonify(payment)
     return jsonify({"error": "No payment found for this booking"}), 404
+
+@app.route('/api/admin/payments/summary', methods=['GET'])
+def get_admin_payments_summary():
+    total_tx = db_query("SELECT COUNT(*) as count FROM Payments", fetchone=True)['count']
+    success_tx = db_query("SELECT COUNT(*) as count FROM Payments WHERE status = 'Completed'", fetchone=True)['count']
+    pending_tx = db_query("SELECT COUNT(*) as count FROM Payments WHERE status = 'Pending'", fetchone=True)['count']
+    failed_tx = db_query("SELECT COUNT(*) as count FROM Payments WHERE status = 'Failed'", fetchone=True)['count']
+    
+    revenue_row = db_query("SELECT SUM(amount) as total FROM Payments WHERE status = 'Completed'", fetchone=True)
+    revenue_sum = float(revenue_row['total']) if revenue_row and revenue_row['total'] is not None else 0.0
+
+    transactions = db_query("""
+        SELECT p.payment_id, p.booking_id, p.amount, p.status, p.payment_method, p.created_at as transaction_time,
+               s.title as serviceName, cu.name as customerName, pu.name as providerName, b.booking_date
+        FROM Payments p
+        JOIN Bookings b ON p.booking_id = b.booking_id
+        JOIN Services s ON b.service_id = s.service_id
+        JOIN Providers pr ON s.provider_id = pr.provider_id
+        JOIN Users pu ON pr.user_id = pu.user_id
+        JOIN Users cu ON b.customer_id = cu.user_id
+        ORDER BY p.created_at DESC
+    """, fetchall=True)
+
+    # Convert decimal fields to float for JSON compatibility
+    for tx in (transactions or []):
+        if 'amount' in tx:
+            tx['amount'] = float(tx['amount'])
+
+    return jsonify({
+        "total_transactions": total_tx,
+        "successful_payments": success_tx,
+        "pending_payments": pending_tx,
+        "failed_payments": failed_tx,
+        "revenue_summary": revenue_sum,
+        "transactions": transactions if transactions else []
+    })
 
 @app.route('/api/provider-status/<int:provider_id>', methods=['GET'])
 def get_provider_status_check(provider_id):
@@ -895,18 +970,78 @@ NEARBY_AREAS = {
     10: [4, 5, 7],   # Siddhartha Layout
 }
 
-def get_booked_slots(provider_id, date_str):
-    """Return list of 'HH:MM' strings that are booked for this provider on date."""
-    rows = db_query(
-        "SELECT TIME_FORMAT(booking_date,'%H:%i') AS t FROM Bookings b "
-        "JOIN Services s ON b.service_id=s.service_id "
-        "WHERE s.provider_id=%s AND DATE(b.booking_date)=%s AND b.status != 'Cancelled'",
-        (provider_id, date_str), fetchall=True
+def is_provider_free(provider_id, date_str, time_str, duration_hours):
+    """Check if the provider is free for the entire duration starting at time_str on date_str."""
+    try:
+        start_dt = datetime.datetime.strptime(f"{date_str} {time_str}", "%Y-%m-%d %H:%M")
+    except ValueError:
+        try:
+            start_dt = datetime.datetime.strptime(f"{date_str} {time_str[:5]}", "%Y-%m-%d %H:%M")
+        except ValueError:
+            return False
+            
+    end_dt = start_dt + datetime.timedelta(hours=int(duration_hours))
+    
+    # Check if end_dt goes beyond 22:00
+    work_end_dt = datetime.datetime.strptime(f"{date_str} 22:00", "%Y-%m-%d %H:%M")
+    if end_dt > work_end_dt:
+        return False
+        
+    # Check for overlapping bookings
+    conflict = db_query(
+        "SELECT b.booking_id FROM Bookings b "
+        "JOIN Services s ON b.service_id = s.service_id "
+        "WHERE s.provider_id = %s AND b.status != 'Cancelled' "
+        "AND b.booking_start_time < %s AND b.booking_end_time > %s",
+        (provider_id, end_dt, start_dt),
+        fetchone=True
     )
-    return [r['t'] for r in rows] if rows else []
+    return conflict is None
+
+def get_booked_slots(provider_id, date_str):
+    """Return list of 'HH:MM' strings that are blocked by bookings on this date."""
+    bookings = db_query(
+        "SELECT b.booking_start_time, b.booking_end_time FROM Bookings b "
+        "JOIN Services s ON b.service_id = s.service_id "
+        "WHERE s.provider_id = %s AND (DATE(b.booking_start_time) = %s OR DATE(b.booking_end_time) = %s) AND b.status != 'Cancelled'",
+        (provider_id, date_str, date_str),
+        fetchall=True
+    )
+    
+    blocked = set()
+    for b in (bookings or []):
+        start_dt = b['booking_start_time']
+        end_dt = b['booking_end_time']
+        if not start_dt or not end_dt:
+            continue
+        
+        # Check each work slot to see if it falls within the booking interval [start, end)
+        for slot in WORK_SLOTS:
+            slot_dt = datetime.datetime.strptime(f"{date_str} {slot}", "%Y-%m-%d %H:%M")
+            if start_dt <= slot_dt < end_dt:
+                blocked.add(slot)
+                
+    return sorted(list(blocked))
 
 def get_provider_status(provider_id):
-    """Return 'Available', 'Busy', or 'Partially Available' based on today's bookings."""
+    """Return 'Available', 'Busy', or 'Partially Available' based on today's bookings, or busy status with end time."""
+    import pytz
+    ist = pytz.timezone('Asia/Kolkata')
+    now = datetime.datetime.now(ist).replace(tzinfo=None)  # convert to naive matching database timezone
+    
+    ongoing = db_query(
+        "SELECT b.booking_end_time FROM Bookings b "
+        "JOIN Services s ON b.service_id = s.service_id "
+        "WHERE s.provider_id = %s AND b.status = 'Confirmed' "
+        "AND b.booking_start_time <= %s AND b.booking_end_time > %s",
+        (provider_id, now, now),
+        fetchone=True
+    )
+    if ongoing:
+        end_time = ongoing['booking_end_time']
+        end_str = end_time.strftime('%I:%M %p').lstrip('0')
+        return f"Busy until {end_str}"
+        
     today = datetime.date.today().isoformat()
     booked = get_booked_slots(provider_id, today)
     if len(booked) == 0:
@@ -980,38 +1115,47 @@ def smart_book():
     except ValueError:
         return jsonify({"error": "Invalid date/time format."}), 400
 
-    # ── 2. Get provider_id from service ──────────────────────────
+    # ── 2. Get provider_id and duration from service ──────────────────────────
     svc = db_query("SELECT * FROM Services WHERE service_id=%s", (service_id,), fetchone=True)
     if not svc:
         return jsonify({"error": "Service not found."}), 404
     provider_id = svc['provider_id']
     category    = svc['category']
+    duration_hours = svc['duration_hours']
+    booking_end = bdt + datetime.timedelta(hours=duration_hours)
 
     # ── 3. Check conflict ────────────────────────────────────────
-    booked = get_booked_slots(provider_id, date_str)
-    if time_str in booked:
+    conflict_query = """
+        SELECT b.booking_start_time, b.booking_end_time FROM Bookings b 
+        JOIN Services s ON b.service_id = s.service_id
+        WHERE s.provider_id = %s AND b.status != 'Cancelled'
+        AND b.booking_start_time < %s AND b.booking_end_time > %s
+    """
+    conflict = db_query(conflict_query, (provider_id, booking_end, bdt), fetchone=True)
+    if conflict:
+        start_str = conflict['booking_start_time'].strftime('%I:%M %p').lstrip('0')
+        end_str = conflict['booking_end_time'].strftime('%I:%M %p').lstrip('0')
+        msg = f"Provider is busy from {start_str} - {end_str}."
+
         # ── 3a. Suggest alternate slots (same provider, same day) ──
-        # Normalise time_str to HH:MM zero-padded for reliable comparison
-        time_str_norm = time_str.strip().zfill(5)  # e.g. "9:00" -> "09:00"
-
         # Build list of booked+conflict times to exclude
-        excluded = set(booked) | {time_str_norm, time_str}
-
-        # If today, also exclude past slots
         now_time = datetime.datetime.now().strftime("%H:%M") if date_str == datetime.date.today().isoformat() else "00:00"
 
-        alt_slots = [
-            _fmt_slot(s) for s in WORK_SLOTS
-            if s not in excluded and s > now_time
-        ]
+        alt_slots = []
+        for s in WORK_SLOTS:
+            if s > now_time and s != time_str:
+                if is_provider_free(provider_id, date_str, s, duration_hours):
+                    alt_slots.append(_fmt_slot(s))
 
         # ── 3b. Also look for same-day slots on next 2 days ───────
         next_day_slots = []
         for delta in [1, 2]:
             nxt = (datetime.datetime.strptime(date_str, "%Y-%m-%d") +
                    datetime.timedelta(days=delta)).strftime("%Y-%m-%d")
-            nxt_booked = get_booked_slots(provider_id, nxt)
-            free = [_fmt_slot(s) for s in WORK_SLOTS if s not in nxt_booked]
+            free = []
+            for s in WORK_SLOTS:
+                if is_provider_free(provider_id, nxt, s, duration_hours):
+                    free.append(_fmt_slot(s))
             if free:
                 next_day_slots.append({
                     "date": nxt,
@@ -1039,7 +1183,7 @@ def smart_book():
 
         return jsonify({
             "conflict": True,
-            "message": "This provider is busy at the selected time.",
+            "message": msg,
             "alt_slots": alt_slots[:4],
             "next_day_slots": next_day_slots,
             "alt_providers": alt_providers,
@@ -1048,8 +1192,8 @@ def smart_book():
 
     # ── 4. No conflict – create booking ──────────────────────────
     booking_id = db_query(
-        "INSERT INTO Bookings (customer_id,service_id,booking_date,status) VALUES (%s,%s,%s,'Pending')",
-        (customer_id, service_id, booking_dt), commit=True
+        "INSERT INTO Bookings (customer_id,service_id,booking_date,booking_start_time,booking_end_time,status) VALUES (%s,%s,%s,%s,%s,'Pending')",
+        (customer_id, service_id, booking_dt, bdt, booking_end), commit=True
     )
     return jsonify({"success": True, "booking_id": booking_id,
                     "message": "Booking created successfully!"})
@@ -1076,7 +1220,7 @@ def _find_alt_providers(category, area_id, date_str, time_str, exclude_pid):
     """Find approved providers in the same category/area free at date+time."""
     rows = db_query("""
         SELECT p.provider_id, p.reliability_score, u.name as providerName,
-               a.name as area, s.service_id, s.title, s.price
+               a.name as area, s.service_id, s.title, s.price, s.duration_hours
         FROM Providers p
         JOIN Users u ON u.user_id=p.user_id
         JOIN Areas a ON a.area_id=u.area_id
@@ -1089,8 +1233,7 @@ def _find_alt_providers(category, area_id, date_str, time_str, exclude_pid):
 
     free = []
     for r in (rows or []):
-        booked = get_booked_slots(r['provider_id'], date_str)
-        if time_str not in booked:
+        if is_provider_free(r['provider_id'], date_str, time_str, r['duration_hours']):
             free.append({
                 "provider_id":      r['provider_id'],
                 "providerName":     r['providerName'],
@@ -1098,7 +1241,8 @@ def _find_alt_providers(category, area_id, date_str, time_str, exclude_pid):
                 "reliability_score": r['reliability_score'],
                 "service_id":       r['service_id'],
                 "title":            r['title'],
-                "price":            float(r['price'])
+                "price":            float(r['price']),
+                "duration_hours":   r['duration_hours']
             })
     return free
 

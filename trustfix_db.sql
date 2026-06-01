@@ -43,6 +43,7 @@ CREATE TABLE Services (
     description TEXT,
     price DECIMAL(10, 2) NOT NULL,
     availability VARCHAR(100) DEFAULT 'Available',
+    duration_hours INT DEFAULT 2,
     FOREIGN KEY (provider_id) REFERENCES Providers(provider_id) ON DELETE CASCADE
 );
 
@@ -53,6 +54,8 @@ CREATE TABLE Bookings (
     service_id INT NOT NULL,
     status ENUM('Pending', 'Confirmed', 'Completed', 'Cancelled') DEFAULT 'Pending',
     booking_date DATETIME NOT NULL,
+    booking_start_time DATETIME,
+    booking_end_time DATETIME,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (customer_id) REFERENCES Users(user_id),
     FOREIGN KEY (service_id) REFERENCES Services(service_id)

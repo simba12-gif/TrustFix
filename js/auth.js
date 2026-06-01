@@ -228,6 +228,14 @@ const TrustFixAuth = {
         return await response.json();
     },
 
+    async processPayment(paymentData) {
+        const response = await this._fetch('/payments', {
+            method: 'POST',
+            body: JSON.stringify(paymentData)
+        });
+        return await response.json();
+    },
+
     async updateUserArea(areaId) {
         const user = this.getCurrentUser();
         if (!user) return;

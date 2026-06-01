@@ -429,7 +429,7 @@
                     <p class="text-[10px] text-on-surface-variant mt-2 uppercase tracking-widest">Or type a custom title</p>
                     <input type="text" id="customServTitle" class="w-full bg-surface-container-lowest border-outline-variant rounded-lg text-on-surface focus:border-primary-container focus:ring-0 mt-1" placeholder="e.g. Premium Leak Fixing" oninput="document.getElementById('servTitle').value = ''">
                 </div>
-                <div class="grid grid-cols-2 gap-4">
+                <div class="grid grid-cols-3 gap-4">
                     <div>
                         <label class="block text-label-md text-on-surface-variant mb-2">Category</label>
                         <input type="text" class="w-full bg-surface-container-lowest border-outline-variant rounded-lg text-on-surface-variant opacity-60" id="servCategory" readonly>
@@ -437,6 +437,10 @@
                     <div>
                         <label class="block text-label-md text-on-surface-variant mb-2">Price (₹)</label>
                         <input type="number" class="w-full bg-surface-container-lowest border-outline-variant rounded-lg text-on-surface focus:border-primary-container focus:ring-0" id="servPriceDef" placeholder="500" required>
+                    </div>
+                    <div>
+                        <label class="block text-label-md text-on-surface-variant mb-2">Duration (Hours)</label>
+                        <input type="number" class="w-full bg-surface-container-lowest border-outline-variant rounded-lg text-on-surface focus:border-primary-container focus:ring-0" id="servDuration" placeholder="2" min="1" max="24" required>
                     </div>
                 </div>
                 <div>
@@ -676,11 +680,11 @@
                             </div>
                             <div>
                                 <p class="text-on-surface font-bold text-lg">${b.service}</p>
-                                <p class="text-on-surface-variant text-sm">${b.customerName} · ${formatBookingDate(b.booking_date)}</p>
+                                <p class="text-on-surface-variant text-sm">${b.customerName} · ${formatBookingDate(b)}</p>
                             </div>
                         </div>
                         <div class="flex gap-3">
-                            <button class="bg-primary-container text-on-primary-fixed px-6 py-2 rounded-lg font-bold hover:scale-[1.05] transition-transform glow-shadow-yellow" onclick="updateStatus(${b.booking_id}, 'Confirmed')">ACCEPT</button>
+                            <button class="bg-primary-container text-on-primary-fixed px-6 py-2 rounded-lg font-bold hover:scale-[1.05] transition-transform glow-shadow-yellow" onclick="updateStatus(${b.booking_id}, 'Accepted')">ACCEPT</button>
                             <button class="bg-surface-container-highest text-on-surface px-6 py-2 rounded-lg border border-outline-variant/30 hover:bg-error hover:text-on-error transition-all" onclick="updateStatus(${b.booking_id}, 'Rejected')">REJECT</button>
                         </div>
                     </div>
@@ -762,21 +766,27 @@
                             </div>
                             <div>
                                 <h4 class="text-on-surface font-bold text-lg">${b.service}</h4>
-                                <p class="text-on-surface-variant text-sm">${b.customerName}</p>
-                                ${['Confirmed', 'Completed'].includes(b.status) && b.customerPhone ? `
+                                <p class="text-on-surface-variant text-sm">${b.customerName} · Duration: ${b.booking_start_time && b.booking_end_time ? Math.round((new Date(b.booking_end_time) - new Date(b.booking_start_time)) / 3600000) : (b.duration_hours || 2)} hours</p>
+                                ${['Accepted', 'Confirmed', 'Completed'].includes(b.status) && b.customerPhone ? `
                                 <a href="tel:+91${b.customerPhone}" class="inline-flex items-center gap-1.5 mt-1.5 px-3 py-1 bg-primary-container/15 border border-primary-container/30 rounded-full text-primary-container text-xs font-bold hover:bg-primary-container/25 transition-colors">
                                     <span class="material-symbols-outlined text-[14px]">call</span>
                                     +91 ${b.customerPhone}
                                 </a>` : (b.status === 'Pending' ? `<p class="text-[11px] text-on-surface-variant/60 mt-1 italic">Phone shared after you confirm</p>` : '')}
                                 ${b.payment_status === 'Completed' ? `
-                                <div class="flex items-center gap-1 mt-2 text-[10px] font-bold text-primary-container">
-                                    <span class="material-symbols-outlined text-[14px]">verified</span> PAID
-                                </div>` : ''}
+                                <div class="flex items-center gap-1.5 mt-2 text-[11px] font-bold text-green-500">
+                                    <span class="material-symbols-outlined text-[15px]">verified</span> 🟢 Paid via ${b.payment_method} (₹${b.payment_amount || b.price})
+                                </div>` : (b.payment_method === 'Cash' ? `
+                                <div class="flex items-center gap-1.5 mt-2 text-[11px] font-bold text-yellow-500">
+                                    <span class="material-symbols-outlined text-[15px]">payments</span> 🟡 Cash after service (₹${b.price})
+                                </div>` : `
+                                <div class="flex items-center gap-1.5 mt-2 text-[11px] font-bold text-on-surface-variant/40">
+                                    <span class="material-symbols-outlined text-[15px]">hourglass_empty</span> Unpaid
+                                </div>`)}
                             </div>
                         </div>
                         <div class="flex items-center gap-12">
                             <div class="text-right">
-                                <p class="text-on-surface font-bold text-sm">${formatBookingDate(b.booking_date)}</p>
+                                <p class="text-on-surface font-bold text-sm">${formatBookingDate(b)}</p>
                                 <p class="text-primary-container font-bold">₹${b.price}</p>
                             </div>
                             <span class="status-pill status-${b.status.toLowerCase()} min-w-[100px] text-center">${b.status}</span>
@@ -785,7 +795,7 @@
                             ` : ''}
                             ${b.status === 'Pending' ? `
                                 <div class="flex gap-2">
-                                    <button class="bg-primary-container text-on-primary-fixed px-4 py-1.5 rounded-lg font-bold text-xs" onclick="updateStatus(${b.booking_id}, 'Confirmed')">ACCEPT</button>
+                                    <button class="bg-primary-container text-on-primary-fixed px-4 py-1.5 rounded-lg font-bold text-xs" onclick="updateStatus(${b.booking_id}, 'Accepted')">ACCEPT</button>
                                     <button class="bg-error/10 text-error px-4 py-1.5 rounded-lg font-bold text-xs" onclick="updateStatus(${b.booking_id}, 'Rejected')">REJECT</button>
                                 </div>
                             ` : ''}
@@ -970,6 +980,7 @@
             // Reset form
             document.getElementById('serviceForm').reset();
             document.getElementById('servCategory').value = category;
+            document.getElementById('servDuration').value = 2;
 
             overlay.classList.add('open');
         };
@@ -1004,6 +1015,7 @@
             }
             document.getElementById('servPriceDef').value = service.price;
             document.getElementById('servDesc').value = service.description;
+            document.getElementById('servDuration').value = service.duration_hours || 2;
 
             overlay.classList.add('open');
         }
@@ -1029,7 +1041,8 @@
                 title: customTitle || selectTitle,
                 category: document.getElementById('servCategory').value,
                 price: document.getElementById('servPriceDef').value,
-                description: document.getElementById('servDesc').value
+                description: document.getElementById('servDesc').value,
+                duration_hours: document.getElementById('servDuration').value
             };
 
             if (!serviceData.title) { TrustFixUI.toast('Please provide a service title', 'error'); return; }
@@ -1053,24 +1066,32 @@
 
         init();
 
-        function formatBookingDate(dateStr) {
+        function formatBookingDate(bOrDateStr) {
+            let dateStr = bOrDateStr;
+            let endStr = null;
+            if (bOrDateStr && typeof bOrDateStr === 'object') {
+                dateStr = bOrDateStr.booking_start_time || bOrDateStr.booking_date;
+                endStr = bOrDateStr.booking_end_time;
+            }
             if (!dateStr) return "N/A";
             const date = new Date(dateStr);
             if (isNaN(date.getTime())) return dateStr;
             const options = { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' };
             const datePart = date.toLocaleDateString('en-GB', options);
             const timePart = date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Asia/Kolkata' });
+            
+            if (endStr) {
+                const endDate = new Date(endStr);
+                if (!isNaN(endDate.getTime())) {
+                    const endTimePart = endDate.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Asia/Kolkata' });
+                    return `${datePart} • ${timePart} - ${endTimePart}`;
+                }
+            }
             return `${datePart} • ${timePart}`;
         }
 
         function formatTime(dateStr) {
-            if (!dateStr) return "N/A";
-            const date = new Date(dateStr);
-            if (isNaN(date.getTime())) return dateStr;
-            const options = { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' };
-            const datePart = date.toLocaleDateString('en-GB', options);
-            const timePart = date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Asia/Kolkata' });
-            return `${datePart} • ${timePart}`;
+            return formatBookingDate(dateStr);
         }
     </script>
 </body>
