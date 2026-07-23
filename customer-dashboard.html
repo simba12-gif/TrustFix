@@ -1163,7 +1163,7 @@
             select.innerHTML = '<option value="">Choose booking...</option>' + 
                 complainable.map(b => `<option value="${b.booking_id}">${b.service} by ${b.providerName}</option>`).join('');
 
-            const response = await fetch(`http://localhost:5000/api/complaints/customer/${user.user_id}`);
+            const response = await fetch(`/api/complaints/customer/${user.user_id}`);
             const complaints = await response.json();
             const container = document.getElementById('myComplaintsList');
             
@@ -1393,7 +1393,7 @@
 
             TrustFixUI.setLoading(btn, true, 'PROCESSING...');
             try {
-                const response = await fetch('http://localhost:5000/api/payments', {
+                const response = await fetch('/api/payments', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({

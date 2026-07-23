@@ -575,7 +575,7 @@ async function renderProviders() {
   // Load provider status badges
   let statusMap = {};
   try {
-    const st = await fetch('http://localhost:5000/api/providers/status');
+    const st = await fetch('/api/providers/status');
     statusMap = await st.json();
   } catch(e) {}
 
@@ -685,7 +685,7 @@ async function loadSlots(dateStr) {
   grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:12px;color:var(--on-surface-variant);font-size:13px;">Loading slots...</div>';
 
   try {
-    const res  = await fetch(`http://localhost:5000/api/provider/${currentProviderId}/availability?date=${dateStr}`);
+    const res  = await fetch(`/api/provider/${currentProviderId}/availability?date=${dateStr}`);
     const data = await res.json();
     loading.textContent = data.status === 'Busy' ? '🔴 Fully Booked' :
                           data.status === 'Partially Available' ? '🟡 Partially Available' : '🟢 Available';
@@ -818,7 +818,7 @@ async function handlePayment() {
   TrustFixUI.setLoading(btn, true, 'PAY NOW');
 
   try {
-    const res = await fetch('http://localhost:5000/api/smart-book', {
+    const res = await fetch('/api/smart-book', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({

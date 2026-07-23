@@ -698,8 +698,8 @@ function setupNavigation() {
 // --- RENDERERS ---
 
 async function renderDashboard() {
-  const statsResponse = await fetch('http://localhost:5000/api/admin/stats');
-  const activityResponse = await fetch('http://localhost:5000/api/admin/activity');
+  const statsResponse = await fetch('/api/admin/stats');
+  const activityResponse = await fetch('/api/admin/activity');
   
   let stats = { total_users: 0, active_providers: 0, total_bookings: 0, open_complaints: 0, pending_verifications: 0, flagged_reviews: 0, completion_rate: 100 };
   let activity = [];
@@ -789,7 +789,7 @@ function formatTime(dateStr) {
 }
 
 async function renderUsers() {
-  const response = await fetch('http://localhost:5000/api/admin/users');
+  const response = await fetch('/api/admin/users');
   let users = [];
   if(response.ok) users = await response.json();
   const list = document.getElementById('usersList');
@@ -819,7 +819,7 @@ window.allProviders = [];
 async function renderProviders(filter = 'all') {
   if (window.allProviders.length === 0) {
       try {
-          const response = await fetch('http://localhost:5000/api/admin/providers');
+          const response = await fetch('/api/admin/providers');
           if(response.ok) window.allProviders = await response.json();
           else console.error('Failed to fetch providers:', response.status);
       } catch(e) {
@@ -923,7 +923,7 @@ async function updateProviderStatus(id, newStatus) {
         title, msg, icon, iconBg, iconColor, confirmText, confirmBg,
         onConfirm: async () => {
             try {
-                const response = await fetch(`http://localhost:5000/api/admin/providers/${id}/status`, {
+                const response = await fetch(`/api/admin/providers/${id}/status`, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ status: newStatus })
@@ -977,7 +977,7 @@ window.goToPanel = function(panelId) {
 };
 
 async function renderAllBookings() {
-  const response = await fetch('http://localhost:5000/api/admin/bookings');
+  const response = await fetch('/api/admin/bookings');
   let bookings = [];
   if(response.ok) bookings = await response.json();
   const list = document.getElementById('bookingsList');
@@ -1034,7 +1034,7 @@ async function renderAllBookings() {
 }
 
 async function renderReviews() {
-    const response = await fetch('http://localhost:5000/api/admin/reviews');
+    const response = await fetch('/api/admin/reviews');
     const reviews = await response.json();
     const container = document.getElementById('adminReviewsList');
     
@@ -1067,7 +1067,7 @@ async function renderReviews() {
 }
 
 async function renderComplaints() {
-    const response = await fetch('http://localhost:5000/api/admin/complaints');
+    const response = await fetch('/api/admin/complaints');
     const complaints = await response.json();
     const container = document.getElementById('adminComplaintsList');
     
@@ -1109,7 +1109,7 @@ async function renderComplaints() {
 async function resolveComplaint(id) {
     if (!confirm('Mark this complaint as resolved?')) return;
     
-    const response = await fetch(`http://localhost:5000/api/admin/complaints/${id}/status`, {
+    const response = await fetch(`/api/admin/complaints/${id}/status`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status: 'Resolved' })
@@ -1123,7 +1123,7 @@ async function resolveComplaint(id) {
 
 async function renderPayments() {
     try {
-        const response = await fetch('http://localhost:5000/api/admin/payments/summary');
+        const response = await fetch('/api/admin/payments/summary');
         if (!response.ok) throw new Error('Failed to fetch payments data');
         const data = await response.json();
         

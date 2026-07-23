@@ -461,7 +461,7 @@
 
     (async function loadAreas() {
         try {
-            const res = await fetch('http://localhost:5000/api/areas');
+            const res = await fetch('/api/areas');
             if (!res.ok) throw new Error('API error');
             const areas = await res.json();
             window.TRUSTFIX_AREAS = areas;
