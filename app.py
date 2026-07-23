@@ -107,10 +107,29 @@ def init_check():
         return jsonify({"status": "connected", "message": "Database connection successful!"})
     return jsonify({"status": "error", "message": "Could not connect to database."}), 500
 
-@app.route('/api/areas', methods=['GET'])
+@app.route("/api/areas")
 def get_areas():
-    areas = db_query("SELECT * FROM Areas ORDER BY name ASC", fetchall=True)
-    return jsonify(areas if areas else [])
+    conn = get_db_connection()
+    cursor = conn.cursor(dictionary=True)
+
+    cursor.execute("SELECT DATABASE()")
+    db = cursor.fetchone()
+
+    cursor.execute("SHOW TABLES")
+    tables = cursor.fetchall()
+
+    cursor.execute("SELECT COUNT(*) AS cnt FROM Areas")
+    count = cursor.fetchone()
+
+    cursor.execute("SELECT * FROM Areas")
+    rows = cursor.fetchall()
+
+    return jsonify({
+        "database": db,
+        "tables": tables,
+        "count": count,
+        "rows": rows
+    })
 
 @app.route('/api/signup', methods=['POST'])
 def signup():
