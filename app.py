@@ -4,6 +4,9 @@ from db_config import get_db_connection
 import datetime
 import mysql.connector
 from flask.json.provider import DefaultJSONProvider
+from dotenv import load_dotenv
+import os
+load_dotenv()
 
 app = Flask(__name__, static_folder='.', static_url_path='')
 app.secret_key = 'trustfix_secret_key_123' # For sessions
