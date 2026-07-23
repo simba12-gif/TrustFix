@@ -1,144 +1,248 @@
 # TrustFix
 
-TrustFix is a Flask-based local service marketplace built for a Mysore-area use case. The project includes customer, provider, and admin workflows with MySQL-backed user authentication, service discovery, booking management, reviews, complaints, payments, and provider reliability scoring.
+**TrustFix** is a full-stack local service marketplace that connects customers with verified service providers across Mysore. Built using **Flask**, **MySQL**, **HTML/CSS/JavaScript**, the platform provides a seamless experience for booking local services while offering powerful management tools for providers and administrators.
 
-## Features
+🌐 **Live Demo:** https://trustfix-tiut.onrender.com
 
-- User signup/login for Customer, Provider, and Admin roles
-- Service browsing and booking
-- Provider availability and smart booking matching
-- Reviews, complaints, and performance reporting
-- Admin dashboards for user, provider, booking, review, and complaint management
-- Persistent MySQL database with seeded areas and sample data
-- Static frontend pages in HTML/CSS with JavaScript integration
+---
 
-## Repository structure
+## ✨ Features
 
-- `app.py` - Flask application and API backend
-- `db_config.py` - MySQL connection configuration
-- `trustfix_db.sql` - Main database schema and seed data
-- `run_migration.py` - Applies `migrate_availability.sql` migrations
-- `create_admin.py` - Creates or reports admin credentials
-- `test_login.py`, `test_availability.py` - Simple API smoke tests
-- `index.html`, `signup.html`, `login.html`, `browse.html`, `customer-dashboard.html`, `provider-dashboard.html`, `admin-dashboard.html`, `design-system.html` - Static frontend pages
-- `js/` - frontend JavaScript logic
-- `styles.css` - shared styling
+### 👤 Customer
+- User registration and secure login
+- Browse verified service providers
+- Area-based provider recommendations
+- Smart booking with availability checking
+- View and manage bookings
+- Secure payment workflow
+- Submit reviews and complaints
+- Track booking history
 
-## Tech stack
+### 🔧 Service Provider
+- Provider registration and approval workflow
+- Manage offered services
+- Accept or reject bookings
+- Real-time availability tracking
+- Performance dashboard
+- Reliability score calculation
+- Customer review management
 
-- Python 3
+### 👨‍💼 Admin
+- Dashboard with platform analytics
+- Manage customers and providers
+- Approve or suspend providers
+- Monitor bookings
+- Review complaints
+- View platform payments
+- Track reviews and provider performance
+
+---
+
+# 🚀 Tech Stack
+
+### Backend
+- Python
 - Flask
 - Flask-CORS
-- MySQL / MariaDB
-- HTML, CSS, JavaScript
+- MySQL Connector
 
-## Prerequisites
+### Frontend
+- HTML5
+- CSS3
+- JavaScript (Vanilla)
 
-- Python 3.x
-- MySQL server installed and running
-- `mysql-connector-python` package
+### Database
+- MySQL (Railway)
 
-## Setup
+### Deployment
+- Render (Backend & Static Files)
+- Railway (Managed MySQL Database)
 
-1. Install Python dependencies:
+---
 
-```powershell
-python -m pip install flask flask-cors mysql-connector-python
+# 📂 Project Structure
+
+```
+TrustFix/
+│
+├── app.py
+├── db_config.py
+├── requirements.txt
+├── Procfile
+├── runtime.txt
+├── trustfix_db.sql
+│
+├── js/
+├── css/
+│
+├── index.html
+├── signup.html
+├── login.html
+├── browse.html
+├── customer-dashboard.html
+├── provider-dashboard.html
+├── admin-dashboard.html
+│
+├── test_login.py
+├── test_availability.py
+│
+└── README.md
 ```
 
-2. Configure MySQL credentials in `db_config.py`.
+---
 
-3. Create the database schema and seed data:
+# ⚙️ Installation
 
-```powershell
+## 1. Clone the repository
+
+```bash
+git clone https://github.com/<your-username>/TrustFix.git
+cd TrustFix
+```
+
+---
+
+## 2. Create a virtual environment
+
+```bash
+python -m venv venv
+```
+
+Activate it:
+
+### Windows
+
+```bash
+venv\Scripts\activate
+```
+
+### macOS/Linux
+
+```bash
+source venv/bin/activate
+```
+
+---
+
+## 3. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+## 4. Configure Environment Variables
+
+Create a `.env` file in the project root.
+
+```env
+DB_HOST=your_host
+DB_PORT=3306
+DB_NAME=railway
+DB_USER=your_username
+DB_PASSWORD=your_password
+```
+
+---
+
+## 5. Import Database
+
+```bash
 mysql -u root -p < trustfix_db.sql
 ```
 
-4. Optionally apply migration SQL:
+---
 
-```powershell
-python run_migration.py
-```
+## 6. Run the application
 
-5. Create the admin account if needed:
-
-```powershell
-python create_admin.py
-```
-
-## Run the app
-
-Start the Flask backend:
-
-```powershell
+```bash
 python app.py
 ```
 
-### Frontend pages
+Visit:
 
-With the backend running, open any of these pages in your browser:
+```
+http://localhost:5000
+```
 
-- `http://localhost:5000/index.html` - landing page and service discovery
-- `http://localhost:5000/login.html` - login for Customer, Provider, or Admin
-- `http://localhost:5000/signup.html` - registration page
-- `http://localhost:5000/browse.html` - provider/service browsing
-- `http://localhost:5000/customer-dashboard.html` - customer dashboard
-- `http://localhost:5000/provider-dashboard.html` - provider dashboard
-- `http://localhost:5000/admin-dashboard.html` - admin dashboard
+---
 
-> The Flask app serves static HTML files directly from the project root, so no additional frontend server is needed.
+# 🌐 Deployment
 
-## Default admin credentials
+The project is deployed using:
 
-The seeded admin account is:
+- **Render** for the Flask application
+- **Railway** for the MySQL database
 
-- Email: `admin@trustfix.com`
-- Password: `admin123`
+Live URL:
 
-If `create_admin.py` is run and no admin exists, it creates an admin with:
+```
+https://trustfix-tiut.onrender.com
+```
 
-- Email: `admin@trustfix.com`
-- Password: `Admin@123`
+---
 
-## Important notes
+# 📌 Core API Endpoints
 
-- `db_config.py` currently uses hardcoded MySQL credentials. Update this file before deploying.
-- Passwords are stored in plaintext in the current implementation, which is appropriate only for local development or testing.
-- The app uses the static root folder configuration from Flask, so static HTML pages are served directly from the project root.
+| Method | Endpoint | Description |
+|---------|----------|-------------|
+| GET | `/api/health` | Health Check |
+| GET | `/api/areas` | Fetch supported areas |
+| POST | `/api/signup` | Register user |
+| POST | `/api/login` | Login |
+| GET | `/api/providers` | Browse providers |
+| POST | `/api/bookings` | Book a service |
+| GET | `/api/bookings/customer/<id>` | Customer bookings |
+| GET | `/api/bookings/provider/<id>` | Provider bookings |
+| POST | `/api/reviews` | Submit review |
+| POST | `/api/complaints` | Submit complaint |
+| GET | `/api/admin/stats` | Dashboard statistics |
 
-## API overview
+---
 
-Some core endpoints:
+# 🧪 Running Tests
 
-- `GET /api/health` - health check
-- `GET /api/init-check` - database connectivity check
-- `GET /api/areas` - list supported areas
-- `POST /api/signup` - create user account
-- `POST /api/login` - authenticate user
-- `GET /api/providers` - list approved providers
-- `POST /api/bookings` - create booking
-- `GET /api/bookings/customer/<id>` - customer bookings
-- `GET /api/bookings/provider/<id>` - provider bookings
-- `POST /api/reviews` - submit review
-- `POST /api/complaints` - submit complaint
-- `GET /api/admin/stats` - admin analytics
-
-## Testing
-
-Run the smoke tests after the app is running:
-
-```powershell
+```bash
 python test_login.py
 python test_availability.py
 ```
 
-## Additional scripts
+---
 
-- `seed_db.py`, `seed_data.py` - data seeding helpers
-- `create_users.py` - bulk user creation helper
-- `clear_db.py` - database cleanup utility
-- `check_schema.py`, `update_schema.py` - schema verification and migration helpers
+# 📸 Screenshots
 
-## License
+Add screenshots here:
 
-This repository does not specify a license. Add one if you plan to share or publish the project.
+- Landing Page
+- Customer Dashboard
+- Provider Dashboard
+- Admin Dashboard
+- Booking Flow
+
+---
+
+# 🔒 Future Improvements
+
+- Password hashing using **bcrypt**
+- JWT authentication
+- Email verification
+- OTP-based password reset
+- Google Maps integration
+- Real-time notifications
+- Image upload for providers
+- Recommendation system using Machine Learning
+- Docker support
+- CI/CD pipeline
+
+---
+
+# 👩‍💻 Author
+
+**Harshita Kaki**
+
+Third Year AIML Student
+
+---
+
+# ⭐ If you found this project useful, consider giving it a star!
