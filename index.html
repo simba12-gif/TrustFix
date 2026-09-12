@@ -281,19 +281,20 @@
 <body class="text-on-surface text-[15px] selection:bg-primary-container selection:text-on-primary-container">
 <div id="page-loader"></div>
 <!-- TopNavBar -->
-<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto bg-surface/80 backdrop-blur-md border-b border-outline-variant/10">
-<a href="index.html" class="text-[28px] md:text-headline-md font-display-xl font-extrabold tracking-tight logo-text">TrustFix</a>
-<div class="hidden md:flex items-center gap-8">
-<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#features">Features</a>
-<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#how-it-works">How it Works</a>
-<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="browse.html">Browse Services</a>
-</div>
-<div class="flex items-center gap-4 auth-nav" id="authNav">
-
-    <a href="login.html" class="text-on-surface hover:text-primary transition-colors text-label-md font-label-md px-4 py-2 inline-block">Login</a>
-    <a href="signup.html" class="bg-primary-container text-on-primary-container px-6 py-2 rounded-full font-label-md hover:scale-[1.02] transition-transform duration-200 active:scale-[0.98] inline-block">Get Started</a>
-</div>
-</nav>
+<header class="fixed top-0 inset-x-0 w-full z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant/10">
+  <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-4 flex justify-between items-center">
+    <a href="index.html" class="text-[28px] md:text-headline-md font-display-xl font-extrabold tracking-tight logo-text">TrustFix</a>
+    <nav class="hidden md:flex items-center gap-8">
+      <a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#features">Features</a>
+      <a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#how-it-works">How it Works</a>
+      <a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="browse.html">Browse Services</a>
+    </nav>
+    <div class="flex items-center gap-4 auth-nav" id="authNav">
+      <a href="login.html" class="text-on-surface hover:text-primary transition-colors text-label-md font-label-md px-4 py-2 inline-block">Login</a>
+      <a href="signup.html" class="bg-primary-container text-on-primary-container px-6 py-2 rounded-full font-label-md hover:scale-[1.02] transition-transform duration-200 active:scale-[0.98] inline-block">Get Started</a>
+    </div>
+  </div>
+</header>
 <main class="pt-24 overflow-x-hidden">
 <!-- Hero Section -->
 <section class="relative px-margin-mobile md:px-margin-desktop py-section-gap max-w-container-max mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center reveal overflow-hidden">
